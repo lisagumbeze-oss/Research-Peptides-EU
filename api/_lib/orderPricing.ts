@@ -68,7 +68,7 @@ export async function recomputeOrderOnServer(params: {
       throw new Error('Each order item must specify a productId.');
     }
     const quantity = Math.floor(Number(item.quantity));
-    if (!Number.isFinite(quantity) || quantity < 1 || quantity > 100000) {
+    if (!Number.isFinite(quantity) || quantity < 1) {
       throw new Error(`Invalid quantity for product ${productId}.`);
     }
     return {
@@ -113,16 +113,6 @@ export async function recomputeOrderOnServer(params: {
     promoCode: params.promoCode ?? (typeof shipping.promo_code === 'string' ? shipping.promo_code : null),
     paymentMethod,
   });
-
-  // Enforce stock limits if product tracks positive stock; if stock is exceeded, reject clearly.
-  for (const line of calc.cart.lines) {
-    if (line.availableStock != null && line.availableStock > 0 && line.exceedsStock) {
-      const title = productsById[line.productId]?.title || line.productId;
-      throw new Error(
-        `Requested quantity (${line.quantity}) for ${title} exceeds available stock (${line.availableStock}).`,
-      );
-    }
-  }
 
   const orderBeforePayment = calc.merchandiseNet + calc.shippingCost;
   if (paymentMethod === 'bank' && orderBeforePayment < BANK_TRANSFER_MIN_EUR) {

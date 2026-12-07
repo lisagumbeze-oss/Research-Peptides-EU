@@ -98,7 +98,7 @@ export default async function handler(req: any, res: any) {
       if (!productInterest) {
         return res.status(400).json({ success: false, error: 'Please specify the compound(s) of interest.' });
       }
-      if (!Number.isFinite(estimatedQuantity) || estimatedQuantity < 1 || estimatedQuantity > 1000000) {
+      if (!Number.isFinite(estimatedQuantity) || estimatedQuantity < 1) {
         return res.status(400).json({ success: false, error: 'Please enter a valid estimated quantity.' });
       }
       if (!message || message.length < 10) {

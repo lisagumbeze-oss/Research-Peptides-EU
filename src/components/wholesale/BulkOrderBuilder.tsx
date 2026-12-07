@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   CheckCircle2,
   ClipboardPaste,
   Layers,
@@ -149,19 +148,11 @@ export default function BulkOrderBuilder({
     let totalUnits = 0;
     let totalCents = 0;
     let retailCents = 0;
-    let hasStockWarning = false;
 
     for (const row of activeRows) {
       totalUnits += row.selection.quantity;
       totalCents += row.pricing.lineTotalCents;
       retailCents += row.pricing.lineRetailTotalCents;
-      if (
-        row.pricing.availableStock != null &&
-        row.pricing.availableStock > 0 &&
-        row.pricing.exceedsStock
-      ) {
-        hasStockWarning = true;
-      }
     }
 
     return {
@@ -170,7 +161,6 @@ export default function BulkOrderBuilder({
       subtotal: fromCents(totalCents),
       retailTotal: fromCents(retailCents),
       savings: fromCents(Math.max(0, retailCents - totalCents)),
-      hasStockWarning,
     };
   }, [activeRows]);
 
@@ -222,10 +212,6 @@ export default function BulkOrderBuilder({
   const handleAddAllToCart = () => {
     if (activeRows.length === 0) {
       addToast('Enter quantities for at least one compound first.', 'info');
-      return;
-    }
-    if (summary.hasStockWarning) {
-      addToast('One or more quantities exceed available stock. Adjust quantities or request a custom quote below.', 'error');
       return;
     }
 
@@ -417,11 +403,6 @@ export default function BulkOrderBuilder({
                           compareAtPrice: variantPricing.compareAtPrice,
                         },
                       );
-                      const exceedsStock =
-                        qty > 0 &&
-                        previewPricing.availableStock != null &&
-                        previewPricing.availableStock > 0 &&
-                        previewPricing.exceedsStock;
 
                       return (
                         <tr
@@ -465,12 +446,6 @@ export default function BulkOrderBuilder({
                                       </option>
                                     ))}
                                   </select>
-                                ) : null}
-                                {exceedsStock ? (
-                                  <p className="mt-1 text-[11px] font-semibold text-amber-700 flex items-center gap-1">
-                                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                                    Max stock: {previewPricing.availableStock}
-                                  </p>
                                 ) : null}
                               </div>
                             </div>
@@ -715,18 +690,12 @@ export default function BulkOrderBuilder({
               </div>
             </dl>
 
-            {summary.hasStockWarning ? (
-              <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                Some lines exceed available immediate stock. Reduce quantities or submit an inquiry below for custom batch allocation.
-              </p>
-            ) : null}
-
             <Button
               type="button"
               size="lg"
               fullWidth
               onClick={handleAddAllToCart}
-              disabled={activeRows.length === 0 || summary.hasStockWarning}
+              disabled={activeRows.length === 0}
               className="min-h-[48px] gap-2"
             >
               <ShoppingCart className="h-5 w-5" aria-hidden />

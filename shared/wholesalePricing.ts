@@ -507,7 +507,7 @@ export function getUnitPrice(
     product.inventory != null && Number.isFinite(Number(product.inventory))
       ? Math.max(0, Math.floor(Number(product.inventory)))
       : null;
-  const exceedsStock = availableStock !== null && safeQty > availableStock;
+  const exceedsStock = false;
 
   return {
     quantity: safeQty,

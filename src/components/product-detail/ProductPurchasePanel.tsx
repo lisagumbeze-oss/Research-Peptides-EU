@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LocaleLink } from '../../i18n/LocaleLink';
 import { useTranslation } from 'react-i18next';
 import {
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
@@ -124,12 +123,6 @@ export function ProductPurchasePanel({
   const activeUnitPrice = linePricing?.unitPrice ?? basePrice;
   const activeLineTotal = linePricing?.lineTotal ?? basePrice * quantity;
   const activeLineSavings = linePricing?.lineSavings ?? 0;
-  const exceedsStock = Boolean(
-    linePricing?.availableStock != null &&
-      linePricing.availableStock > 0 &&
-      linePricing.exceedsStock,
-  );
-  const availableStock = linePricing?.availableStock ?? null;
 
   const formatTierRange = (tier: ResolvedTier) =>
     tier.maxQty == null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`;
@@ -429,22 +422,6 @@ export function ProductPurchasePanel({
         </div>
       ) : null}
 
-      {exceedsStock && availableStock != null ? (
-        <div
-          role="alert"
-          className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900"
-        >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" aria-hidden />
-          <span>
-            Requested quantity ({quantity}) exceeds current stock ({availableStock} units). Please reduce quantity or{' '}
-            <LocaleLink to="/wholesale#wholesale-inquiry" className="underline font-bold">
-              request a custom bulk allocation
-            </LocaleLink>
-            .
-          </span>
-        </div>
-      ) : null}
-
       <div className="grid grid-cols-3 gap-2">
         {trustBadges.map(({ icon: Icon, label }) => (
           <div
@@ -487,7 +464,6 @@ export function ProductPurchasePanel({
         <Button
           size="lg"
           onClick={handleAddToCartClick}
-          disabled={exceedsStock}
           className={cn('gap-2 flex-1 min-h-[44px]', justAdded && 'bg-success hover:brightness-100')}
           aria-live="polite"
         >
@@ -567,7 +543,6 @@ export function ProductPurchasePanel({
               <Button
                 size="md"
                 onClick={handleAddToCartClick}
-                disabled={exceedsStock}
                 className={cn('gap-2 shrink-0 min-h-[44px]', justAdded && 'bg-success hover:brightness-100')}
                 aria-live="polite"
               >

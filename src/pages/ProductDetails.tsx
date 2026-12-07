@@ -218,10 +218,6 @@ export default function ProductDetails() {
 
   const handleAddToCart = () => {
     if (!product || !linePricing) return;
-    if (linePricing.availableStock != null && linePricing.availableStock > 0 && linePricing.exceedsStock) {
-      addToast(`Only ${linePricing.availableStock} units currently in stock.`, 'error');
-      return;
-    }
 
     const specLabel = selectedVariant
       ? selectedVariant.attributes?.attribute_pa_peptides || selectedVariant.display_name

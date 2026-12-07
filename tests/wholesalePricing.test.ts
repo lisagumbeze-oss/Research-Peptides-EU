@@ -147,11 +147,11 @@ test('variants: countAcrossVariants ON combines variant quantities toward tier t
   assert.equal(separate.lines[1].unitPrice, 120);
 });
 
-test('stock limits and next tier nudges', () => {
+test('unlimited quantities allowed regardless of inventory and next tier nudges', () => {
   const lowStock: WholesaleProductLike = { id: 'low', price: 50, inventory: 12 };
-  const over = getUnitPrice(lowStock, 15);
-  assert.equal(over.exceedsStock, true);
-  assert.equal(over.availableStock, 12);
+  const over = getUnitPrice(lowStock, 5000);
+  assert.equal(over.exceedsStock, false);
+  assert.equal(over.unitPrice, 42.5);
 
   const nudge = getNextTier(sampleProduct, 7);
   assert.ok(nudge);

@@ -1,5 +1,5 @@
 import { LocaleLink } from '../../i18n/LocaleLink';
-import { AlertTriangle, Layers, Minus, Plus, Trash2 } from 'lucide-react';
+import { Layers, Minus, Plus, Trash2 } from 'lucide-react';
 import { ProductImagePlaceholder } from '../products/ProductImagePlaceholder';
 import { formatCurrency } from '../../lib/utils';
 import { productPath } from '../../lib/productUrl';
@@ -37,11 +37,6 @@ export function CartLineItem({
   const lineSavings = pricing?.lineSavings ?? 0;
   const isBulk = Boolean(pricing?.isBulkApplied);
   const nextTier = pricing?.nextTier ?? null;
-  const exceedsStock = Boolean(
-    pricing?.availableStock != null &&
-      pricing.availableStock > 0 &&
-      pricing.exceedsStock,
-  );
 
   return (
     <div
@@ -119,13 +114,6 @@ export function CartLineItem({
               {nextTier.unitsNeeded} more
             </button>{' '}
             to reach {nextTier.nextTier.label} (−{nextTier.potentialSavingsPercent}%)
-          </p>
-        ) : null}
-
-        {exceedsStock && pricing?.availableStock != null ? (
-          <p className="text-[11px] font-semibold text-amber-700 mt-1 flex items-center gap-1">
-            <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
-            Only {pricing.availableStock} in stock
           </p>
         ) : null}
 
