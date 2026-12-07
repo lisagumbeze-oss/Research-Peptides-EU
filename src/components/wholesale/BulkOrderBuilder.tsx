@@ -374,8 +374,8 @@ export default function BulkOrderBuilder({
       ) : null}
 
       {/* Main layout: table/cards + sticky summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div className="xl:col-span-8 min-w-0">
           {loading ? (
             <div className="space-y-3">
               {[...Array(6)].map((_, idx) => (
@@ -390,15 +390,15 @@ export default function BulkOrderBuilder({
           ) : (
             <>
               {/* Desktop table (md+) */}
-              <div className="hidden md:block overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-card">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="hidden md:block overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-card">
+                <table className="w-full table-fixed text-left border-collapse text-sm">
                   <thead>
                     <tr className="bg-mist-50 border-b border-brand-100 text-[11px] font-bold uppercase tracking-wider text-steel-600">
-                      <th scope="col" className="px-4 py-3">Compound</th>
-                      <th scope="col" className="px-3 py-3">Quantity</th>
-                      <th scope="col" className="px-3 py-3">Unit Price</th>
-                      <th scope="col" className="px-3 py-3">Tier</th>
-                      <th scope="col" className="px-4 py-3 text-right">Line Total</th>
+                      <th scope="col" className="w-[36%] px-3.5 py-3">Compound</th>
+                      <th scope="col" className="w-[20%] px-2.5 py-3">Quantity</th>
+                      <th scope="col" className="w-[14%] px-2.5 py-3">Unit Price</th>
+                      <th scope="col" className="w-[15%] px-2.5 py-3">Tier</th>
+                      <th scope="col" className="w-[15%] px-3.5 py-3 text-right">Line Total</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -431,24 +431,24 @@ export default function BulkOrderBuilder({
                             qty > 0 ? 'bg-brand-50/40' : 'hover:bg-mist-50/60',
                           )}
                         >
-                          <td className="px-4 py-3.5 align-top">
-                            <div className="flex items-start gap-3">
+                          <td className="px-3.5 py-3.5 align-top">
+                            <div className="flex items-start gap-2.5 min-w-0">
                               {product.images?.[0] ? (
                                 <img
                                   src={product.images[0]}
                                   alt=""
-                                  width={44}
-                                  height={44}
+                                  width={40}
+                                  height={40}
                                   loading="lazy"
-                                  className="h-11 w-11 rounded-xl object-contain bg-mist-50 border border-brand-50 p-1 shrink-0"
+                                  className="h-10 w-10 rounded-xl object-contain bg-mist-50 border border-brand-50 p-1 shrink-0"
                                 />
                               ) : (
-                                <div className="h-11 w-11 rounded-xl bg-mist-50 border border-brand-50 shrink-0" />
+                                <div className="h-10 w-10 rounded-xl bg-mist-50 border border-brand-50 shrink-0" />
                               )}
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1">
                                 <LocaleLink
                                   to={productPath(product)}
-                                  className="font-display font-bold text-navy-950 hover:text-brand-600 line-clamp-1"
+                                  className="font-display font-bold text-navy-950 hover:text-brand-600 line-clamp-2 text-xs leading-snug"
                                 >
                                   {localizedProductTitle(product, locale)}
                                 </LocaleLink>
@@ -457,7 +457,7 @@ export default function BulkOrderBuilder({
                                     aria-label={`Specification for ${product.title}`}
                                     value={activeSpec}
                                     onChange={(e) => setProductSpec(product.id, e.target.value)}
-                                    className="mt-1 px-2 py-1 rounded-lg border border-brand-100 bg-white text-xs text-steel-600"
+                                    className="mt-1.5 w-full max-w-full truncate px-2 py-1 rounded-lg border border-brand-100 bg-white text-xs text-steel-600"
                                   >
                                     {variants.map((v) => (
                                       <option key={v.label} value={v.label}>
@@ -475,12 +475,12 @@ export default function BulkOrderBuilder({
                               </div>
                             </div>
                           </td>
-                          <td className="px-3 py-3.5 align-top">
-                            <div className="inline-flex items-center rounded-xl border border-brand-100 bg-white overflow-hidden">
+                          <td className="px-2.5 py-3.5 align-top">
+                            <div className="inline-flex items-center rounded-xl border border-brand-100 bg-white overflow-hidden max-w-full">
                               <button
                                 type="button"
                                 onClick={() => setProductQuantity(product.id, qty - 1, activeSpec)}
-                                className="min-w-[36px] min-h-[40px] flex items-center justify-center text-steel-600 hover:bg-brand-50"
+                                className="min-w-[32px] min-h-[38px] flex items-center justify-center text-steel-600 hover:bg-brand-50"
                                 aria-label={`Decrease quantity of ${product.title}`}
                               >
                                 <Minus className="h-3.5 w-3.5" />
@@ -497,7 +497,7 @@ export default function BulkOrderBuilder({
                                   )
                                 }
                                 aria-label={`Quantity of ${product.title}`}
-                                className="w-14 text-center font-bold text-navy-950 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                className="w-11 text-center text-xs font-bold text-navy-950 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                               />
                               <button
                                 type="button"
@@ -508,14 +508,14 @@ export default function BulkOrderBuilder({
                                     activeSpec,
                                   )
                                 }
-                                className="min-w-[36px] min-h-[40px] flex items-center justify-center text-steel-600 hover:bg-brand-50"
+                                className="min-w-[32px] min-h-[38px] flex items-center justify-center text-steel-600 hover:bg-brand-50"
                                 aria-label={`Increase quantity of ${product.title}`}
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
                             </div>
                           </td>
-                          <td className="px-3 py-3.5 align-top tabular-nums">
+                          <td className="px-2.5 py-3.5 align-top tabular-nums">
                             <span className="font-bold text-navy-950">
                               {formatCurrency(previewPricing.unitPrice)}
                             </span>
@@ -525,18 +525,18 @@ export default function BulkOrderBuilder({
                               </span>
                             ) : null}
                           </td>
-                          <td className="px-3 py-3.5 align-top">
+                          <td className="px-2.5 py-3.5 align-top">
                             {qty > 0 && previewPricing.isBulkApplied ? (
-                              <span className="inline-flex items-center rounded-full bg-success/15 text-success px-2.5 py-0.5 text-xs font-bold whitespace-nowrap">
+                              <span className="inline-flex items-center rounded-full bg-success/15 text-success px-2 py-0.5 text-[11px] font-bold whitespace-nowrap">
                                 {previewPricing.tier.label} (-{previewPricing.effectiveDiscountPercent}%)
                               </span>
                             ) : (
-                              <span className="text-xs text-silver-400">
+                              <span className="text-xs text-silver-400 whitespace-nowrap">
                                 {qty > 0 ? 'Retail' : `MOQ ${wholesaleConfig.globalMoq}`}
                               </span>
                             )}
                           </td>
-                          <td className="px-4 py-3.5 align-top text-right tabular-nums font-bold text-navy-950">
+                          <td className="px-3.5 py-3.5 align-top text-right tabular-nums font-bold text-navy-950 whitespace-nowrap">
                             {qty > 0 ? formatCurrency(previewPricing.lineTotal) : '—'}
                           </td>
                         </tr>
@@ -676,7 +676,7 @@ export default function BulkOrderBuilder({
         </div>
 
         {/* Sticky order builder summary */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-24">
+        <aside className="xl:col-span-4 xl:sticky xl:top-24">
           <GlassPanel variant="light" padding="md" className="shadow-glow space-y-5">
             <div className="flex items-center gap-2.5">
               <div className="h-9 w-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0">
