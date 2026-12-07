@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowRight, Layers } from 'lucide-react';
+import { LocaleLink } from '../i18n/LocaleLink';
 import { usePageSeo } from '../seo/SeoProvider';
 import { breadcrumbJsonLd, itemListJsonLd } from '../seo/structuredData';
 import type { LocaleCode } from '../i18n/locales';
@@ -24,6 +26,10 @@ import { useProductCatalogActions } from '../hooks/useProductCatalogActions';
 import type { CategoryOption } from '../components/catalog/types';
 import type { CatalogProduct } from '../components/products/ProductCard';
 import { peekCatalog, rememberCatalog } from '../lib/catalogCache';
+import { useWholesaleStore } from '../store/useWholesaleStore';
+import { isProductWholesaleEligible } from '../../shared/wholesalePricing';
+import { cn } from '../lib/utils';
+import { trackWholesaleEvent } from '../lib/analytics';
 
 export default function Shop() {
   const { t, i18n } = useTranslation('shop');
@@ -40,6 +46,8 @@ export default function Shop() {
   );
   const [sortBy, setSortBy] = useState<CatalogSortKey>('featured');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [wholesaleOnly, setWholesaleOnly] = useState(() => searchParams.get('wholesale') === '1');
+  const wholesaleConfig = useWholesaleStore((s) => s.config);
 
   const { isInWishlist, handleToggleWishlist, handleAddToCart } = useProductCatalogActions();
 
@@ -97,6 +105,9 @@ export default function Shop() {
 
   const filteredProducts = useMemo(() => {
     let result = [...allProducts];
+    if (wholesaleOnly) {
+      result = result.filter((p) => isProductWholesaleEligible(p, wholesaleConfig));
+    }
     if (selectedCategorySlugs.length > 0) {
       result = result.filter(
         (p) =>
@@ -106,7 +117,7 @@ export default function Shop() {
     }
     result = result.filter((p) => productEffectiveMaxPrice(p) <= priceRange);
     return sortProducts(result, sortBy);
-  }, [allProducts, selectedCategorySlugs, priceRange, sortBy]);
+  }, [allProducts, wholesaleOnly, wholesaleConfig, selectedCategorySlugs, priceRange, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / SHOP_PAGE_SIZE));
   const rawPage = parseInt(searchParams.get('page') ?? '1', 10);
@@ -159,6 +170,7 @@ export default function Shop() {
   const clearFilters = () => {
     resetPage();
     setSelectedCategorySlugs([]);
+    setWholesaleOnly(false);
     setPriceRange(priceSliderMax);
     setSortBy('newest');
   };
@@ -202,6 +214,34 @@ export default function Shop() {
       <CatalogTrustBar />
 
       <Container className="py-10 md:py-12">
+        {wholesaleConfig.enabled ? (
+          <div className="mb-6 rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 via-white to-mist-50 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-card">
+            <div className="flex items-center gap-3">
+              <span className="h-9 w-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0">
+                <Layers className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-navy-950">
+                  Buying in bulk? Save up to{' '}
+                  {Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent))}% on{' '}
+                  {wholesaleConfig.globalMoq}+ units
+                </p>
+                <p className="text-xs text-steel-600">
+                  Public tiered pricing across our EU research catalog or use the bulk order builder.
+                </p>
+              </div>
+            </div>
+            <LocaleLink
+              to="/wholesale"
+              onClick={() => trackWholesaleEvent('wholesale_nav_click', { source: 'shop_banner' })}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:text-brand-800 whitespace-nowrap min-h-[44px]"
+            >
+              See wholesale pricing
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </LocaleLink>
+          </div>
+        ) : null}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <p className="text-sm text-steel-600">
             {t('results', {
@@ -211,7 +251,26 @@ export default function Shop() {
               total: allProducts.length,
             })}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {wholesaleConfig.enabled ? (
+              <button
+                type="button"
+                onClick={() => {
+                  resetPage();
+                  setWholesaleOnly((v) => !v);
+                }}
+                aria-pressed={wholesaleOnly}
+                className={cn(
+                  'inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border text-sm font-semibold transition-colors',
+                  wholesaleOnly
+                    ? 'border-brand-500 bg-brand-500 text-white shadow-card'
+                    : 'border-brand-100 bg-white text-navy-950 hover:border-brand-300',
+                )}
+              >
+                <Layers className="h-4 w-4" aria-hidden />
+                Wholesale / Bulk
+              </button>
+            ) : null}
             <CatalogFilters {...filterProps} mode="trigger" />
             <CatalogSortSelect value={sortBy} onChange={(v) => handleSortChange(v as CatalogSortKey)} />
           </div>
@@ -237,6 +296,8 @@ export default function Shop() {
                   loading={loading}
                   skeletonCount={SHOP_PAGE_SIZE}
                   showDescription
+                  showQuickQty
+                  wholesaleMode={wholesaleOnly}
                   inWishlist={isInWishlist}
                   onToggleWishlist={handleToggleWishlist}
                   onAddToCart={handleAddToCart}

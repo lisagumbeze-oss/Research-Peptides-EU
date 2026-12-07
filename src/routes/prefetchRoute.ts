@@ -4,6 +4,7 @@ import { stripLocaleFromPath } from '../i18n/routing';
 const ROUTE_PRELOADERS: Record<string, () => Promise<unknown>> = {
   '/': () => import('../pages/Home'),
   '/shop': () => import('../pages/Shop'),
+  '/wholesale': () => import('../pages/Wholesale'),
   '/cart': () => import('../pages/Cart'),
   '/checkout': () => import('../pages/Checkout'),
   '/blog': () => import('../pages/Blog'),

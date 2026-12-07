@@ -3,6 +3,7 @@ import { LocaleLink } from '../../i18n/LocaleLink';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ShoppingBag, X } from 'lucide-react';
 import { useCartStore } from '../../store/useCartStore';
+import { useWholesaleStore } from '../../store/useWholesaleStore';
 import { formatCurrency, cn } from '../../lib/utils';
 import { buttonClassName } from '../../design-system';
 import { overlayMotion, slideFromRightMotion } from '../../design-system/motion';
@@ -13,13 +14,16 @@ import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
 const FREE_SHIPPING_THRESHOLD = 500;
 
 export default function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, updateQuantity, getTotal } = useCartStore();
+  const { items, isOpen, closeCart, removeItem, updateQuantity, getTotal, getWholesaleSummary } =
+    useCartStore();
+  const wholesaleConfig = useWholesaleStore((s) => s.config);
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusTrap(isOpen, panelRef, closeCart);
 
-  const cartLineCount = items.reduce((sum, i) => sum + i.quantity, 0);
-  const subtotal = useCartStore.getState().getSubtotal();
+  const summary = getWholesaleSummary(wholesaleConfig);
+  const cartLineCount = summary.totalUnits;
+  const subtotal = summary.subtotal;
   const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
   const amountToFreeShipping = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0);
   const overlay = overlayMotion(Boolean(reduceMotion));
@@ -108,7 +112,7 @@ export default function CartDrawer() {
                 </div>
               ) : (
                 <AnimatePresence initial={false}>
-                  {items.map((item) => (
+                  {items.map((item, idx) => (
                     <motion.div
                       key={`${item.productId}-${item.specification || 'default'}`}
                       layout={!reduceMotion}
@@ -118,6 +122,7 @@ export default function CartDrawer() {
                     >
                       <CartLineItem
                         item={item}
+                        pricing={summary.lines[idx]}
                         compact
                         onUpdateQuantity={(qty) =>
                           updateQuantity(item.productId, qty, item.specification)
@@ -132,9 +137,15 @@ export default function CartDrawer() {
 
             {items.length > 0 && (
               <div className="p-4 border-t border-brand-100 bg-mist-50 shrink-0 space-y-3">
+                {summary.wholesaleSavings > 0 ? (
+                  <div className="flex justify-between text-xs font-bold text-success">
+                    <span>Wholesale tier savings</span>
+                    <span className="tabular-nums">−{formatCurrency(summary.wholesaleSavings)}</span>
+                  </div>
+                ) : null}
                 <div className="flex justify-between font-semibold text-navy-950">
                   <span>Subtotal</span>
-                  <span className="tabular-nums">{formatCurrency(getTotal())}</span>
+                  <span className="tabular-nums">{formatCurrency(getTotal(wholesaleConfig))}</span>
                 </div>
                 <p className="text-xs text-steel-600">Shipping &amp; VAT calculated at checkout.</p>
                 <CryptoDiscountNotice compact />

@@ -32,6 +32,7 @@ export async function createOrder(payload: {
   total_amount: number;
   currency?: string;
   status?: string;
+  promo_code?: string | null;
   shipping_address?: Record<string, unknown>;
 }) {
   const response = await fetch('/api/orders', {

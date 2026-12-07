@@ -4,7 +4,8 @@
     "shop": "Negozio",
     "research": "Ricerca",
     "blog": "Blog",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "wholesale": "Ingrosso"
   },
   "research": {
     "peptideGuide": "Guida ai peptidi",
@@ -31,7 +32,8 @@
     "about": "Chi siamo",
     "terms": "Termini",
     "privacy": "Privacy e GDPR",
-    "returns": "Resi"
+    "returns": "Resi",
+    "wholesale": "Ordini all’ingrosso"
   },
   "mega": {
     "browseCatalog": "Sfoglia catalogo",

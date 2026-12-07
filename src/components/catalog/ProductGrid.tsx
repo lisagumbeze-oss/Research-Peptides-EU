@@ -9,10 +9,12 @@ type ProductGridProps = {
   loading?: boolean;
   skeletonCount?: number;
   showDescription?: boolean;
+  showQuickQty?: boolean;
+  wholesaleMode?: boolean;
   gridClassName?: string;
   inWishlist: (id: string) => boolean;
   onToggleWishlist: (productId: string, e: React.MouseEvent) => void;
-  onAddToCart: (product: CatalogProduct) => void;
+  onAddToCart: (product: CatalogProduct, qty?: number) => void;
 };
 
 export function ProductGrid({
@@ -20,6 +22,8 @@ export function ProductGrid({
   loading = false,
   skeletonCount = 8,
   showDescription = false,
+  showQuickQty = false,
+  wholesaleMode = false,
   gridClassName = defaultGridClass,
   inWishlist,
   onToggleWishlist,
@@ -40,16 +44,18 @@ export function ProductGrid({
   return (
     <div className={gridClass}>
       {products.map((product, index) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          index={index}
-          showDescription={showDescription}
-          animate={false}
-          inWishlist={inWishlist(product.id)}
-          onToggleWishlist={(e) => onToggleWishlist(product.id, e)}
-          onAddToCart={() => onAddToCart(product)}
-        />
+          <ProductCard
+            key={product.id}
+            product={product}
+            index={index}
+            showDescription={showDescription}
+            showQuickQty={showQuickQty}
+            wholesaleMode={wholesaleMode}
+            animate={false}
+            inWishlist={inWishlist(product.id)}
+            onToggleWishlist={(e) => onToggleWishlist(product.id, e)}
+            onAddToCart={(qty) => onAddToCart(product, qty)}
+          />
       ))}
     </div>
   );

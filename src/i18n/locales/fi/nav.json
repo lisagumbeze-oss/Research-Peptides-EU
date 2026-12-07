@@ -4,7 +4,8 @@
     "shop": "Kauppa",
     "research": "Tutkimus",
     "blog": "Blogi",
-    "contact": "Yhteystiedot"
+    "contact": "Yhteystiedot",
+    "wholesale": "Tukku"
   },
   "research": {
     "peptideGuide": "Peptidiopas",
@@ -31,7 +32,8 @@
     "about": "Tietoa meistä",
     "terms": "Ehdot",
     "privacy": "Tietosuoja ja GDPR",
-    "returns": "Palautukset"
+    "returns": "Palautukset",
+    "wholesale": "Tukkutilaukset"
   },
   "mega": {
     "browseCatalog": "Selaa luetteloa",

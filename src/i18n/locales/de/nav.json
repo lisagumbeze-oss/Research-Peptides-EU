@@ -4,7 +4,8 @@
     "shop": "Shop",
     "research": "Forschung",
     "blog": "Blog",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "wholesale": "Großhandel"
   },
   "research": {
     "peptideGuide": "Peptid-Leitfaden",
@@ -31,7 +32,8 @@
     "about": "Über uns",
     "terms": "AGB",
     "privacy": "Datenschutz & DSGVO",
-    "returns": "Rückgabe"
+    "returns": "Rückgabe",
+    "wholesale": "Großhandel & Sammelbestellungen"
   },
   "mega": {
     "browseCatalog": "Katalog durchsuchen",

@@ -9,8 +9,12 @@ import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
 
 type OrderSummaryPanelProps = {
   subtotal: number;
+  retailSubtotal?: number;
+  wholesaleSavings?: number;
   discount: number;
   discountPercent: number;
+  promoAmount?: number;
+  promoNotice?: string | null;
   total: number;
   promoCode: string | null;
   promoInput: string;
@@ -25,8 +29,12 @@ type OrderSummaryPanelProps = {
 
 export function OrderSummaryPanel({
   subtotal,
+  retailSubtotal,
+  wholesaleSavings = 0,
   discount,
   discountPercent,
+  promoAmount,
+  promoNotice,
   total,
   promoCode,
   promoInput,
@@ -42,7 +50,7 @@ export function OrderSummaryPanel({
   const reduceMotion = useReducedMotion();
   const promoMotion = accordionMotion(Boolean(reduceMotion));
   const proceedLabel = checkoutLabel ?? t('cart.proceed');
-  const discountAmount = (subtotal * discount) / 100;
+  const discountAmount = promoAmount ?? (subtotal * discount) / 100;
 
   return (
     <GlassPanel
@@ -78,6 +86,9 @@ export function OrderSummaryPanel({
           </Button>
         </div>
         <FormError message={promoError} id="order-promo-code-error" className="mt-2" />
+        {promoNotice ? (
+          <p className="mt-2 text-xs text-amber-700 font-medium">{promoNotice}</p>
+        ) : null}
         <AnimatePresence>
           {promoCode ? (
             <motion.div
@@ -103,11 +114,23 @@ export function OrderSummaryPanel({
       </div>
 
       <dl className="space-y-3 text-sm mb-6">
+        {wholesaleSavings > 0 && retailSubtotal != null && (
+          <>
+            <div className="flex justify-between text-steel-600">
+              <dt>Retail value</dt>
+              <dd className="tabular-nums">{formatCurrency(retailSubtotal)}</dd>
+            </div>
+            <div className="flex justify-between text-success font-semibold">
+              <dt>Wholesale tier savings</dt>
+              <dd className="tabular-nums">−{formatCurrency(wholesaleSavings)}</dd>
+            </div>
+          </>
+        )}
         <div className="flex justify-between text-steel-600">
           <dt>{t('cart.subtotal')}</dt>
           <dd className="font-semibold text-navy-950 tabular-nums">{formatCurrency(subtotal)}</dd>
         </div>
-        {discount > 0 && (
+        {discountAmount > 0 && (
           <div className="flex justify-between text-success font-semibold">
             <dt>{t('cart.discount')} ({discountPercent}%)</dt>
             <dd className="tabular-nums">−{formatCurrency(discountAmount)}</dd>

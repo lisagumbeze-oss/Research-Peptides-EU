@@ -30,9 +30,19 @@ function buildOrderPayload(row: Record<string, any>, statusOverride?: string): O
         title: item.title || 'Product',
         quantity: Number(item.quantity || 1),
         price: Number(item.price || 0),
-        specification: item.specification || ''
+        specification: item.specification || '',
+        tierLabel: item.tier_snapshot?.tier_label || undefined,
+        discountPercent: item.tier_snapshot?.discount_percent || undefined,
+        lineSavings: item.tier_snapshot?.line_savings || undefined,
       }))
     : [];
+
+  const wholesaleSavings = Number(
+    row.wholesale_savings ??
+      row.pricing_breakdown?.wholesale_savings ??
+      shipping.wholesale_savings ??
+      0,
+  );
 
   const shippingCost = Number(shipping.shipping_cost ?? shipping.shippingCost ?? row.shipping_cost ?? 0);
   const shippingMethod =
@@ -57,6 +67,7 @@ function buildOrderPayload(row: Record<string, any>, statusOverride?: string): O
     shippingCost,
     shippingMethod,
     paymentMethod: shipping.payment_method || 'unknown',
+    wholesaleSavings,
     items
   };
 }

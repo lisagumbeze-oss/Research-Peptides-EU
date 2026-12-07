@@ -4,7 +4,8 @@
     "shop": "Shop",
     "research": "Onderzoek",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "wholesale": "Groothandel"
   },
   "research": {
     "peptideGuide": "Peptidegids",
@@ -31,7 +32,8 @@
     "about": "Over ons",
     "terms": "Voorwaarden",
     "privacy": "Privacy & AVG",
-    "returns": "Retourneren"
+    "returns": "Retourneren",
+    "wholesale": "Groothandel & Bulkbestellingen"
   },
   "mega": {
     "browseCatalog": "Catalogus bekijken",

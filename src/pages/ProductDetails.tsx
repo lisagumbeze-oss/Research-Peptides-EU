@@ -28,6 +28,14 @@ import { productDescriptionSummary } from '../lib/parseProductDescription';
 import { productDisplaySocialProof } from '../lib/productDisplaySocialProof';
 import { findCachedProduct, rememberProduct } from '../lib/catalogCache';
 import { stripLocaleFromPath } from '../i18n/routing';
+import { useWholesaleStore } from '../store/useWholesaleStore';
+import {
+  getLineTotal,
+  getNextTier,
+  getTiers,
+  isProductWholesaleEligible,
+} from '../../shared/wholesalePricing';
+import { trackWholesaleEvent } from '../lib/analytics';
 
 export default function ProductDetails() {
   const { t, i18n } = useTranslation('product');
@@ -48,6 +56,7 @@ export default function ProductDetails() {
   const { user } = useAuthStore();
   const { productIds, toggleWishlist } = useWishlistStore();
   const addToast = useToastStore((state) => state.addToast);
+  const wholesaleConfig = useWholesaleStore((s) => s.config);
   const navigate = useLocaleNavigate();
   const { isInWishlist, handleToggleWishlist, handleAddToCart: addRelatedToCart } =
     useProductCatalogActions();
@@ -79,7 +88,7 @@ export default function ProductDetails() {
       ogType: 'product' as const,
       ogImage: product.images?.[0] || undefined,
       jsonLd: [
-        productJsonLd(product, locale),
+        productJsonLd(product, locale, wholesaleConfig),
         breadcrumbJsonLd(
           [
             { name: 'Home', path: '/' },
@@ -90,7 +99,7 @@ export default function ProductDetails() {
         ),
       ],
     };
-  }, [product, locale]);
+  }, [product, locale, wholesaleConfig]);
 
   usePageSeo(seoConfig);
 
@@ -162,27 +171,97 @@ export default function ProductDetails() {
     fetchProductAndReviews();
   }, [slug, id, navigate]);
 
+  const currentPrice = selectedVariant ? selectedVariant.display_price : product?.price;
+  const currentNum = Number(currentPrice) || 0;
+  const listCompare = Number(product?.compare_at_price ?? product?.compare_at);
+  const variantCompare = selectedVariant
+    ? Number(selectedVariant.original_price ?? selectedVariant.regular_price)
+    : NaN;
+  const compareWas =
+    Number.isFinite(listCompare) && listCompare > currentNum
+      ? listCompare
+      : Number.isFinite(variantCompare) && variantCompare > currentNum
+        ? variantCompare
+        : null;
+
+  const wholesaleEligible = useMemo(
+    () => (product ? isProductWholesaleEligible(product, wholesaleConfig) : false),
+    [product, wholesaleConfig],
+  );
+  const tiers = useMemo(
+    () =>
+      product
+        ? getTiers(product, wholesaleConfig, { unitPrice: currentNum, compareAtPrice: compareWas })
+        : [],
+    [product, wholesaleConfig, currentNum, compareWas],
+  );
+  const linePricing = useMemo(
+    () =>
+      product
+        ? getLineTotal(product, quantity, wholesaleConfig, {
+            unitPrice: currentNum,
+            compareAtPrice: compareWas,
+          })
+        : null,
+    [product, quantity, wholesaleConfig, currentNum, compareWas],
+  );
+  const nextTier = useMemo(
+    () =>
+      product
+        ? getNextTier(product, quantity, wholesaleConfig, {
+            unitPrice: currentNum,
+            compareAtPrice: compareWas,
+          })
+        : null,
+    [product, quantity, wholesaleConfig, currentNum, compareWas],
+  );
+
   const handleAddToCart = () => {
-    if (!product) return;
-    let pricePerUnit = selectedVariant ? selectedVariant.display_price : product.price;
-    if (quantity >= 5) pricePerUnit = pricePerUnit * 0.85;
-    else if (quantity >= 3) pricePerUnit = pricePerUnit * 0.9;
+    if (!product || !linePricing) return;
+    if (linePricing.availableStock != null && linePricing.availableStock > 0 && linePricing.exceedsStock) {
+      addToast(`Only ${linePricing.availableStock} units currently in stock.`, 'error');
+      return;
+    }
+
+    const specLabel = selectedVariant
+      ? selectedVariant.attributes?.attribute_pa_peptides || selectedVariant.display_name
+      : undefined;
 
     addItem({
       productId: product.id,
       title: product.title,
-      price: pricePerUnit,
+      slug: product.slug ?? null,
+      price: linePricing.unitPrice,
+      retailPrice: currentNum,
       quantity,
       imageUrl: product.images?.[0] || '',
-      specification: selectedVariant
-        ? selectedVariant.attributes?.attribute_pa_peptides || selectedVariant.display_name
-        : undefined,
+      specification: specLabel,
+      categories: product.categories ?? null,
+      compare_at_price: compareWas,
+      inventory: product.inventory ?? null,
+      variants: product.variants ?? null,
     });
 
     const title = localizedProductTitle(product, locale);
-    if (quantity >= 5) addToast(t('toast.bulk15', { title }));
-    else if (quantity >= 3) addToast(t('toast.bulk10', { title }));
-    else addToast(t('toast.added', { title }));
+    if (linePricing.isBulkApplied) {
+      trackWholesaleEvent('bulk_tier_reached', {
+        product_id: product.id,
+        tier: linePricing.tier.label,
+        discount_percent: linePricing.effectiveDiscountPercent,
+        quantity,
+      });
+      trackWholesaleEvent('bulk_add_to_cart', {
+        product_id: product.id,
+        quantity,
+        unit_price: linePricing.unitPrice,
+        source: 'product_detail',
+      });
+      addToast(
+        `${quantity}× ${title} added (${linePricing.tier.label}: -${linePricing.effectiveDiscountPercent}%)`,
+      );
+    } else {
+      addToast(t('toast.added', { title }));
+    }
   };
 
   const copyLink = () => {
@@ -209,19 +288,6 @@ export default function ProductDetails() {
       </Container>
     );
   }
-
-  const currentPrice = selectedVariant ? selectedVariant.display_price : product.price;
-  const currentNum = Number(currentPrice) || 0;
-  const listCompare = Number(product.compare_at_price ?? product.compare_at);
-  const variantCompare = selectedVariant
-    ? Number(selectedVariant.original_price ?? selectedVariant.regular_price)
-    : NaN;
-  const compareWas =
-    Number.isFinite(listCompare) && listCompare > currentNum
-      ? listCompare
-      : Number.isFinite(variantCompare) && variantCompare > currentNum
-        ? variantCompare
-        : null;
 
   const images: string[] = product.images?.length ? product.images : [];
 
@@ -256,6 +322,10 @@ export default function ProductDetails() {
             showShare={showShare}
             onToggleShare={() => setShowShare((s) => !s)}
             onCopyLink={copyLink}
+            wholesaleEligible={wholesaleEligible}
+            tiers={tiers}
+            linePricing={linePricing}
+            nextTier={nextTier}
           />
         </div>
 

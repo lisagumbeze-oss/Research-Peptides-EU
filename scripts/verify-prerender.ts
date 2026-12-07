@@ -10,11 +10,13 @@ const dist = path.join(process.cwd(), 'dist');
 const required = [
   'en/index.html',
   'en/shop/index.html',
+  'en/wholesale/index.html',
   'en/faq/index.html',
   'en/about-us/index.html',
   'en/contact/index.html',
   'en/peptide-guide/index.html',
   'nl/index.html',
+  'nl/wholesale/index.html',
   'de/shop/index.html',
 ];
 
@@ -53,11 +55,16 @@ if (fs.existsSync(productDir)) {
   if (slugs.length > 0) {
     const sample = fs.readFileSync(path.join(productDir, slugs[0], 'index.html'), 'utf8');
     assert(sample.includes('"@type":"Product"') || sample.includes('"@type": "Product"'), 'product JSON-LD Product type');
+    assert(sample.includes('"@type":"AggregateOffer"') || sample.includes('"@type": "AggregateOffer"'), 'product JSON-LD AggregateOffer wholesale tiers');
     assert(sample.includes(slugs[0]) || sample.includes('<h1>'), 'product page has content');
   }
 } else {
   console.warn('WARN: no en/product/* — products skipped (missing Supabase credentials at build time?)');
 }
+
+const wholesaleHtml = fs.readFileSync(path.join(dist, 'en/wholesale/index.html'), 'utf8');
+assert(wholesaleHtml.includes('"@type":"FAQPage"') || wholesaleHtml.includes('"@type": "FAQPage"'), 'en/wholesale has FAQPage JSON-LD');
+assert(wholesaleHtml.includes('"@type":"BreadcrumbList"') || wholesaleHtml.includes('"@type": "BreadcrumbList"'), 'en/wholesale has BreadcrumbList JSON-LD');
 
 const manifestPath = path.join(dist, 'prerender-manifest.json');
 assert(fs.existsSync(manifestPath), 'prerender-manifest.json exists');

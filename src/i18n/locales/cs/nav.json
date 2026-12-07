@@ -4,7 +4,8 @@
     "shop": "Obchod",
     "research": "Výzkum",
     "blog": "Blog",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "wholesale": "Velkoobchod"
   },
   "research": {
     "peptideGuide": "Průvodce peptidy",
@@ -31,7 +32,8 @@
     "about": "O nás",
     "terms": "Podmínky",
     "privacy": "Soukromí a GDPR",
-    "returns": "Vrácení zboží"
+    "returns": "Vrácení zboží",
+    "wholesale": "Velkoobchodní objednávky"
   },
   "mega": {
     "browseCatalog": "Procházet katalog",

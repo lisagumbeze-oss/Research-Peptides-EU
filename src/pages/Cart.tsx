@@ -2,8 +2,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Layers, ArrowRight } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import { useWholesaleStore } from '../store/useWholesaleStore';
 import { CartPageSkeleton } from '../components/Skeleton';
 import { Container, buttonClassName, Reveal } from '../design-system';
 import { CatalogPageHeader } from '../components/catalog/CatalogPageHeader';
@@ -21,13 +22,23 @@ export default function Cart() {
     removeItem,
     updateQuantity,
     getTotal,
-    getSubtotal,
+    getWholesaleSummary,
+    getPromoDiscountAmount,
     promoCode,
     discount,
     applyPromoCode,
     clearPromoCode,
     hasHydrated,
   } = useCartStore();
+  const wholesaleConfig = useWholesaleStore((s) => s.config);
+  const summary = getWholesaleSummary(wholesaleConfig);
+  const promoAmount = getPromoDiscountAmount(wholesaleConfig);
+  const promoNotice =
+    promoCode && !wholesaleConfig.stackPromoWithBulk && summary.hasBulkItems
+      ? promoAmount > 0
+        ? 'Promo code applies only to non-bulk retail items.'
+        : 'Promo codes cannot be stacked with wholesale tier discounts.'
+      : null;
   const [promoInput, setPromoInput] = React.useState('');
   const [promoError, setPromoError] = React.useState('');
   const navigate = useLocaleNavigate();
@@ -89,6 +100,33 @@ export default function Cart() {
       />
 
       <Container className="py-10 md:py-12">
+        {wholesaleConfig.enabled ? (
+          <div className="mb-6 rounded-2xl border border-brand-200 bg-white px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-card">
+            <div className="flex items-center gap-2.5 text-sm">
+              <Layers className="h-4 w-4 text-brand-600 shrink-0" aria-hidden />
+              <span className="text-navy-950 font-medium">
+                {summary.wholesaleSavings > 0 ? (
+                  <>
+                    Wholesale tiers active — you are saving{' '}
+                    <strong className="text-success">€{summary.wholesaleSavings.toFixed(2)}</strong> on this order.
+                  </>
+                ) : (
+                  <>
+                    Reach {wholesaleConfig.globalMoq}+ units per compound to unlock automatic bulk discounts up to{' '}
+                    {Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent))}%.
+                  </>
+                )}
+              </span>
+            </div>
+            <LocaleLink
+              to="/wholesale"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:underline whitespace-nowrap"
+            >
+              Open bulk builder
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </LocaleLink>
+          </div>
+        ) : null}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
             {items.map((item, index) => (
@@ -104,6 +142,7 @@ export default function Cart() {
               >
                 <CartLineItem
                   item={item}
+                  pricing={summary.lines[index]}
                   onUpdateQuantity={(qty) =>
                     updateQuantity(item.productId, qty, item.specification)
                   }
@@ -114,10 +153,14 @@ export default function Cart() {
           </div>
 
           <OrderSummaryPanel
-            subtotal={getSubtotal()}
+            subtotal={summary.subtotal}
+            retailSubtotal={summary.retailSubtotal}
+            wholesaleSavings={summary.wholesaleSavings}
             discount={discount}
             discountPercent={discount}
-            total={getTotal()}
+            promoAmount={promoAmount}
+            promoNotice={promoNotice}
+            total={getTotal(wholesaleConfig)}
             promoCode={promoCode}
             promoInput={promoInput}
             promoError={promoError}

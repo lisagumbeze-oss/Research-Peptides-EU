@@ -1,5 +1,7 @@
 import { insertOrder, listOrders } from '../_lib/neonOrders.js';
 import { getUserFromRequest, isAdminUser } from '../_lib/auth.js';
+import { recomputeOrderOnServer } from '../_lib/orderPricing.js';
+import { ensureWholesaleTables } from '../_lib/wholesaleRepo.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -36,23 +38,44 @@ export default async function handler(req: any, res: any) {
         authUser?.id ||
         (typeof body.user_id === 'string' && UUID_RE.test(body.user_id) ? body.user_id : null);
 
-      if (!Array.isArray(body.items)) {
-        return res.status(400).json({ success: false, error: 'items must be an array' });
+      if (!Array.isArray(body.items) || body.items.length === 0) {
+        return res.status(400).json({ success: false, error: 'items must be a non-empty array' });
       }
-      const total = Number(body.total_amount);
-      if (!Number.isFinite(total) || total < 0) {
-        return res.status(400).json({ success: false, error: 'Invalid total_amount' });
-      }
+
+      await ensureWholesaleTables();
+      const shippingInput =
+        body.shipping_address && typeof body.shipping_address === 'object'
+          ? (body.shipping_address as Record<string, unknown>)
+          : {};
+
+      const recomputed = await recomputeOrderOnServer({
+        rawItems: body.items,
+        shippingAddress: shippingInput,
+        promoCode: typeof body.promo_code === 'string' ? body.promo_code : null,
+      });
+
+      const canonicalShippingAddress = {
+        ...shippingInput,
+        shipping_method: recomputed.shippingMethodName,
+        shipping_cost: recomputed.shippingCost,
+        crypto_discount_percent: recomputed.cryptoDiscountPercent,
+        crypto_discount: recomputed.cryptoDiscount,
+        promo_code: recomputed.promoCodeApplied,
+        promo_discount: recomputed.promoDiscount,
+        wholesale_savings: recomputed.wholesaleSavings,
+      };
 
       const order = await insertOrder({
         id,
         user_id: userId,
-        items: body.items,
-        total_amount: total,
+        items: recomputed.items,
+        total_amount: recomputed.totalAmount,
         currency: typeof body.currency === 'string' ? body.currency : 'EUR',
         status: typeof body.status === 'string' ? body.status : 'pending',
-        shipping_address: body.shipping_address || {},
+        shipping_address: canonicalShippingAddress,
         crypto_tx_hash: body.crypto_tx_hash || null,
+        wholesale_savings: recomputed.wholesaleSavings,
+        pricing_breakdown: recomputed.pricingBreakdown,
       });
 
       return res.status(201).json({ success: true, order });

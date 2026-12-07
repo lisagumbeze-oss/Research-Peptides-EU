@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import { useAuthStore } from './store/useAuthStore';
 import { useWishlistStore } from './store/useWishlistStore';
+import { useWholesaleStore } from './store/useWholesaleStore';
 import { supabase } from './supabase';
 
 /** Keep home in the main chunk for first paint; lazy-load the rest. */
@@ -23,6 +24,7 @@ const Wishlist = lazy(() => import('./pages/Wishlist'));
 const Search = lazy(() => import('./pages/Search'));
 const Categories = lazy(() => import('./pages/Categories'));
 const CategoryLanding = lazy(() => import('./pages/CategoryLanding'));
+const Wholesale = lazy(() => import('./pages/Wholesale'));
 const Login = lazy(() => import('./pages/Login'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const Shipping = lazy(() => import('./pages/Shipping'));
@@ -41,6 +43,11 @@ const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 export default function App() {
   const { setUser, fetchProfile, setAuthReady } = useAuthStore();
   const { fetchWishlist } = useWishlistStore();
+  const fetchWholesaleConfig = useWholesaleStore((s) => s.fetchConfig);
+
+  React.useEffect(() => {
+    void fetchWholesaleConfig();
+  }, [fetchWholesaleConfig]);
 
   React.useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -93,6 +100,7 @@ function AppRoutes() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
+          <Route path="wholesale" element={<Wholesale />} />
           <Route path="product/:slug" element={<ProductDetails />} />
           <Route path="product/:id" element={<ProductDetails />} />
           <Route path="cart" element={<Cart />} />

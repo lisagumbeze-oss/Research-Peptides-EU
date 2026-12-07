@@ -1,13 +1,15 @@
 import { LocaleLink } from '../../i18n/LocaleLink';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Layers, Minus, Plus, Trash2 } from 'lucide-react';
 import { ProductImagePlaceholder } from '../products/ProductImagePlaceholder';
 import { formatCurrency } from '../../lib/utils';
 import { productPath } from '../../lib/productUrl';
 import { cn } from '../../lib/utils';
+import type { PricedCartLine } from '../../../shared/wholesalePricing';
 
 export type CartLineItemData = {
   productId: string;
   title: string;
+  slug?: string | null;
   price: number;
   quantity: number;
   imageUrl?: string;
@@ -16,12 +18,31 @@ export type CartLineItemData = {
 
 type CartLineItemProps = {
   item: CartLineItemData;
+  pricing?: PricedCartLine;
   compact?: boolean;
   onUpdateQuantity: (qty: number) => void;
   onRemove: () => void;
 };
 
-export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove }: CartLineItemProps) {
+export function CartLineItem({
+  item,
+  pricing,
+  compact = false,
+  onUpdateQuantity,
+  onRemove,
+}: CartLineItemProps) {
+  const effectiveUnitPrice = pricing?.unitPrice ?? item.price;
+  const retailUnitPrice = pricing?.retailUnitPrice ?? item.price;
+  const lineTotal = pricing?.lineTotal ?? effectiveUnitPrice * item.quantity;
+  const lineSavings = pricing?.lineSavings ?? 0;
+  const isBulk = Boolean(pricing?.isBulkApplied);
+  const nextTier = pricing?.nextTier ?? null;
+  const exceedsStock = Boolean(
+    pricing?.availableStock != null &&
+      pricing.availableStock > 0 &&
+      pricing.exceedsStock,
+  );
+
   return (
     <div
       className={cn(
@@ -49,7 +70,7 @@ export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove
 
       <div className="flex-1 min-w-0 flex flex-col">
         <LocaleLink
-          to={productPath({ title: item.title })}
+          to={productPath({ slug: item.slug, title: item.title })}
           className={cn(
             'font-display font-bold text-navy-950 hover:text-brand-600 transition-colors line-clamp-2',
             compact ? 'text-sm' : 'text-base',
@@ -57,19 +78,63 @@ export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove
         >
           {item.title}
         </LocaleLink>
-        {item.specification ? (
-          <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wide text-steel-600 bg-mist-50 px-2 py-0.5 rounded-md w-fit">
-            {item.specification}
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+          {item.specification ? (
+            <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-steel-600 bg-mist-50 px-2 py-0.5 rounded-md w-fit">
+              {item.specification}
+            </span>
+          ) : null}
+          {isBulk && pricing ? (
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-success bg-success/10 px-2 py-0.5 rounded-md">
+              <Layers className="h-3 w-3" aria-hidden />
+              {pricing.tierLabel} (−{pricing.discountPercent}%)
+            </span>
+          ) : null}
+        </div>
+
+        <div className="flex items-baseline gap-2 mt-1">
+          <p className="text-brand-600 font-semibold text-sm tabular-nums">
+            {formatCurrency(effectiveUnitPrice)}
+          </p>
+          {isBulk && retailUnitPrice > effectiveUnitPrice ? (
+            <span className="text-xs text-silver-400 line-through tabular-nums">
+              {formatCurrency(retailUnitPrice)}
+            </span>
+          ) : null}
+          {lineSavings > 0 ? (
+            <span className="text-[11px] font-bold text-success tabular-nums">
+              Save {formatCurrency(lineSavings)}
+            </span>
+          ) : null}
+        </div>
+
+        {nextTier ? (
+          <p className="text-[11px] font-semibold text-brand-700 mt-1">
+            Add{' '}
+            <button
+              type="button"
+              onClick={() => onUpdateQuantity(item.quantity + nextTier.unitsNeeded)}
+              className="underline font-bold hover:text-brand-800"
+            >
+              {nextTier.unitsNeeded} more
+            </button>{' '}
+            to reach {nextTier.nextTier.label} (−{nextTier.potentialSavingsPercent}%)
+          </p>
         ) : null}
-        <p className="text-brand-600 font-semibold text-sm mt-1 tabular-nums">{formatCurrency(item.price)}</p>
+
+        {exceedsStock && pricing?.availableStock != null ? (
+          <p className="text-[11px] font-semibold text-amber-700 mt-1 flex items-center gap-1">
+            <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
+            Only {pricing.availableStock} in stock
+          </p>
+        ) : null}
 
         <div className="flex items-center justify-between mt-auto pt-3 gap-2">
           <div className="flex items-center border border-brand-100 rounded-xl overflow-hidden bg-mist-50">
             <button
               type="button"
               onClick={() => onUpdateQuantity(Math.max(1, item.quantity - 1))}
-              className="p-2 text-steel-600 hover:bg-brand-50 transition-colors motion-safe:active:scale-95"
+              className="min-w-[36px] min-h-[36px] p-2 text-steel-600 hover:bg-brand-50 transition-colors motion-safe:active:scale-95 flex items-center justify-center"
               aria-label={`Decrease quantity of ${item.title}`}
             >
               <Minus className="h-3.5 w-3.5" />
@@ -80,7 +145,7 @@ export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove
             <button
               type="button"
               onClick={() => onUpdateQuantity(item.quantity + 1)}
-              className="p-2 text-steel-600 hover:bg-brand-50 transition-colors motion-safe:active:scale-95"
+              className="min-w-[36px] min-h-[36px] p-2 text-steel-600 hover:bg-brand-50 transition-colors motion-safe:active:scale-95 flex items-center justify-center"
               aria-label={`Increase quantity of ${item.title}`}
             >
               <Plus className="h-3.5 w-3.5" />
@@ -89,7 +154,7 @@ export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove
           <button
             type="button"
             onClick={onRemove}
-            className="text-error hover:bg-red-50 text-xs font-semibold flex items-center gap-1 px-2 py-1 rounded-lg transition-colors"
+            className="text-error hover:bg-red-50 text-xs font-semibold flex items-center gap-1 px-2 py-1 rounded-lg transition-colors min-h-[36px]"
             aria-label={`Remove ${item.title}`}
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -100,7 +165,7 @@ export function CartLineItem({ item, compact = false, onUpdateQuantity, onRemove
 
       {!compact && (
         <div className="hidden sm:block text-lg font-display font-bold text-navy-950 tabular-nums shrink-0">
-          {formatCurrency(item.price * item.quantity)}
+          {formatCurrency(lineTotal)}
         </div>
       )}
     </div>

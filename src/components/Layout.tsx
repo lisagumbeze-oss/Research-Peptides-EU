@@ -1,7 +1,9 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
-import { ArrowUp } from 'lucide-react';
+import { LocaleLink } from '../i18n/LocaleLink';
+import { stripLocaleFromPath } from '../i18n/routing';
+import { ArrowUp, Layers } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useSearchStore } from '../store/useSearchStore';
@@ -26,6 +28,9 @@ import { RouteChunkErrorBoundary } from './RouteChunkErrorBoundary';
 import { postNewsletterSubscribe } from '../lib/transactionalEmailApi';
 import { overlayMotion } from '../design-system/motion';
 import { useChromeStore } from '../store/useChromeStore';
+import { WholesaleAnnouncementBar } from './wholesale/WholesaleAnnouncementBar';
+import { useWholesaleStore } from '../store/useWholesaleStore';
+import { trackWholesaleEvent } from '../lib/analytics';
 
 function LayoutShell() {
   const { user, profile, setUser } = useAuthStore();
@@ -41,6 +46,16 @@ function LayoutShell() {
   const [newsletterError, setNewsletterError] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
   const backToTopMotion = overlayMotion(Boolean(reduceMotion));
+  const wholesaleEnabled = useWholesaleStore((s) => s.config.enabled);
+  const pathWithoutLocale = stripLocaleFromPath(location.pathname);
+  const showMobileWholesaleShortcut =
+    wholesaleEnabled &&
+    !cookieBannerOpen &&
+    !mobileNavOpen &&
+    (pathWithoutLocale === '/' ||
+      pathWithoutLocale === '/shop' ||
+      pathWithoutLocale === '/categories' ||
+      pathWithoutLocale.startsWith('/category/'));
 
   const handleLogin = () => navigate('/login');
 
@@ -107,6 +122,7 @@ function LayoutShell() {
       </a>
 
       <div className="sticky top-0 z-50 isolate">
+        <WholesaleAnnouncementBar />
         <LiveTicker />
         <Header
           onLogin={handleLogin}
@@ -159,6 +175,17 @@ function LayoutShell() {
       </AnimatePresence>
 
       <MobileBottomNav />
+      {showMobileWholesaleShortcut && (
+        <LocaleLink
+          to="/wholesale"
+          onClick={() => trackWholesaleEvent('wholesale_nav_click', { source: 'mobile_floating' })}
+          className="md:hidden fixed bottom-above-mobile-nav right-4 z-40 inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-navy-950 text-white border border-brand-400/40 shadow-elevated text-xs font-bold tracking-wide hover:bg-brand-600 transition-colors"
+          aria-label="Open wholesale and bulk ordering"
+        >
+          <Layers className="h-4 w-4 text-brand-300" aria-hidden />
+          <span>Wholesale</span>
+        </LocaleLink>
+      )}
       {!location.pathname.includes('/admin') && !cookieBannerOpen && <SalesNotification />}
       <CartDrawer />
       <Omnisearch />

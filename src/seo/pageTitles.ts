@@ -17,6 +17,13 @@ export const PAGE_TITLES: Record<string, TitleEntry> = {
     fr: 'Boutique European Peptide | Catalogue de recherche',
     es: 'Comprar péptidos en España y Europa | Catálogo de investigación',
   },
+  '/wholesale': {
+    en: 'Wholesale & Bulk Peptides EU | Research Peptides EU',
+    nl: 'Groothandel & Bulk Peptiden EU | Research Peptides EU',
+    de: 'Großhandel & Bulk Peptide EU | Research Peptides EU',
+    fr: 'Peptides en Gros & Vrac UE | Research Peptides EU',
+    es: 'Péptidos al por Mayor y Granel UE | Research Peptides EU',
+  },
   '/categories': { en: 'Categories', nl: 'Categorieën', de: 'Kategorien', fr: 'Catégories', es: 'Categorías de péptidos' },
   '/peptide-guide': {
     en: 'Peptide Guide',

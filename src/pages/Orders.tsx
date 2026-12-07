@@ -108,6 +108,14 @@ export default function Orders() {
                       {formatCurrency(order.total_amount)}
                     </p>
                   </div>
+                  {Number(order.wholesale_savings) > 0 ? (
+                    <div>
+                      <p className="text-caption text-success">Bulk savings</p>
+                      <p className="text-sm font-bold text-success tabular-nums">
+                        −{formatCurrency(Number(order.wholesale_savings))}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
                 <div className="text-right">
                   <p className="text-caption text-brand-600">Order ID</p>
@@ -177,6 +185,11 @@ export default function Orders() {
                         </LocaleLink>
                         <p className="text-xs text-steel-600">
                           Qty {item.quantity} · {formatCurrency(item.price)}
+                          {item.tier_snapshot?.is_bulk_applied ? (
+                            <span className="ml-2 inline-block rounded-md bg-success/10 text-success px-1.5 py-0.5 text-[10px] font-bold">
+                              {item.tier_snapshot.tier_label} (−{item.tier_snapshot.discount_percent}%)
+                            </span>
+                          ) : null}
                         </p>
                       </div>
                     </div>

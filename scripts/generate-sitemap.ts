@@ -51,6 +51,7 @@ const LOCALES = [
 const STATIC_PATHS = [
   '/',
   '/shop',
+  '/wholesale',
   '/categories',
   '/faq',
   '/shipping',
@@ -180,7 +181,7 @@ async function main() {
   const entries: string[] = [];
 
   for (const p of STATIC_PATHS) {
-    const priority = p === '/' ? '1.0' : p === '/shop' ? '0.9' : '0.7';
+    const priority = p === '/' ? '1.0' : p === '/shop' ? '0.9' : p === '/wholesale' ? '0.85' : '0.7';
     const changefreq = p === '/' || p === '/shop' ? 'daily' : 'weekly';
     entries.push(urlEntry(p, priority, changefreq));
   }

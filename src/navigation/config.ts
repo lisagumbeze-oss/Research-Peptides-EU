@@ -7,12 +7,13 @@ export type NavLinkItem = {
 export type MegaMenuId = 'shop' | 'research';
 
 export type PrimaryNavItem =
-  | { labelKey: string; href: string }
+  | { labelKey: string; href: string; highlight?: boolean }
   | { labelKey: string; megaMenu: MegaMenuId };
 
 export const primaryNav: PrimaryNavItem[] = [
   { labelKey: 'primary.home', href: '/' },
   { labelKey: 'primary.shop', megaMenu: 'shop' },
+  { labelKey: 'primary.wholesale', href: '/wholesale', highlight: true },
   { labelKey: 'primary.research', megaMenu: 'research' },
   { labelKey: 'primary.blog', href: '/blog' },
   { labelKey: 'primary.contact', href: '/contact' },
@@ -48,6 +49,7 @@ export const researchTools: NavLinkItem[] = [
 
 export const footerInventory: NavLinkItem[] = [
   { labelKey: 'footer.fullCatalog', href: '/shop' },
+  { labelKey: 'footer.wholesale', href: '/wholesale' },
   { labelKey: 'footer.categories', href: '/categories' },
   { labelKey: 'footer.tirzepatide', href: '/product/tirzepatide' },
   { labelKey: 'footer.semaglutide', href: '/product/semaglutide' },

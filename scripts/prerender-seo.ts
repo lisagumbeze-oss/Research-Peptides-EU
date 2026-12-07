@@ -14,6 +14,11 @@ import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { createClient } from '@supabase/supabase-js';
+import {
+  DEFAULT_WHOLESALE_CONFIG,
+  getTiers,
+  isProductWholesaleEligible,
+} from '../shared/wholesalePricing.js';
 
 const SITE_ORIGIN = (() => {
   let origin = (process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(/\/+$/, '');
@@ -95,6 +100,29 @@ const PAGE_META: Record<
       de: 'Geprüfte Forschungssubstanzen mit COA, EUR-Preisen und EU-Versand.',
       fr: 'Composés de recherche vérifiés avec COA, tarifs EUR et livraison UE.',
       es: 'Compuestos de investigación verificados con COA, precios EUR y envío UE.',
+    },
+  },
+  '/wholesale': {
+    titles: {
+      en: 'Wholesale & Bulk Peptides EU | Research Peptides EU',
+      nl: 'Groothandel & Bulk Peptiden EU | Research Peptides EU',
+      de: 'Großhandel & Bulk Peptide EU | Research Peptides EU',
+      fr: 'Peptides en Gros & Vrac UE | Research Peptides EU',
+      es: 'Péptidos al por Mayor y Granel UE | Research Peptides EU',
+    },
+    h1: {
+      en: 'Wholesale & Bulk Orders',
+      nl: 'Groothandel & Bulkbestellingen',
+      de: 'Großhandel & Sammelbestellungen',
+      fr: 'Commandes en Gros & Vrac',
+      es: 'Pedidos al por Mayor y Granel',
+    },
+    blurb: {
+      en: 'Save up to 15% on research peptides in bulk from Research Peptides EU. Transparent quantity tiers starting at 10 units, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.',
+      nl: 'Bespaar tot 15% op bulk research peptiden bij Research Peptides EU. Transparante staffelprijzen vanaf 10 stuks, EUR-prijzen en verzending vanuit Nederland.',
+      de: 'Sparen Sie bis zu 15% bei Großbestellungen von Forschungspeptiden. Transparente Mengenrabatte ab 10 Einheiten, EUR-Preise und Versand aus den Niederlanden.',
+      fr: 'Économisez jusqu’à 15% sur vos commandes en gros de peptides de recherche. Paliers publics dès 10 unités, tarifs EUR et expédition depuis les Pays-Bas.',
+      es: 'Ahorra hasta un 15% en péptidos de investigación al por mayor en Research Peptides EU. Descuentos por volumen desde 10 unidades, precios en EUR y envío desde Países Bajos.',
     },
   },
   '/faq': {
@@ -357,6 +385,44 @@ function productJsonLd(product: ProductRow, locale: string, productPath: string)
   const url = absoluteUrl(locale, productPath);
   const images = (product.images ?? []).filter(Boolean);
   const inStock = Number(product.inventory ?? 0) > 0;
+  const availability = inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+  const eligible = isProductWholesaleEligible(product, DEFAULT_WHOLESALE_CONFIG);
+  const tiers = eligible ? getTiers(product, DEFAULT_WHOLESALE_CONFIG) : [];
+  const tierOffers = tiers.map((tier) => ({
+    '@type': 'Offer',
+    name: `${tier.label} (${tier.minQty}${tier.maxQty ? `–${tier.maxQty}` : '+'} units)`,
+    url,
+    priceCurrency: 'EUR',
+    price: tier.unitPrice,
+    availability,
+    itemCondition: 'https://schema.org/NewCondition',
+    eligibleQuantity: {
+      '@type': 'QuantitativeValue',
+      minValue: tier.minQty,
+      ...(tier.maxQty != null ? { maxValue: tier.maxQty } : {}),
+    },
+  }));
+
+  const offersBlock =
+    tierOffers.length > 1
+      ? {
+          '@type': 'AggregateOffer',
+          url,
+          priceCurrency: 'EUR',
+          lowPrice: Math.min(...tierOffers.map((o) => o.price)),
+          highPrice: Math.max(...tierOffers.map((o) => o.price)),
+          offerCount: tierOffers.length,
+          offers: tierOffers,
+        }
+      : {
+          '@type': 'Offer',
+          url,
+          priceCurrency: 'EUR',
+          price: Number(product.price) || 0,
+          availability,
+          itemCondition: 'https://schema.org/NewCondition',
+        };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -366,14 +432,7 @@ function productJsonLd(product: ProductRow, locale: string, productPath: string)
     sku: product.slug ?? String(product.id),
     url,
     brand: { '@type': 'Brand', name: BRAND },
-    offers: {
-      '@type': 'Offer',
-      url,
-      priceCurrency: 'EUR',
-      price: Number(product.price) || 0,
-      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-    },
+    offers: offersBlock,
   };
 }
 
@@ -469,6 +528,7 @@ function buildBodyMain(opts: {
         <p><a href="${escapeAttr(home)}">${escapeHtml(BRAND)}</a></p>
         <nav aria-label="Primary">
           <a href="${escapeAttr(shop)}">Shop</a>
+          · <a href="${escapeAttr(localePath(opts.locale, '/wholesale'))}">Wholesale</a>
           · <a href="${escapeAttr(localePath(opts.locale, '/faq'))}">FAQ</a>
           · <a href="${escapeAttr(localePath(opts.locale, '/peptide-guide'))}">Peptide guide</a>
           · <a href="${escapeAttr(localePath(opts.locale, '/contact'))}">Contact</a>
@@ -597,7 +657,7 @@ async function main() {
       const meta = PAGE_META[routePath];
       const title = titleForStatic(routePath, locale);
       const description =
-        routePath === '/' || routePath === '/shop'
+        routePath === '/' || routePath === '/shop' || routePath === '/wholesale'
           ? pickLocalized(meta.blurb, locale)
           : descriptionForLocale(locale);
       const jsonLd: unknown[] = [
@@ -608,8 +668,55 @@ async function main() {
       if (routePath === '/shop' && products.length > 0) {
         jsonLd.push(itemListJsonLd(products, locale));
       }
+      if (routePath === '/wholesale') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl(locale, '/') },
+            { '@type': 'ListItem', position: 2, name: 'Wholesale', item: absoluteUrl(locale, '/wholesale') },
+          ],
+        });
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is the minimum order quantity (MOQ) for wholesale pricing?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `Automatic quantity-tier discounts start at ${DEFAULT_WHOLESALE_CONFIG.globalMoq} units on eligible compounds with no login or approval required.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How are European bulk peptide orders shipped and paid?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Orders dispatch from Boxtel, Netherlands across Europe with free EU shipping over €500, and support Cryptocurrency (-10% extra discount) or Bank Transfer (€100+).',
+              },
+            },
+          ],
+        });
+      }
 
       let extraHtml = '';
+      if (routePath === '/wholesale') {
+        extraHtml = `
+          <section>
+            <h2>Public Quantity Tier Discounts</h2>
+            <ul>
+              <li>Retail (1–9 units): Standard EUR catalog pricing</li>
+              <li>Bulk 1 (10–49 units): 5% automatic discount</li>
+              <li>Bulk 2 (50–99 units): 10% automatic discount</li>
+              <li>Bulk 3 (100+ units): 15% automatic discount</li>
+            </ul>
+            <h2>European Laboratory Bulk Supply</h2>
+            <p>${escapeHtml(BRAND)} supplies European laboratories, university departments, and analytical facilities with third-party tested peptides, SARMs, and reconstitution water in EUR from our Netherlands hub. Browse <a href="${escapeAttr(localePath(locale, '/shop'))}">the full catalog</a>, <a href="${escapeAttr(localePath(locale, '/coas'))}">COA library</a>, and <a href="${escapeAttr(localePath(locale, '/shipping'))}">EU shipping options</a>.</p>
+          </section>
+        `;
+      }
       if (routePath === '/shop' && products.length > 0) {
         const links = products
           .slice(0, 60)

@@ -11,6 +11,7 @@ import { useSearchStore } from '../../store/useSearchStore';
 import { primaryNav, type MegaMenuId } from '../../navigation/config';
 import { Button, CountBadge } from '../../design-system';
 import { cn } from '../../lib/utils';
+import { trackWholesaleEvent } from '../../lib/analytics';
 import LanguageSwitcher from './LanguageSwitcher';
 import MegaMenu from './MegaMenu';
 import AccountMenu from './AccountMenu';
@@ -128,11 +129,20 @@ export default function Header({
                 <LocaleLink
                   key={item.href}
                   to={item.href}
+                  onClick={
+                    item.href === '/wholesale'
+                      ? () => trackWholesaleEvent('wholesale_nav_click', { source: 'header' })
+                      : undefined
+                  }
                   className={cn(
-                    'px-4 py-2 rounded-xl text-sm font-semibold transition-colors',
-                    pathWithoutLocale === item.href
-                      ? 'text-brand-600 bg-brand-50'
-                      : 'text-steel-600 hover:text-brand-600 hover:bg-brand-50/60',
+                    'px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap',
+                    item.highlight
+                      ? pathWithoutLocale === item.href
+                        ? 'bg-brand-500 text-white shadow-card'
+                        : 'bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100'
+                      : pathWithoutLocale === item.href
+                        ? 'text-brand-600 bg-brand-50'
+                        : 'text-steel-600 hover:text-brand-600 hover:bg-brand-50/60',
                   )}
                 >
                   {tNav(item.labelKey)}

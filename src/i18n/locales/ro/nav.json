@@ -4,7 +4,8 @@
     "shop": "Magazin",
     "research": "Cercetare",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "wholesale": "Engros"
   },
   "research": {
     "peptideGuide": "Ghid peptide",
@@ -31,7 +32,8 @@
     "about": "Despre noi",
     "terms": "Termeni",
     "privacy": "Confidențialitate și GDPR",
-    "returns": "Returnări"
+    "returns": "Returnări",
+    "wholesale": "Comenzi angro"
   },
   "mega": {
     "browseCatalog": "Răsfoiește catalogul",

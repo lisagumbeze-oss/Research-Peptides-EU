@@ -4,7 +4,8 @@
     "shop": "Tienda",
     "research": "Investigación",
     "blog": "Blog",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "wholesale": "Mayorista"
   },
   "research": {
     "peptideGuide": "Guía de péptidos",
@@ -40,7 +41,8 @@
     "about": "Research Peptides Europe",
     "terms": "Términos",
     "privacy": "Privacidad y RGPD",
-    "returns": "Devoluciones"
+    "returns": "Devoluciones",
+    "wholesale": "Pedidos al por mayor"
   },
   "mega": {
     "browseCatalog": "Explorar catálogo",

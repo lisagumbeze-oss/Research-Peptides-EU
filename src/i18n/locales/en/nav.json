@@ -2,6 +2,7 @@
   "primary": {
     "home": "Home",
     "shop": "Shop",
+    "wholesale": "Wholesale",
     "research": "Research",
     "blog": "Blog",
     "contact": "Contact"
@@ -24,6 +25,7 @@
     "research": "Research",
     "legal": "Legal",
     "fullCatalog": "Buy peptides online UK & Europe",
+    "wholesale": "Wholesale & Bulk Orders",
     "categories": "Categories",
     "tirzepatide": "Tirzepatide research peptide",
     "semaglutide": "Semaglutide GLP-1 research peptide",

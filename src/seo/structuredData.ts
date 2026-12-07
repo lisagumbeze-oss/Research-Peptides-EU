@@ -11,6 +11,12 @@ import { DEFAULT_CURRENCY } from '../lib/currency';
 import { pathWithLocale } from '../i18n/routing';
 import type { LocaleCode } from '../i18n/locales';
 import { productPath } from '../lib/productUrl';
+import {
+  DEFAULT_WHOLESALE_CONFIG,
+  getTiers,
+  isProductWholesaleEligible,
+  type WholesaleConfig,
+} from '../../shared/wholesalePricing';
 
 export function siteOrigin(): string {
   return siteOriginFromConfig();
@@ -123,11 +129,55 @@ type ProductRow = {
   review_count?: number | null;
 };
 
-export function productJsonLd(product: ProductRow, locale: LocaleCode) {
+export function productJsonLd(
+  product: ProductRow,
+  locale: LocaleCode,
+  wholesaleConfig: WholesaleConfig = DEFAULT_WHOLESALE_CONFIG,
+) {
   const path = productPath(product);
   const url = `${siteOrigin()}${pathWithLocale(locale, path)}`;
   const images = (product.images ?? []).filter(Boolean);
   const inStock = Number(product.inventory ?? 0) > 0;
+  const availability = inStock
+    ? 'https://schema.org/InStock'
+    : 'https://schema.org/OutOfStock';
+
+  const eligible = isProductWholesaleEligible(product, wholesaleConfig);
+  const tiers = eligible ? getTiers(product, wholesaleConfig) : [];
+  const tierOffers = tiers.map((tier) => ({
+    '@type': 'Offer',
+    name: `${tier.label} (${tier.minQty}${tier.maxQty ? `–${tier.maxQty}` : '+'} units)`,
+    url,
+    priceCurrency: DEFAULT_CURRENCY,
+    price: tier.unitPrice,
+    availability,
+    itemCondition: 'https://schema.org/NewCondition',
+    eligibleQuantity: {
+      '@type': 'QuantitativeValue',
+      minValue: tier.minQty,
+      ...(tier.maxQty != null ? { maxValue: tier.maxQty } : {}),
+    },
+  }));
+
+  const offersBlock =
+    tierOffers.length > 1
+      ? {
+          '@type': 'AggregateOffer',
+          url,
+          priceCurrency: DEFAULT_CURRENCY,
+          lowPrice: Math.min(...tierOffers.map((o) => o.price)),
+          highPrice: Math.max(...tierOffers.map((o) => o.price)),
+          offerCount: tierOffers.length,
+          offers: tierOffers,
+        }
+      : {
+          '@type': 'Offer',
+          url,
+          priceCurrency: DEFAULT_CURRENCY,
+          price: Number(product.price) || 0,
+          availability,
+          itemCondition: 'https://schema.org/NewCondition',
+        };
 
   return {
     '@context': 'https://schema.org',
@@ -138,16 +188,7 @@ export function productJsonLd(product: ProductRow, locale: LocaleCode) {
     sku: product.slug ?? String(product.id),
     url,
     brand: { '@type': 'Brand', name: BRAND_NAME },
-    offers: {
-      '@type': 'Offer',
-      url,
-      priceCurrency: DEFAULT_CURRENCY,
-      price: Number(product.price) || 0,
-      availability: inStock
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-    },
+    offers: offersBlock,
     ...(product.rating != null && Number(product.review_count) > 0
       ? {
           aggregateRating: {

@@ -70,11 +70,13 @@ export async function insertOrder(input: {
   status?: string;
   shipping_address?: unknown;
   crypto_tx_hash?: string | null;
+  wholesale_savings?: number;
+  pricing_breakdown?: unknown;
 }): Promise<Record<string, any>> {
   const sql = getNeonSql();
   const rows = await sql`
     INSERT INTO orders (
-      id, user_id, items, total_amount, currency, status, shipping_address, crypto_tx_hash
+      id, user_id, items, total_amount, currency, status, shipping_address, crypto_tx_hash, wholesale_savings, pricing_breakdown
     ) VALUES (
       ${input.id}::uuid,
       ${input.user_id || null}::uuid,
@@ -83,7 +85,9 @@ export async function insertOrder(input: {
       ${input.currency || 'EUR'},
       ${input.status || 'pending'},
       ${JSON.stringify(input.shipping_address ?? {})}::jsonb,
-      ${input.crypto_tx_hash || null}
+      ${input.crypto_tx_hash || null},
+      ${Number(input.wholesale_savings || 0)},
+      ${input.pricing_breakdown ? JSON.stringify(input.pricing_breakdown) : null}::jsonb
     )
     RETURNING *
   `;

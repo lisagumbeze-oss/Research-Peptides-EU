@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { useCartStore } from '../store/useCartStore';
 import { useAuthStore } from '../store/useAuthStore';
+import { useWholesaleStore } from '../store/useWholesaleStore';
 import { formatCurrency, DEFAULT_CURRENCY, cn } from '../lib/utils';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
 import { CheckCircle, Loader2, Truck, Package, Globe, Shield, Landmark, Wallet } from 'lucide-react';
@@ -12,6 +13,7 @@ import { postOrderCreatedEmail, postBtcPaymentDeclared } from '../lib/transactio
 import { createOrder } from '../lib/ordersApi';
 import { CheckoutSkeleton } from '../components/Skeleton';
 import { PRIMARY_PROMO_CODE, PROMO_DISCOUNT_PERCENT, isValidPromoCode } from '../lib/promoCodes';
+import { getAvailableShippingMethods } from '../../shared/checkoutPricing';
 import { Button, Container, FormError } from '../design-system';
 import { accordionMotion, scaleInVariants } from '../design-system/motion';
 import { CatalogPageHeader } from '../components/catalog/CatalogPageHeader';
@@ -62,7 +64,9 @@ const ALL_PAYMENT_METHODS: Array<{
 export default function Checkout() {
   usePageSeo({ canonicalPath: '/checkout', noindex: true });
   const { t } = useTranslation('checkout');
-  const { items, getTotal, getSubtotal, clearCart, hasHydrated } = useCartStore();
+  const { items, promoCode: cartPromoCode, getWholesaleSummary, clearCart, hasHydrated } =
+    useCartStore();
+  const wholesaleConfig = useWholesaleStore((s) => s.config);
   const { user } = useAuthStore();
   const navigate = useLocaleNavigate();
   const reduceMotion = useReducedMotion();
@@ -87,14 +91,17 @@ export default function Checkout() {
   const [paymentDeclared, setPaymentDeclared] = useState(false);
   const [lockedTotals, setLockedTotals] = useState<{
     subtotal: number;
+    wholesaleSavings: number;
     promoDiscount: number;
     cryptoDiscount: number;
     shippingCost: number;
     finalTotal: number;
   } | null>(null);
 
-  const [promoCode, setPromoCode] = useState('');
-  const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [promoCode, setPromoCode] = useState(() => cartPromoCode || '');
+  const [appliedPromoCode, setAppliedPromoCode] = useState<string | null>(() =>
+    cartPromoCode && isValidPromoCode(cartPromoCode) ? PRIMARY_PROMO_CODE : null,
+  );
   const [promoError, setPromoError] = useState('');
   const [showPromo, setShowPromo] = useState(false);
   const [shippingErrors, setShippingErrors] = useState<Record<string, string>>({});
@@ -124,33 +131,8 @@ export default function Checkout() {
     return <CheckoutSkeleton />;
   }
 
-  // Get available methods based on country and total
-  const getAvailableMethods = () => {
-    const subtotal = getSubtotal();
-    let baseMethods = [];
-    let threshold = 500;
-
-    if (isEuropeanCountry(shipping.country)) {
-      baseMethods = SHIPPING_METHODS.EUROPE;
-      threshold = 500;
-    } else if (shipping.country === 'United Kingdom') {
-      baseMethods = SHIPPING_METHODS.UK;
-      threshold = 500;
-    } else {
-      baseMethods = SHIPPING_METHODS.INTL;
-      threshold = 1000;
-    }
-
-    if (subtotal >= threshold) {
-      return [
-        { id: 'free', name: 'Free Shipping', subtext: 'Complimentary Delivery', price: 0 },
-        ...baseMethods
-      ];
-    }
-    return baseMethods;
-  };
-
-  const availableMethods = getAvailableMethods();
+  const wholesaleSummary = getWholesaleSummary(wholesaleConfig);
+  const availableMethods = getAvailableShippingMethods(shipping.country, wholesaleSummary.subtotal);
   
   // Auto-select Free Shipping if it becomes available, or keep current selection if still valid
   React.useEffect(() => {
@@ -164,9 +146,15 @@ export default function Checkout() {
 
   const selectedMethod = availableMethods.find(m => m.id === selectedShippingId) || availableMethods[0];
   const shippingCost = selectedMethod.price;
-  
-  const subtotalValue = getSubtotal();
-  const promoDiscountValue = Math.min(appliedDiscount, subtotalValue);
+
+  const subtotalValue = wholesaleSummary.subtotal;
+  const wholesaleSavingsValue = wholesaleSummary.wholesaleSavings;
+  const promoEligibleCents = wholesaleConfig.stackPromoWithBulk
+    ? wholesaleSummary.subtotalCents
+    : wholesaleSummary.retailEligibleSubtotalCents;
+  const promoDiscountValue = appliedPromoCode
+    ? Math.min(subtotalValue, Math.round((promoEligibleCents * PROMO_DISCOUNT_PERCENT) / 100) / 100)
+    : 0;
   const orderTotalBeforePayment = subtotalValue - promoDiscountValue + shippingCost;
   const merchandiseNet = Math.max(0, subtotalValue - promoDiscountValue);
   const cryptoDiscountValue =
@@ -186,12 +174,16 @@ export default function Checkout() {
 
   const applyPromo = () => {
     if (isValidPromoCode(promoCode)) {
-      const discount = getSubtotal() * (PROMO_DISCOUNT_PERCENT / 100);
-      setAppliedDiscount(discount);
+      if (!wholesaleConfig.stackPromoWithBulk && wholesaleSummary.hasBulkItems && wholesaleSummary.retailEligibleSubtotalCents <= 0) {
+        setAppliedPromoCode(null);
+        setPromoError('Promo codes cannot be stacked with wholesale tier discounts.');
+        return;
+      }
+      setAppliedPromoCode(PRIMARY_PROMO_CODE);
       setPromoError('');
     } else {
       setPromoError(`Invalid code. Try ${PRIMARY_PROMO_CODE}`);
-      setAppliedDiscount(0);
+      setAppliedPromoCode(null);
     }
   };
 
@@ -283,6 +275,7 @@ export default function Checkout() {
     try {
       setLockedTotals({
         subtotal: subtotalValue,
+        wholesaleSavings: wholesaleSavingsValue,
         promoDiscount: promoDiscountValue,
         cryptoDiscount: cryptoDiscountValue,
         shippingCost,
@@ -296,17 +289,23 @@ export default function Checkout() {
       const orderData = {
         id: generatedId,
         user_id: user?.id || null,
-        items: items,
+        items: items.map((item, idx) => ({
+          ...item,
+          price: wholesaleSummary.lines[idx]?.unitPrice ?? item.price,
+        })),
         total_amount: finalTotalValue,
         currency: DEFAULT_CURRENCY,
         status: 'pending',
+        promo_code: appliedPromoCode,
         shipping_address: {
           ...shipping,
           payment_method: paymentMethod,
+          shipping_method_id: selectedMethod.id,
           shipping_method: selectedMethod.name,
           shipping_cost: shippingCost,
           crypto_discount_percent: paymentMethod === 'crypto' ? CRYPTO_PAYMENT_DISCOUNT_PERCENT : 0,
           crypto_discount: cryptoDiscountValue,
+          wholesale_savings: wholesaleSavingsValue,
           attestation: {
             terms_accepted: true,
             attested_at: new Date().toISOString(),
@@ -314,8 +313,21 @@ export default function Checkout() {
         },
       };
 
-      // Persist on Neon via /api/orders (auth remains Supabase for user_id when signed in).
+      // Persist on Neon via /api/orders (server recomputes tier pricing & totals).
       const created = await createOrder(orderData);
+      if (created.order?.total_amount != null) {
+        const serverTotal = Number(created.order.total_amount);
+        const serverSavings = Number(created.order.wholesale_savings ?? wholesaleSavingsValue);
+        setLockedTotals((prev) =>
+          prev
+            ? {
+                ...prev,
+                wholesaleSavings: serverSavings,
+                finalTotal: Number.isFinite(serverTotal) ? serverTotal : prev.finalTotal,
+              }
+            : prev,
+        );
+      }
       const orderId = created.order?.id || generatedId;
       createdOrderId = orderId;
       setPlacedOrderId(orderId);
@@ -628,6 +640,11 @@ export default function Checkout() {
                    <p className="text-[10px] font-black uppercase text-silver-400 mb-1">Order Identification</p>
                    <p className="text-lg font-black text-brand-600 select-all tracking-wider">{placedOrderId || 'Processing...'}</p>
                 </div>
+                {(lockedTotals?.wholesaleSavings ?? wholesaleSavingsValue) > 0 ? (
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1.5 text-xs font-bold text-emerald-700">
+                    Wholesale Tier Savings: −{formatCurrency(lockedTotals?.wholesaleSavings ?? wholesaleSavingsValue)}
+                  </div>
+                ) : null}
 
                 <AnimatePresence>
                   {checkoutMessage ? (
@@ -729,6 +746,12 @@ export default function Checkout() {
                 <span>Subtotal</span>
                 <span>{formatCurrency(lockedTotals?.subtotal ?? subtotalValue)}</span>
               </div>
+              {(lockedTotals?.wholesaleSavings ?? wholesaleSavingsValue) > 0 && (
+                <div className="flex justify-between text-sm font-black text-emerald-600">
+                  <span>Wholesale Tier Savings</span>
+                  <span>−{formatCurrency(lockedTotals?.wholesaleSavings ?? wholesaleSavingsValue)}</span>
+                </div>
+              )}
               {(lockedTotals?.promoDiscount ?? promoDiscountValue) > 0 && (
                 <div className="flex justify-between text-sm font-black text-emerald-500">
                   <span>Promo Discount</span>
@@ -790,7 +813,7 @@ export default function Checkout() {
                       </Button>
                     </div>
                     <FormError message={promoError} id="checkout-promo-code-error" className="text-[10px]" />
-                    {appliedDiscount > 0 && <p className="text-[10px] text-emerald-500 font-bold">✓ Reference Code Accepted</p>}
+                    {promoDiscountValue > 0 && <p className="text-[10px] text-emerald-500 font-bold">✓ Reference Code Accepted</p>}
                   </motion.div>
                 )}
               </div>

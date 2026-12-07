@@ -2,9 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LocaleLink } from '../../i18n/LocaleLink';
 import { useTranslation } from 'react-i18next';
 import {
+  AlertTriangle,
+  ArrowRight,
   CheckCircle2,
   ChevronDown,
   Heart,
+  Layers,
   LinkIcon,
   Share2,
   ShieldCheck,
@@ -22,6 +25,11 @@ import { cn } from '../../lib/utils';
 import { WhatsappIcon } from '../icons/WhatsappIcon';
 import { buildWhatsAppLink } from '../../config/brand';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
+import type {
+  LineTotalResult,
+  NextTierResult,
+  ResolvedTier,
+} from '../../../shared/wholesalePricing';
 
 type Variant = {
   variation_id?: string;
@@ -48,6 +56,10 @@ type ProductPurchasePanelProps = {
   showShare: boolean;
   onToggleShare: () => void;
   onCopyLink: () => void;
+  wholesaleEligible?: boolean;
+  tiers?: ResolvedTier[];
+  linePricing?: LineTotalResult | null;
+  nextTier?: NextTierResult;
 };
 
 import { useChromeStore } from '../../store/useChromeStore';
@@ -70,6 +82,10 @@ export function ProductPurchasePanel({
   showShare,
   onToggleShare,
   onCopyLink,
+  wholesaleEligible = false,
+  tiers = [],
+  linePricing = null,
+  nextTier = null,
 }: ProductPurchasePanelProps) {
   const { t } = useTranslation('product');
   const cookieBannerOpen = useChromeStore((s) => s.cookieBannerOpen);
@@ -105,33 +121,18 @@ export function ProductPurchasePanel({
     addedTimer.current = window.setTimeout(() => setJustAdded(false), 1600);
   };
 
-  const bundleTiers = useMemo(
-    () =>
-      [
-        {
-          id: 'standard',
-          qty: 1,
-          range: t('purchase.unitsRange12'),
-          label: t('purchase.bulkStandard'),
-          discount: 0,
-        },
-        {
-          id: 'save',
-          qty: 3,
-          range: t('purchase.unitsRange35'),
-          label: t('purchase.bulkSave10'),
-          discount: 0.1,
-        },
-        {
-          id: 'value',
-          qty: 5,
-          range: t('purchase.unitsRange6'),
-          label: t('purchase.bulkBestValue'),
-          discount: 0.15,
-        },
-      ] as const,
-    [t],
+  const activeUnitPrice = linePricing?.unitPrice ?? basePrice;
+  const activeLineTotal = linePricing?.lineTotal ?? basePrice * quantity;
+  const activeLineSavings = linePricing?.lineSavings ?? 0;
+  const exceedsStock = Boolean(
+    linePricing?.availableStock != null &&
+      linePricing.availableStock > 0 &&
+      linePricing.exceedsStock,
   );
+  const availableStock = linePricing?.availableStock ?? null;
+
+  const formatTierRange = (tier: ResolvedTier) =>
+    tier.maxQty == null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`;
 
   const trustBadges = useMemo(
     () =>
@@ -214,14 +215,19 @@ export function ProductPurchasePanel({
             </span>
           )}
           <motion.span
-            key={basePrice}
+            key={activeUnitPrice}
             initial={{ opacity: reduceMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className="text-3xl md:text-4xl font-display font-bold text-navy-950 tabular-nums block"
           >
-            {formatCurrency(basePrice)}
+            {formatCurrency(activeUnitPrice)}
           </motion.span>
+          {linePricing?.isBulkApplied ? (
+            <span className="text-xs font-bold text-success block mt-1">
+              {linePricing.tier.label} tier active (-{linePricing.effectiveDiscountPercent}%)
+            </span>
+          ) : null}
         </div>
         <Badge variant="purity">{t('purchase.priceVerified')}</Badge>
       </div>
@@ -283,44 +289,161 @@ export function ProductPurchasePanel({
         </div>
       )}
 
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <ProductBadge type="verified" size="sm" />
-          <span className="text-caption text-silver-400">{t('purchase.researchBundle')}</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {bundleTiers.map((tier) => {
-            const unitPrice = basePrice * (1 - tier.discount);
-            const isSelected =
-              (tier.qty === 1 && quantity < 3) ||
-              (tier.qty === 3 && quantity >= 3 && quantity < 5) ||
-              (tier.qty === 5 && quantity >= 5);
+      {wholesaleEligible && tiers.length > 0 ? (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ProductBadge type="verified" size="sm" />
+              <span className="text-caption text-brand-700 font-bold flex items-center gap-1.5">
+                <Layers className="h-3.5 w-3.5" aria-hidden />
+                Wholesale quantity tiers
+              </span>
+            </div>
+            <LocaleLink
+              to="/wholesale#wholesale-inquiry"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
+            >
+              500+ units quote
+              <ArrowRight className="h-3 w-3" aria-hidden />
+            </LocaleLink>
+          </div>
 
-            return (
-              <button
-                key={tier.id}
-                type="button"
-                onClick={() => onQuantityChange(tier.qty)}
-                className={cn(
-                  'p-3 rounded-2xl border-2 text-center transition-colors motion-safe:active:scale-[0.98]',
-                  isSelected
-                    ? 'border-brand-500 bg-brand-50 shadow-card'
-                    : 'border-brand-50 bg-white hover:border-brand-200',
-                )}
-                aria-pressed={isSelected}
-              >
-                <span className="text-[10px] font-bold uppercase tracking-wide text-brand-600 block mb-1">
-                  {tier.label}
-                </span>
-                <span className="text-xs text-steel-600 block mb-1">{tier.range}</span>
-                <span className="text-base font-bold text-navy-950 tabular-nums">
-                  {formatCurrency(unitPrice)}
-                </span>
-              </button>
-            );
-          })}
+          {/* Mobile stacked tier cards (no horizontal scroll) */}
+          <div className="grid grid-cols-2 gap-2 sm:hidden">
+            {tiers.map((tier) => {
+              const isSelected = linePricing?.tier.id === tier.id;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => onQuantityChange(tier.minQty)}
+                  className={cn(
+                    'min-h-[44px] p-3 rounded-2xl border-2 text-left transition-colors motion-safe:active:scale-[0.98]',
+                    isSelected
+                      ? 'border-brand-500 bg-brand-50 shadow-card'
+                      : 'border-brand-100 bg-white hover:border-brand-200',
+                  )}
+                  aria-pressed={isSelected}
+                >
+                  <div className="flex items-center justify-between gap-1 mb-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-brand-600">
+                      {tier.label}
+                    </span>
+                    {tier.effectiveDiscountPercent > 0 ? (
+                      <span className="text-[10px] font-bold text-success">
+                        -{tier.effectiveDiscountPercent}%
+                      </span>
+                    ) : null}
+                  </div>
+                  <span className="text-xs text-steel-600 block">{formatTierRange(tier)} units</span>
+                  <span className="text-sm font-bold text-navy-950 tabular-nums">
+                    {formatCurrency(tier.unitPrice)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop/Tablet accessible tier table */}
+          <div className="hidden sm:block overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-card">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-mist-50 border-b border-brand-100 text-[11px] font-bold uppercase tracking-wider text-steel-600">
+                  <th scope="col" className="px-4 py-2.5">Tier</th>
+                  <th scope="col" className="px-4 py-2.5">Quantity</th>
+                  <th scope="col" className="px-4 py-2.5">Unit Price</th>
+                  <th scope="col" className="px-4 py-2.5 text-right">Savings</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tiers.map((tier) => {
+                  const isSelected = linePricing?.tier.id === tier.id;
+                  return (
+                    <tr
+                      key={tier.id}
+                      onClick={() => onQuantityChange(tier.minQty)}
+                      className={cn(
+                        'cursor-pointer border-b last:border-b-0 border-brand-50 transition-colors',
+                        isSelected
+                          ? 'bg-brand-50/90 font-semibold text-navy-950'
+                          : 'hover:bg-mist-50 text-steel-600',
+                      )}
+                    >
+                      <td className="px-4 py-2.5">
+                        <span className={cn('text-xs font-bold uppercase tracking-wide', isSelected ? 'text-brand-700' : 'text-navy-950')}>
+                          {tier.label}
+                        </span>
+                      </td>
+                      <td className="px-4 py-2.5 tabular-nums">{formatTierRange(tier)} units</td>
+                      <td className="px-4 py-2.5 font-bold text-navy-950 tabular-nums">
+                        {formatCurrency(tier.unitPrice)}
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        {tier.effectiveDiscountPercent > 0 ? (
+                          <span className="inline-flex items-center rounded-full bg-success/15 text-success px-2 py-0.5 text-xs font-bold">
+                            Save {tier.effectiveDiscountPercent}%
+                          </span>
+                        ) : (
+                          <span className="text-xs text-silver-400">Standard</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Live total, savings & next-tier nudge */}
+          <div
+            className="rounded-2xl border border-brand-100 bg-mist-50 p-3.5 space-y-1.5"
+            aria-live="polite"
+          >
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-steel-600 font-medium">
+                Live total ({quantity} {quantity === 1 ? 'unit' : 'units'})
+              </span>
+              <span className="font-display font-bold text-navy-950 text-base tabular-nums">
+                {formatCurrency(activeLineTotal)}
+              </span>
+            </div>
+            {activeLineSavings > 0 ? (
+              <p className="text-xs font-bold text-success tabular-nums">
+                You save {formatCurrency(activeLineSavings)} with {linePricing?.tier.label} pricing
+              </p>
+            ) : null}
+            {nextTier ? (
+              <p className="text-xs font-semibold text-brand-700">
+                Add{' '}
+                <button
+                  type="button"
+                  onClick={() => onQuantityChange(nextTier.nextTier.minQty)}
+                  className="underline font-bold hover:text-brand-800"
+                >
+                  {nextTier.unitsNeeded} more
+                </button>{' '}
+                to unlock {nextTier.potentialSavingsPercent}% off ({formatCurrency(nextTier.potentialUnitPrice)}/unit)
+              </p>
+            ) : null}
+          </div>
         </div>
-      </div>
+      ) : null}
+
+      {exceedsStock && availableStock != null ? (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900"
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" aria-hidden />
+          <span>
+            Requested quantity ({quantity}) exceeds current stock ({availableStock} units). Please reduce quantity or{' '}
+            <LocaleLink to="/wholesale#wholesale-inquiry" className="underline font-bold">
+              request a custom bulk allocation
+            </LocaleLink>
+            .
+          </span>
+        </div>
+      ) : null}
 
       <div className="grid grid-cols-3 gap-2">
         {trustBadges.map(({ icon: Icon, label }) => (
@@ -339,7 +462,7 @@ export function ProductPurchasePanel({
           <button
             type="button"
             onClick={() => onQuantityChange(Math.max(1, quantity - 1))}
-            className="px-3.5 py-3 text-steel-600 hover:bg-brand-50 motion-safe:active:scale-95 transition-colors"
+            className="min-w-[44px] min-h-[44px] px-3.5 py-3 text-steel-600 hover:bg-brand-50 motion-safe:active:scale-95 transition-colors"
             aria-label={t('purchase.decreaseQty')}
           >
             −
@@ -349,13 +472,13 @@ export function ProductPurchasePanel({
             min={1}
             value={quantity}
             onChange={(e) => onQuantityChange(Math.max(1, parseInt(e.target.value, 10) || 1))}
-            className="w-12 text-center font-bold text-navy-950 border-x border-brand-100 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-14 text-center font-bold text-navy-950 border-x border-brand-100 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             aria-label={t('purchase.quantity')}
           />
           <button
             type="button"
             onClick={() => onQuantityChange(quantity + 1)}
-            className="px-3.5 py-3 text-steel-600 hover:bg-brand-50 motion-safe:active:scale-95 transition-colors"
+            className="min-w-[44px] min-h-[44px] px-3.5 py-3 text-steel-600 hover:bg-brand-50 motion-safe:active:scale-95 transition-colors"
             aria-label={t('purchase.increaseQty')}
           >
             +
@@ -364,7 +487,8 @@ export function ProductPurchasePanel({
         <Button
           size="lg"
           onClick={handleAddToCartClick}
-          className={cn('gap-2 flex-1', justAdded && 'bg-success hover:brightness-100')}
+          disabled={exceedsStock}
+          className={cn('gap-2 flex-1 min-h-[44px]', justAdded && 'bg-success hover:brightness-100')}
           aria-live="polite"
         >
           {justAdded ? (
@@ -388,6 +512,11 @@ export function ProductPurchasePanel({
       </div>
 
       <p className="text-xs text-silver-400 text-center space-y-1">
+        <span className="block">
+          <LocaleLink to="/wholesale#wholesale-inquiry" className="text-brand-600 hover:underline font-semibold">
+            Request custom quote for 500+ units
+          </LocaleLink>
+        </span>
         <span className="block font-semibold text-steel-600">{t('purchase.researchOnly')}</span>
         <span className="block">{t('purchase.researchOnlyDetail')}</span>
         <span className="block">
@@ -416,7 +545,13 @@ export function ProductPurchasePanel({
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-steel-600 truncate">{title}</p>
                 <p className="text-base font-display font-bold text-navy-950 tabular-nums">
-                  {formatCurrency(basePrice)}
+                  {formatCurrency(activeUnitPrice)}
+                  {quantity > 1 ? (
+                    <span className="text-xs font-semibold text-steel-600">
+                      {' '}
+                      × {quantity} ({formatCurrency(activeLineTotal)})
+                    </span>
+                  ) : null}
                 </p>
               </div>
               <a
@@ -432,7 +567,8 @@ export function ProductPurchasePanel({
               <Button
                 size="md"
                 onClick={handleAddToCartClick}
-                className={cn('gap-2 shrink-0', justAdded && 'bg-success hover:brightness-100')}
+                disabled={exceedsStock}
+                className={cn('gap-2 shrink-0 min-h-[44px]', justAdded && 'bg-success hover:brightness-100')}
                 aria-live="polite"
               >
                 {justAdded ? (

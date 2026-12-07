@@ -149,6 +149,9 @@ export type OrderLineItem = {
   quantity: number;
   price: number;
   specification?: string;
+  tierLabel?: string;
+  discountPercent?: number;
+  lineSavings?: number;
 };
 
 export type OrderEmailPayload = {
@@ -166,6 +169,7 @@ export type OrderEmailPayload = {
   shippingCost: number;
   shippingMethod?: string;
   paymentMethod: string;
+  wholesaleSavings?: number;
   items: OrderLineItem[];
   cryptoQuotes?: Record<string, CryptoQuote>;
 };
@@ -192,8 +196,8 @@ export function renderOrderCreatedCustomerEmail(payload: OrderEmailPayload): Ema
     .map(
       (item) =>
         `<tr>
-          <td style="padding:8px 0;font-size:14px;color:#0f172a;font-weight:600;">${safeHtml(item.title)}${item.specification ? ` (${safeHtml(item.specification)})` : ''}</td>
-          <td style="padding:8px 0;font-size:14px;color:#64748b;text-align:right;">x${item.quantity}</td>
+          <td style="padding:8px 0;font-size:14px;color:#0f172a;font-weight:600;">${safeHtml(item.title)}${item.specification ? ` (${safeHtml(item.specification)})` : ''}${item.tierLabel && item.discountPercent ? ` <span style="font-size:11px;color:#1d7a73;font-weight:700;">[${safeHtml(item.tierLabel)} · -${item.discountPercent}%]</span>` : ''}</td>
+          <td style="padding:8px 0;font-size:14px;color:#64748b;text-align:right;">x${item.quantity} · ${formatCurrency(item.price)}</td>
         </tr>`
     )
     .join('');
@@ -238,6 +242,14 @@ export function renderOrderCreatedCustomerEmail(payload: OrderEmailPayload): Ema
         <td style="font-size:13px;color:#64748b;padding:4px 0;">Payment Method</td>
         <td style="font-size:13px;color:#0f172a;text-align:right;padding:4px 0;font-weight:700;">${safeHtml(paymentMethodLabel(payload.paymentMethod))}</td>
       </tr>
+      ${
+        payload.wholesaleSavings && payload.wholesaleSavings > 0
+          ? `<tr>
+        <td style="font-size:13px;color:#10b981;padding:4px 0;font-weight:700;">Bulk Tier Savings</td>
+        <td style="font-size:13px;color:#10b981;text-align:right;padding:4px 0;font-weight:700;">-${formatCurrency(payload.wholesaleSavings)}</td>
+      </tr>`
+          : ''
+      }
       <tr>
         <td style="font-size:15px;color:#0f172a;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">Total</td>
         <td style="font-size:15px;color:#249688;text-align:right;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">${formatCurrency(payload.totalAmount)}</td>
@@ -263,7 +275,7 @@ export function renderOrderCreatedAdminEmail(payload: OrderEmailPayload): EmailR
     .map(
       (item) =>
         `<tr>
-          <td style="padding:8px 0;font-size:14px;color:#0f172a;font-weight:600;">${safeHtml(item.title)}${item.specification ? ` (${safeHtml(item.specification)})` : ''}</td>
+          <td style="padding:8px 0;font-size:14px;color:#0f172a;font-weight:600;">${safeHtml(item.title)}${item.specification ? ` (${safeHtml(item.specification)})` : ''}${item.tierLabel && item.discountPercent ? ` <span style="font-size:11px;color:#1d7a73;font-weight:700;">[${safeHtml(item.tierLabel)} · -${item.discountPercent}%]</span>` : ''}</td>
           <td style="padding:8px 0;font-size:14px;color:#64748b;text-align:right;">x${item.quantity}</td>
           <td style="padding:8px 0;font-size:14px;color:#0f172a;text-align:right;">${formatCurrency(item.price)}</td>
         </tr>`
@@ -316,6 +328,14 @@ export function renderOrderCreatedAdminEmail(payload: OrderEmailPayload): EmailR
         <td style="font-size:13px;color:#64748b;padding:4px 0;">Payment Method</td>
         <td style="font-size:13px;color:#0f172a;text-align:right;padding:4px 0;font-weight:700;">${safeHtml(paymentMethodLabel(payload.paymentMethod))}</td>
       </tr>
+      ${
+        payload.wholesaleSavings && payload.wholesaleSavings > 0
+          ? `<tr>
+        <td style="font-size:13px;color:#10b981;padding:4px 0;font-weight:700;">Bulk Tier Savings</td>
+        <td style="font-size:13px;color:#10b981;text-align:right;padding:4px 0;font-weight:700;">-${formatCurrency(payload.wholesaleSavings)}</td>
+      </tr>`
+          : ''
+      }
       <tr>
         <td style="font-size:15px;color:#0f172a;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">Total</td>
         <td style="font-size:15px;color:#249688;text-align:right;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">${formatCurrency(payload.totalAmount)}</td>
@@ -437,6 +457,14 @@ export function renderOrderStatusCustomerEmail(payload: OrderEmailPayload): Emai
         <td style="font-size:13px;color:#64748b;padding:4px 0;">Payment Method</td>
         <td style="font-size:13px;color:#0f172a;text-align:right;padding:4px 0;font-weight:700;">${safeHtml(paymentMethodLabel(payload.paymentMethod))}</td>
       </tr>
+      ${
+        payload.wholesaleSavings && payload.wholesaleSavings > 0
+          ? `<tr>
+        <td style="font-size:13px;color:#10b981;padding:4px 0;font-weight:700;">Bulk Tier Savings</td>
+        <td style="font-size:13px;color:#10b981;text-align:right;padding:4px 0;font-weight:700;">-${formatCurrency(payload.wholesaleSavings)}</td>
+      </tr>`
+          : ''
+      }
       <tr>
         <td style="font-size:15px;color:#0f172a;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">Total</td>
         <td style="font-size:15px;color:#249688;text-align:right;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">${formatCurrency(payload.totalAmount)}</td>
@@ -485,6 +513,14 @@ export function renderOrderStatusAdminEmail(payload: OrderEmailPayload): EmailRe
         <td style="font-size:13px;color:#64748b;padding:6px 0;">Payment</td>
         <td style="font-size:13px;color:#0f172a;text-align:right;padding:6px 0;font-weight:700;">${safeHtml(paymentMethodLabel(payload.paymentMethod))}</td>
       </tr>
+      ${
+        payload.wholesaleSavings && payload.wholesaleSavings > 0
+          ? `<tr>
+        <td style="font-size:13px;color:#10b981;padding:4px 0;font-weight:700;">Bulk Tier Savings</td>
+        <td style="font-size:13px;color:#10b981;text-align:right;padding:4px 0;font-weight:700;">-${formatCurrency(payload.wholesaleSavings)}</td>
+      </tr>`
+          : ''
+      }
       <tr>
         <td style="font-size:15px;color:#0f172a;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">Total</td>
         <td style="font-size:15px;color:#249688;text-align:right;padding:8px 0;font-weight:800;border-top:1px solid #e2e8f0;">${formatCurrency(payload.totalAmount)}</td>

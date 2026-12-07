@@ -1,20 +1,54 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { PRIMARY_PROMO_CODE, PROMO_DISCOUNT_PERCENT, isValidPromoCode } from '../lib/promoCodes';
+import {
+  DEFAULT_WHOLESALE_CONFIG,
+  fromCents,
+  priceCartLines,
+  type CartWholesaleSummary,
+  type WholesaleConfig,
+  type WholesaleProductLike,
+} from '../../shared/wholesalePricing';
+import { useWholesaleStore } from './useWholesaleStore';
+import { findCachedProduct } from '../lib/catalogCache';
 
 export interface CartItem {
   productId: string;
   title: string;
+  slug?: string | null;
   price: number;
+  retailPrice?: number;
   quantity: number;
   imageUrl: string;
   specification?: string;
+  categories?: string[] | null;
+  compare_at_price?: number | null;
+  inventory?: number | null;
+  variants?: WholesaleProductLike['variants'];
+}
+
+function buildProductsMap(items: CartItem[]): Record<string, WholesaleProductLike> {
+  const map: Record<string, WholesaleProductLike> = {};
+  for (const item of items) {
+    const cached = findCachedProduct(item.productId) ?? (item.slug ? findCachedProduct(item.slug) : undefined);
+    map[item.productId] = {
+      id: item.productId,
+      slug: item.slug ?? cached?.slug ?? null,
+      title: item.title,
+      price: cached?.price ?? item.retailPrice ?? item.price,
+      compare_at_price: item.compare_at_price ?? cached?.compare_at_price ?? null,
+      inventory: item.inventory ?? cached?.inventory ?? null,
+      categories: item.categories ?? cached?.categories ?? null,
+      variants: item.variants ?? cached?.variants ?? null,
+    };
+  }
+  return map;
 }
 
 interface CartState {
   items: CartItem[];
   promoCode: string | null;
-  discount: number; // Percentage or absolute? Let's use percentage for simplicity
+  discount: number; // Promo percentage (e.g. 10)
   hasHydrated: boolean;
   setHasHydrated: (value: boolean) => void;
   addItem: (item: CartItem) => void;
@@ -23,8 +57,10 @@ interface CartState {
   clearCart: () => void;
   applyPromoCode: (code: string) => boolean;
   clearPromoCode: () => void;
-  getTotal: () => number;
-  getSubtotal: () => number;
+  getWholesaleSummary: (config?: WholesaleConfig) => CartWholesaleSummary;
+  getPromoDiscountAmount: (config?: WholesaleConfig) => number;
+  getTotal: (config?: WholesaleConfig) => number;
+  getSubtotal: (config?: WholesaleConfig) => number;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -45,36 +81,53 @@ export const useCartStore = create<CartState>()(
       toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
       addItem: (item) => {
         const items = get().items;
+        const safeQty = Math.max(1, Math.floor(Number(item.quantity) || 1));
         const existingItem = items.find(
-          (i) => i.productId === item.productId && i.specification === item.specification
+          (i) => i.productId === item.productId && i.specification === item.specification,
         );
-        
+
         if (existingItem) {
           set({
             items: items.map((i) =>
               i.productId === item.productId && i.specification === item.specification
-                ? { ...i, quantity: i.quantity + item.quantity }
-                : i
+                ? {
+                    ...i,
+                    ...item,
+                    retailPrice: item.retailPrice ?? i.retailPrice ?? i.price,
+                    quantity: i.quantity + safeQty,
+                  }
+                : i,
             ),
-            isOpen: true, // Auto open cart on add
+            isOpen: true,
           });
         } else {
-          set({ items: [...items, item], isOpen: true }); // Auto open cart on add
+          set({
+            items: [
+              ...items,
+              {
+                ...item,
+                retailPrice: item.retailPrice ?? item.price,
+                quantity: safeQty,
+              },
+            ],
+            isOpen: true,
+          });
         }
       },
       removeItem: (productId, specification) => {
-        set({ 
+        set({
           items: get().items.filter(
-            (i) => !(i.productId === productId && i.specification === specification)
-          ) 
+            (i) => !(i.productId === productId && i.specification === specification),
+          ),
         });
       },
       updateQuantity: (productId, quantity, specification) => {
+        const safeQty = Math.max(1, Math.floor(Number(quantity) || 1));
         set({
           items: get().items.map((i) =>
-            i.productId === productId && i.specification === specification 
-              ? { ...i, quantity } 
-              : i
+            i.productId === productId && i.specification === specification
+              ? { ...i, quantity: safeQty }
+              : i,
           ),
         });
       },
@@ -87,22 +140,39 @@ export const useCartStore = create<CartState>()(
         return false;
       },
       clearPromoCode: () => set({ promoCode: null, discount: 0 }),
-      getSubtotal: () => {
-        return get().items.reduce((total, item) => total + item.price * item.quantity, 0);
+      getWholesaleSummary: (config) => {
+        const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;
+        const items = get().items;
+        return priceCartLines(items, buildProductsMap(items), activeConfig);
       },
-      getTotal: () => {
-        const subtotal = get().getSubtotal();
-        const discountAmount = (subtotal * get().discount) / 100;
-        return subtotal - discountAmount;
+      getSubtotal: (config) => {
+        return get().getWholesaleSummary(config).subtotal;
+      },
+      getPromoDiscountAmount: (config) => {
+        const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;
+        const pct = get().discount;
+        if (!pct || pct <= 0) return 0;
+        const summary = get().getWholesaleSummary(activeConfig);
+        const baseCents = activeConfig.stackPromoWithBulk
+          ? summary.subtotalCents
+          : summary.retailEligibleSubtotalCents;
+        const discountCents = Math.min(summary.subtotalCents, Math.round((baseCents * pct) / 100));
+        return fromCents(discountCents);
+      },
+      getTotal: (config) => {
+        const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;
+        const subtotal = get().getSubtotal(activeConfig);
+        const discountAmount = get().getPromoDiscountAmount(activeConfig);
+        return Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100);
       },
     }),
     {
       name: 'cart-storage',
-      partialize: (state) => ({ items: state.items, promoCode: state.promoCode, discount: state.discount }), // Don't persist UI state like isOpen
+      partialize: (state) => ({ items: state.items, promoCode: state.promoCode, discount: state.discount }),
       onRehydrateStorage: () => (state) => {
         state?.closeCart();
         state?.setHasHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );

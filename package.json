@@ -28,7 +28,8 @@
     "i18n:generate": "tsx scripts/generate-i18n-locales.ts",
     "logo:optimize": "node scripts/optimize-brand-logo.mjs",
     "qa:currency": "tsx scripts/qa-currency-check.ts",
-    "qa:phase10": "node scripts/qa-phase10-browser.mjs"
+    "qa:phase10": "node scripts/qa-phase10-browser.mjs",
+    "test:wholesale": "tsx --test tests/wholesalePricing.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

@@ -302,6 +302,10 @@ export default function CategoryLanding() {
                   . For catalog-wide browsing, open the{' '}
                   <LocaleLink to="/shop" className="text-brand-600 font-medium hover:underline">
                     full shop
+                  </LocaleLink>{' '}
+                  or save up to 15% with{' '}
+                  <LocaleLink to="/wholesale" className="text-brand-600 font-medium hover:underline">
+                    wholesale bulk pricing
                   </LocaleLink>
                   .
                 </dd>

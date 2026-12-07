@@ -4,7 +4,8 @@
     "shop": "Bolt",
     "research": "Kutatás",
     "blog": "Blog",
-    "contact": "Kapcsolat"
+    "contact": "Kapcsolat",
+    "wholesale": "Nagyker"
   },
   "research": {
     "peptideGuide": "Peptid útmutató",
@@ -31,7 +32,8 @@
     "about": "Rólunk",
     "terms": "Feltételek",
     "privacy": "Adatvédelem és GDPR",
-    "returns": "Visszaküldések"
+    "returns": "Visszaküldések",
+    "wholesale": "Nagykereskedelmi rendelések"
   },
   "mega": {
     "browseCatalog": "Katalógus böngészése",

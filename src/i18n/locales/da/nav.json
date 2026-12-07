@@ -4,7 +4,8 @@
     "shop": "Butik",
     "research": "Forskning",
     "blog": "Blog",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "wholesale": "Engros"
   },
   "research": {
     "peptideGuide": "Peptid-guide",
@@ -31,7 +32,8 @@
     "about": "Om os",
     "terms": "Vilkår",
     "privacy": "Privatliv og GDPR",
-    "returns": "Returneringer"
+    "returns": "Returneringer",
+    "wholesale": "Engros- og bulkordrer"
   },
   "mega": {
     "browseCatalog": "Gennemse katalog",

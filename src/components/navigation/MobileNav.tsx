@@ -12,6 +12,7 @@ import { cn } from '../../lib/utils';
 import { categoryPath } from '../../lib/categoryUrl';
 import { localizedCategoryName } from '../../lib/localizedCategory';
 import type { LocaleCode } from '../../i18n/locales';
+import { trackWholesaleEvent } from '../../lib/analytics';
 
 type MobileNavProps = {
   open: boolean;
@@ -109,6 +110,21 @@ export default function MobileNav({
                     {tNav('primary.home')}
                   </LocaleLink>
                 </li>
+                <li>
+                  <LocaleLink
+                    to="/wholesale"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100"
+                    onClick={() => {
+                      trackWholesaleEvent('wholesale_nav_click', { source: 'mobile_menu' });
+                      onClose();
+                    }}
+                  >
+                    <span>{tNav('primary.wholesale')}</span>
+                    <span className="text-[10px] uppercase tracking-wider bg-brand-500 text-white px-2 py-0.5 rounded-full">
+                      Save 15%
+                    </span>
+                  </LocaleLink>
+                </li>
               </ul>
 
               <div>
@@ -163,7 +179,10 @@ export default function MobileNav({
 
               <ul className="space-y-0.5">
                 {primaryNav
-                  .filter((item): item is { labelKey: string; href: string } => 'href' in item && item.href !== '/')
+                  .filter(
+                    (item): item is { labelKey: string; href: string } =>
+                      'href' in item && item.href !== '/' && item.href !== '/wholesale',
+                  )
                   .map((item) => (
                     <li key={item.href}>
                       <LocaleLink to={item.href} className={linkClass} onClick={onClose}>

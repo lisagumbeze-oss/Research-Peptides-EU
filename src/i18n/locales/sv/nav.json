@@ -4,7 +4,8 @@
     "shop": "Butik",
     "research": "Forskning",
     "blog": "Blogg",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "wholesale": "Partihandel"
   },
   "research": {
     "peptideGuide": "Peptidguide",
@@ -31,7 +32,8 @@
     "about": "Om oss",
     "terms": "Villkor",
     "privacy": "Integritet och GDPR",
-    "returns": "Returer"
+    "returns": "Returer",
+    "wholesale": "Partihandel & bulkorder"
   },
   "mega": {
     "browseCatalog": "Bläddra i katalogen",
