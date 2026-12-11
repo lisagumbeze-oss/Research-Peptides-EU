@@ -1,0 +1,240 @@
+{
+  "version": "1.0",
+  "mode": "provided",
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "notes": "Single source of truth for Auto Blog Engine. Mode is 'provided' using verified UK/EU target clusters from docs/seo/. Competitor brands and non-compliant queries are excluded.",
+  "keywords": [
+    {
+      "keyword": "buy research peptides",
+      "variants": [
+        "research peptides for sale",
+        "peptides uk",
+        "best peptides uk",
+        "peptides eu",
+        "trusted peptide sites uk"
+      ],
+      "priority": 100,
+      "intent": "commercial",
+      "target": "/shop",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide wholesale",
+      "variants": [
+        "bulk research peptides europe",
+        "wholesale peptides eu",
+        "laboratory bulk peptide pricing"
+      ],
+      "priority": 98,
+      "intent": "transactional",
+      "target": "/wholesale",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide testing uk",
+      "variants": [
+        "tested peptides uk",
+        "peptides verified",
+        "high purity peptides for research",
+        "hplc peptide coa verification"
+      ],
+      "priority": 96,
+      "intent": "informational",
+      "target": "/coas",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "bacteriostatic water",
+      "variants": [
+        "bacteriostatic water for peptide reconstitution",
+        "sterile reconstitution solvent lab",
+        "peptide dilution calculator guide"
+      ],
+      "priority": 94,
+      "intent": "informational",
+      "target": "/product/bacteriostatic-water",
+      "source": "docs/seo/keyword-map-uk.md",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "retatrutide research peptide",
+      "variants": [
+        "retatrutide buy",
+        "reta peptide uk",
+        "retatrutide for sale uk",
+        "glp 3 peptide",
+        "g3 peptide"
+      ],
+      "priority": 92,
+      "intent": "commercial",
+      "target": "/product/retatrutide",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide pens",
+      "variants": [
+        "peptide pens uk",
+        "pen peptide",
+        "pre mixed peptide pens uk",
+        "get peptide pen"
+      ],
+      "priority": 90,
+      "intent": "informational",
+      "target": "/shop",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide suppliers uk",
+      "variants": [
+        "peptide suppliers",
+        "peptides in uk",
+        "peptides eu supplier",
+        "synthetic peptides"
+      ],
+      "priority": 88,
+      "intent": "transactional",
+      "target": "/about-us",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "cjc 1295 ipamorelin",
+      "variants": [
+        "cjc 1295",
+        "cjc-1295 dac research peptide",
+        "cjc 1295 no dac blend"
+      ],
+      "priority": 86,
+      "intent": "informational",
+      "target": "/product/cjc-1295-no-dac-ipamorelin-blend",
+      "source": "docs/seo/keyword-map-uk.md",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "bpc-157 research peptide",
+      "variants": [
+        "bpc157 tb500",
+        "glow peptide",
+        "bpc 157 lyophilized research"
+      ],
+      "priority": 84,
+      "intent": "informational",
+      "target": "/product/bpc-157",
+      "source": "docs/seo/keyword-map-uk.md",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "oral peptides",
+      "variants": [
+        "peptide capsules research",
+        "lyophilized vial vs capsule stability"
+      ],
+      "priority": 82,
+      "intent": "informational",
+      "target": "/category/peptide-capsules",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "tirzepatide research peptide",
+      "variants": [
+        "dual agonist research peptide",
+        "tirzepatide reference standard"
+      ],
+      "priority": 80,
+      "intent": "commercial",
+      "target": "/product/tirzepatide",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "kpv peptide",
+      "variants": [
+        "tripeptide kpv research",
+        "alpha msh fragment research"
+      ],
+      "priority": 78,
+      "intent": "informational",
+      "target": "/product/kpv",
+      "source": "docs/seo/keyword-map-uk.md",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "mots c peptide research",
+      "variants": [
+        "mitochondrial derived peptide research",
+        "mots-c analytical assay"
+      ],
+      "priority": 76,
+      "intent": "informational",
+      "target": "/shop",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "cagrilintide research peptide",
+      "variants": [
+        "amylin analog research peptide",
+        "cagrilintide lyophilized standard"
+      ],
+      "priority": 74,
+      "intent": "informational",
+      "target": "/shop",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "tesamorelin research peptide",
+      "variants": [
+        "ghrh analog research peptide",
+        "tesamorelin laboratory handling"
+      ],
+      "priority": 72,
+      "intent": "informational",
+      "target": "/shop",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "how much are peptides",
+      "variants": [
+        "research peptide pricing eur",
+        "cost per mg peptide purity guide"
+      ],
+      "priority": 70,
+      "intent": "commercial",
+      "target": "/peptide-guide",
+      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide reconstitution calculator",
+      "variants": [
+        "peptide dilution calculations",
+        "molar concentration preparation"
+      ],
+      "priority": 68,
+      "intent": "informational",
+      "target": "/peptide-calculator",
+      "source": "src/data/researchLinks.ts",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide storage stability",
+      "variants": [
+        "lyophilized peptide storage temperature",
+        "reconstituted peptide cold storage"
+      ],
+      "priority": 66,
+      "intent": "informational",
+      "target": "/peptide-information",
+      "source": "src/data/researchLinks.ts",
+      "market": "eu-uk"
+    }
+  ]
+}

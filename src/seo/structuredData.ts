@@ -315,7 +315,7 @@ export function articleJsonLd(params: {
   const image = params.imageUrl || defaultOgImage();
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: params.title,
     description: params.description,
     image: [image],
@@ -326,5 +326,20 @@ export function articleJsonLd(params: {
     author: { '@type': 'Organization', name: `${BRAND_NAME} Editorial Board` },
     publisher: { '@id': `${origin}/#organization` },
     isPartOf: { '@id': `${origin}/#website` },
+  };
+}
+
+export function faqPageJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 }

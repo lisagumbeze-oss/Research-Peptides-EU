@@ -1181,7 +1181,8 @@ async function main() {
       const bSlug = blogSlugFromRow(post);
       const routePath = `/blog/${bSlug}`;
       const postTitle = String(post.title || 'Research Article');
-      const plainExcerpt = stripHtml(String(post.content || '').replace(/[#*_`>[\]()]/g, ' '))
+      const rawMarkdown = String(post.content || '');
+      const plainExcerpt = stripHtml(rawMarkdown.replace(/[#*_`>[\]()]/g, ' '))
         .slice(0, 160)
         .trim();
       const title = `${postTitle} | ${BRAND} Journal`;
@@ -1189,12 +1190,31 @@ async function main() {
         plainExcerpt || `${postTitle} — European laboratory peptide research guide from ${BRAND}.`;
       const postUrl = absoluteUrl(locale, routePath);
       const ogImage = post.image_url || DEFAULT_OG;
-      const jsonLd = [
+      const faqSectionMatch = /^##\s+(?:Frequently Asked Questions|FAQ)\b[^\n]*\n([\s\S]*?)(?=\n##\s|$)/im.exec(
+        rawMarkdown.replace(/\r\n/g, '\n'),
+      );
+      const faqEntities: Array<{ '@type': 'Question'; name: string; acceptedAnswer: { '@type': 'Answer'; text: string } }> = [];
+      if (faqSectionMatch) {
+        const qRegex = /^###\s+(.+?)\n+([\s\S]*?)(?=\n###\s|$)/gm;
+        let qMatch: RegExpExecArray | null;
+        while ((qMatch = qRegex.exec(faqSectionMatch[1])) !== null) {
+          const question = stripHtml(qMatch[1].replace(/[*_`[\]()]/g, '')).trim();
+          const answer = stripHtml(qMatch[2].replace(/[*_`[\]()]/g, '')).trim();
+          if (question && answer) {
+            faqEntities.push({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: { '@type': 'Answer', text: answer },
+            });
+          }
+        }
+      }
+      const jsonLd: Record<string, unknown>[] = [
         organizationJsonLd(),
         websiteJsonLd(locale),
         {
           '@context': 'https://schema.org',
-          '@type': 'Article',
+          '@type': 'BlogPosting',
           headline: postTitle,
           description,
           image: [ogImage],
@@ -1216,6 +1236,13 @@ async function main() {
           ],
         },
       ];
+      if (faqEntities.length > 0) {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqEntities,
+        });
+      }
       const head = buildHeadInjection({
         locale,
         routePath,

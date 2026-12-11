@@ -1,0 +1,68 @@
+{
+  "brand": {
+    "name": "Research Peptides EU",
+    "legalEntity": "Research Peptides EU B.V.",
+    "website": "https://www.researchpeptide.eu",
+    "supportEmail": "info@researchpeptide.eu",
+    "headquarters": {
+      "streetAddress": "Vivaldistraat 19",
+      "postalCode": "5283 KP",
+      "locality": "Boxtel",
+      "region": "North Brabant",
+      "country": "Netherlands",
+      "countryCode": "NL"
+    },
+    "positioning": "Europe-first supplier of research-grade lyophilized peptides, pre-mixed research pens, capsules, and reconstitution solvents in EUR.",
+    "complianceStatement": "All compounds are supplied strictly for controlled laboratory and in-vitro analytical research only. Not for human or veterinary consumption, clinical use, diagnosis, or therapeutic application."
+  },
+  "commerce": {
+    "currency": "EUR",
+    "shippingOrigin": "Netherlands (EU)",
+    "wholesale": {
+      "enabled": true,
+      "moqUnits": 10,
+      "tiers": [
+        { "id": "retail", "label": "Retail", "minQty": 1, "maxQty": 9, "discountPercent": 0 },
+        { "id": "bulk-1", "label": "Bulk 1", "minQty": 10, "maxQty": 49, "discountPercent": 5 },
+        { "id": "bulk-2", "label": "Bulk 2", "minQty": 50, "maxQty": 99, "discountPercent": 10 },
+        { "id": "bulk-3", "label": "Bulk 3", "minQty": 100, "maxQty": null, "discountPercent": 15 }
+      ],
+      "maxOrderCap": null,
+      "notes": "No artificial maximum quantity limits on bulk catalog orders; 5%, 10%, and 15% tier discounts apply automatically across variants."
+    }
+  },
+  "qualityTesting": {
+    "coaLibraryPath": "/coas",
+    "methods": [
+      "Reversed-Phase High-Performance Liquid Chromatography (RP-HPLC) purity profiling",
+      "Electrospray Ionization Mass Spectrometry (ESI-MS) molecular mass verification"
+    ],
+    "documentation": "Batch-matched Certificates of Analysis (COAs) available for laboratory verification."
+  },
+  "internalRoutes": {
+    "home": "/",
+    "shop": "/shop",
+    "wholesale": "/wholesale",
+    "coas": "/coas",
+    "categories": "/categories",
+    "capsules": "/category/peptide-capsules",
+    "calculator": "/peptide-calculator",
+    "guide": "/peptide-guide",
+    "information": "/peptide-information",
+    "research": "/peptide-research",
+    "shipping": "/shipping",
+    "faq": "/faq",
+    "about": "/about-us",
+    "contact": "/contact",
+    "blog": "/blog"
+  },
+  "verifiedFacts": [
+    "Research Peptides EU B.V. operates from Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands.",
+    "All storefront and wholesale prices are denominated in EUR.",
+    "Standard bulk volume tiers offer 5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units with no maximum order quantity limit.",
+    "Third-party analytical documentation includes RP-HPLC purity chromatograms and mass spectrometry molecular weight confirmation via the /coas library.",
+    "The Research Peptides EU Reconstitution Calculator (/peptide-calculator) assists laboratory researchers with concentration and diluent math.",
+    "Pre-filled research pens, lyophilized sterile vials, bacteriostatic water, and encapsulated compounds are organized across dedicated EU catalog categories.",
+    "UK English search demand is served through European fulfillment in EUR rather than a separate UK-only storefront."
+  ]
+}

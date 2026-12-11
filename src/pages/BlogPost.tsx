@@ -7,14 +7,17 @@ import { useLocale } from '../i18n/LocaleProvider';
 import { supabase } from '../supabase';
 import { Badge, Container, Reveal, ScientificBackdrop, buttonClassName } from '../design-system';
 import { ResearchLinkHub } from '../components/seo/ResearchLinkHub';
+import { AnswerCapsule } from '../components/seo/AnswerCapsule';
 import { BlogMarkdown } from '../components/blog/BlogMarkdown';
 import { RecommendedPostsSidebar } from '../components/blog/RecommendedPostsSidebar';
 import { ArticleShareButton } from '../components/blog/ArticleShareButton';
 import { usePageSeo } from '../seo/SeoProvider';
-import { articleJsonLd, breadcrumbJsonLd } from '../seo/structuredData';
+import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../seo/structuredData';
 import { blogPath, blogSlug } from '../lib/blogUrl';
 import {
   extractArticleHeadings,
+  extractFaqItems,
+  extractQuickAnswer,
   readingTimeMinutes,
   selectRecommendedPosts,
   stripMarkdown,
@@ -115,36 +118,42 @@ export default function BlogPost() {
   const excerpt = useMemo(() => stripMarkdown(String(post?.content || ''), 180), [post]);
   const minutes = useMemo(() => readingTimeMinutes(String(post?.content || '')), [post]);
   const headings = useMemo(() => extractArticleHeadings(articleContent), [articleContent]);
+  const quickAnswer = useMemo(() => extractQuickAnswer(articleContent), [articleContent]);
+  const faqItems = useMemo(() => extractFaqItems(articleContent), [articleContent]);
 
   const pageSeo = useMemo(() => {
     if (!post) return null;
+    const jsonLd: Record<string, unknown>[] = [
+      articleJsonLd({
+        title: String(post.title || 'Article'),
+        description: excerpt,
+        path: blogPath(post),
+        locale,
+        imageUrl: coverImage,
+        datePublished: post.created_at,
+        dateModified: post.updated_at || post.created_at,
+      }),
+      breadcrumbJsonLd(
+        [
+          { name: 'Home', path: '/' },
+          { name: 'Research Journal', path: '/blog' },
+          { name: String(post.title || 'Article'), path: blogPath(post) },
+        ],
+        locale,
+      ),
+    ];
+    if (faqItems.length > 0) {
+      jsonLd.push(faqPageJsonLd(faqItems));
+    }
     return {
       title: `${post.title} | ${BRAND_NAME} Journal`,
       description: excerpt,
       canonicalPath: blogPath(post),
       ogType: 'article' as const,
       ogImage: coverImage || undefined,
-      jsonLd: [
-        articleJsonLd({
-          title: String(post.title || 'Article'),
-          description: excerpt,
-          path: blogPath(post),
-          locale,
-          imageUrl: coverImage,
-          datePublished: post.created_at,
-          dateModified: post.updated_at || post.created_at,
-        }),
-        breadcrumbJsonLd(
-          [
-            { name: 'Home', path: '/' },
-            { name: 'Research Journal', path: '/blog' },
-            { name: String(post.title || 'Article'), path: blogPath(post) },
-          ],
-          locale,
-        ),
-      ],
+      jsonLd,
     };
-  }, [post, excerpt, locale, coverImage]);
+  }, [post, excerpt, locale, coverImage, faqItems]);
 
   usePageSeo(pageSeo);
 
@@ -219,7 +228,9 @@ export default function BlogPost() {
                 <div className="aspect-[16/8] bg-mist-50">
                   <img
                     src={coverImage}
-                    alt=""
+                    alt={String(post.title || 'Research article visual')}
+                    width={1200}
+                    height={630}
                     className="h-full w-full object-cover"
                     fetchPriority="high"
                   />
@@ -235,7 +246,14 @@ export default function BlogPost() {
                   {post.created_at ? (
                     <span className="inline-flex items-center gap-1.5 text-caption">
                       <Calendar className="h-3 w-3" aria-hidden />
-                      <time dateTime={post.created_at}>{formatLocaleDate(post.created_at, locale)}</time>
+                      Published <time dateTime={post.created_at}>{formatLocaleDate(post.created_at, locale)}</time>
+                    </span>
+                  ) : null}
+                  {post.updated_at &&
+                  post.created_at &&
+                  post.updated_at.slice(0, 10) !== post.created_at.slice(0, 10) ? (
+                    <span className="inline-flex items-center gap-1.5 text-caption">
+                      · Updated <time dateTime={post.updated_at}>{formatLocaleDate(post.updated_at, locale)}</time>
                     </span>
                   ) : null}
                   <span className="inline-flex items-center gap-1.5 text-caption">
@@ -267,20 +285,43 @@ export default function BlogPost() {
             </Reveal>
 
             <Reveal delay={0.08} className="mt-8 bg-white border border-brand-100 rounded-3xl shadow-card p-6 sm:p-8 lg:p-12">
+              {quickAnswer ? (
+                <AnswerCapsule title={quickAnswer.question} className="mb-8">
+                  <p>{quickAnswer.answer}</p>
+                </AnswerCapsule>
+              ) : null}
+
               <BlogMarkdown content={articleContent} />
 
               <footer className="mt-12 pt-8 border-t border-brand-100">
-                <p className="text-sm text-steel-600 leading-relaxed mb-8">
-                  Materials discussed in this journal are supplied for controlled laboratory and in-vitro research
-                  only — not for human consumption or clinical use.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <LocaleLink to="/blog" className={buttonClassName({ variant: 'primary', size: 'md' })}>
-                    <ArrowLeft className="h-4 w-4" aria-hidden />
-                    More journal entries
-                  </LocaleLink>
-                  <LocaleLink to="/shop" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                <div className="rounded-2xl bg-mist-50 border border-brand-100 p-4 mb-6 text-xs text-steel-700 leading-relaxed">
+                  <p className="font-semibold text-navy-950 mb-1">Editorial &amp; Laboratory Standards</p>
+                  <p>
+                    Compiled by the {AUTHOR_NAME} using verified analytical specifications and catalog data. Materials
+                    discussed are supplied strictly for controlled laboratory and in-vitro research — not for human
+                    consumption, diagnostic, or clinical use.{' '}
+                    <LocaleLink to="/about-us" className="font-semibold text-brand-700 underline underline-offset-2">
+                      About our quality standards
+                    </LocaleLink>
+                    .
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <LocaleLink to="/shop" className={buttonClassName({ variant: 'primary', size: 'md' })}>
                     Shop research peptides
+                  </LocaleLink>
+                  <LocaleLink to="/coas" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                    COA verification library
+                  </LocaleLink>
+                  <LocaleLink to="/wholesale" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                    Bulk &amp; wholesale tiers
+                  </LocaleLink>
+                  <LocaleLink to="/contact" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                    Contact EU support
+                  </LocaleLink>
+                  <LocaleLink to="/blog" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                    <ArrowLeft className="h-4 w-4" aria-hidden />
+                    All journal entries
                   </LocaleLink>
                 </div>
               </footer>

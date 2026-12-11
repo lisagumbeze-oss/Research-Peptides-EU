@@ -103,6 +103,62 @@ export function extractArticleHeadings(markdown: string): ArticleHeading[] {
   return headings;
 }
 
+export type QuickAnswerBlock = {
+  question: string;
+  answer: string;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+/**
+ * Extracts a top-of-post Quick Answer block (`> **Quick Answer:** ...` or `## Quick Answer` section)
+ * so BlogPost can render a dedicated GEO AnswerCapsule.
+ */
+export function extractQuickAnswer(markdown: string): QuickAnswerBlock | null {
+  const src = normalizeBlogMarkdown(markdown);
+  const blockquoteMatch = /^>\s*\*\*Quick Answer(?:\s*[:—-]\s*([^*\n]+?))?\*\*\s*:?\s*(.+)$/im.exec(src);
+  if (blockquoteMatch) {
+    const question = blockquoteMatch[1]?.trim() || 'Quick Answer';
+    const answer = stripMarkdown(blockquoteMatch[2].trim());
+    if (answer.length >= 20) return { question, answer };
+  }
+
+  const headingMatch = /^##\s+Quick Answer(?:\s*[:—-]\s*(.+))?\n+([\s\S]*?)(?=\n##\s|$)/im.exec(src);
+  if (headingMatch) {
+    const question = headingMatch[1]?.trim() || 'Quick Answer';
+    const answer = stripMarkdown(headingMatch[2].trim());
+    if (answer.length >= 20) return { question, answer };
+  }
+
+  return null;
+}
+
+/**
+ * Extracts Q&A items under a `## Frequently Asked Questions` or `## FAQ` heading
+ * (`### Question?` followed by paragraph answer) for FAQPage JSON-LD parity.
+ */
+export function extractFaqItems(markdown: string): FaqItem[] {
+  const src = normalizeBlogMarkdown(markdown);
+  const faqSectionMatch = /^##\s+(?:Frequently Asked Questions|FAQ)\b[^\n]*\n([\s\S]*?)(?=\n##\s|$)/im.exec(src);
+  if (!faqSectionMatch) return [];
+
+  const sectionBody = faqSectionMatch[1];
+  const items: FaqItem[] = [];
+  const qRegex = /^###\s+(.+?)\n+([\s\S]*?)(?=\n###\s|$)/gm;
+  let match: RegExpExecArray | null;
+  while ((match = qRegex.exec(sectionBody)) !== null) {
+    const question = stripMarkdown(match[1].trim());
+    const answer = stripMarkdown(match[2].trim());
+    if (question && answer) {
+      items.push({ question, answer });
+    }
+  }
+  return items;
+}
+
 function tokenize(value: string): Set<string> {
   return new Set(
     value

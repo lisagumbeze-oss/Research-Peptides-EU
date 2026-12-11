@@ -1,0 +1,1297 @@
+{
+  "version": "1.0",
+  "keywordsHash": "f75083b2d889015818484a94126146f71fc634f2973253e00d0d7306276f723f",
+  "updatedAt": "2026-12-11T03:01:31.994Z",
+  "topics": [
+    {
+      "id": "buy-research-peptides-buying-guide",
+      "keyword": "buy research peptides",
+      "secondaryKeywords": [
+        "research peptides for sale",
+        "peptides uk",
+        "best peptides uk",
+        "peptides eu",
+        "trusted peptide sites uk"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Buy Research Peptides: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for buy research peptides?",
+        "What EUR pricing and bulk tiers apply to buy research peptides?",
+        "How should buy research peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 100,
+      "status": "scheduled",
+      "publishAt": "2026-12-11",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-wholesale-buying-guide",
+      "keyword": "peptide wholesale",
+      "secondaryKeywords": [
+        "bulk research peptides europe",
+        "wholesale peptides eu",
+        "laboratory bulk peptide pricing"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Wholesale: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide wholesale?",
+        "What EUR pricing and bulk tiers apply to peptide wholesale?",
+        "How should peptide wholesale reagents be stored in a research facility?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 98,
+      "status": "scheduled",
+      "publishAt": "2026-12-18",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "buy-research-peptides-how-to-guide",
+      "keyword": "buy research peptides",
+      "secondaryKeywords": [
+        "research peptides for sale",
+        "peptides uk",
+        "best peptides uk",
+        "peptides eu",
+        "trusted peptide sites uk"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Buy Research Peptides Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for buy research peptides?",
+        "What EUR pricing and bulk tiers apply to buy research peptides?",
+        "How should buy research peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 96,
+      "status": "scheduled",
+      "publishAt": "2026-12-21",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-testing-uk-buying-guide",
+      "keyword": "peptide testing uk",
+      "secondaryKeywords": [
+        "tested peptides uk",
+        "peptides verified",
+        "high purity peptides for research",
+        "hplc peptide coa verification"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Testing Uk: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide testing uk?",
+        "What EUR pricing and bulk tiers apply to peptide testing uk?",
+        "How should peptide testing uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/coas",
+      "priority": 96,
+      "status": "scheduled",
+      "publishAt": "2027-01-22",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bacteriostatic-water-buying-guide",
+      "keyword": "bacteriostatic water",
+      "secondaryKeywords": [
+        "bacteriostatic water for peptide reconstitution",
+        "sterile reconstitution solvent lab",
+        "peptide dilution calculator guide"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Bacteriostatic Water: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bacteriostatic water?",
+        "What EUR pricing and bulk tiers apply to bacteriostatic water?",
+        "How should bacteriostatic water reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bacteriostatic-water",
+      "priority": 94,
+      "status": "scheduled",
+      "publishAt": "2027-01-29",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-wholesale-how-to-guide",
+      "keyword": "peptide wholesale",
+      "secondaryKeywords": [
+        "bulk research peptides europe",
+        "wholesale peptides eu",
+        "laboratory bulk peptide pricing"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Wholesale Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide wholesale?",
+        "What EUR pricing and bulk tiers apply to peptide wholesale?",
+        "How should peptide wholesale reagents be stored in a research facility?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 94,
+      "status": "scheduled",
+      "publishAt": "2026-12-14",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "buy-research-peptides-comparison",
+      "keyword": "buy research peptides",
+      "secondaryKeywords": [
+        "research peptides for sale",
+        "peptides uk",
+        "best peptides uk",
+        "peptides eu",
+        "trusted peptide sites uk"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Buy Research Peptides Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for buy research peptides?",
+        "What EUR pricing and bulk tiers apply to buy research peptides?",
+        "How should buy research peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 92,
+      "status": "scheduled",
+      "publishAt": "2026-12-30",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-testing-uk-how-to-guide",
+      "keyword": "peptide testing uk",
+      "secondaryKeywords": [
+        "tested peptides uk",
+        "peptides verified",
+        "high purity peptides for research",
+        "hplc peptide coa verification"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Testing Uk Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide testing uk?",
+        "What EUR pricing and bulk tiers apply to peptide testing uk?",
+        "How should peptide testing uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/coas",
+      "priority": 92,
+      "status": "scheduled",
+      "publishAt": "2026-12-28",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "retatrutide-research-peptide-buying-guide",
+      "keyword": "retatrutide research peptide",
+      "secondaryKeywords": [
+        "retatrutide buy",
+        "reta peptide uk",
+        "retatrutide for sale uk",
+        "glp 3 peptide",
+        "g3 peptide"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Retatrutide Research Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for retatrutide research peptide?",
+        "What EUR pricing and bulk tiers apply to retatrutide research peptide?",
+        "How should retatrutide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/retatrutide",
+      "priority": 92,
+      "status": "scheduled",
+      "publishAt": "2026-12-25",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bacteriostatic-water-how-to-guide",
+      "keyword": "bacteriostatic water",
+      "secondaryKeywords": [
+        "bacteriostatic water for peptide reconstitution",
+        "sterile reconstitution solvent lab",
+        "peptide dilution calculator guide"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Bacteriostatic Water Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bacteriostatic water?",
+        "What EUR pricing and bulk tiers apply to bacteriostatic water?",
+        "How should bacteriostatic water reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bacteriostatic-water",
+      "priority": 90,
+      "status": "scheduled",
+      "publishAt": "2027-01-04",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-pens-buying-guide",
+      "keyword": "peptide pens",
+      "secondaryKeywords": [
+        "peptide pens uk",
+        "pen peptide",
+        "pre mixed peptide pens uk",
+        "get peptide pen"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Pens: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide pens?",
+        "What EUR pricing and bulk tiers apply to peptide pens?",
+        "How should peptide pens reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 90,
+      "status": "scheduled",
+      "publishAt": "2027-02-05",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-wholesale-comparison",
+      "keyword": "peptide wholesale",
+      "secondaryKeywords": [
+        "bulk research peptides europe",
+        "wholesale peptides eu",
+        "laboratory bulk peptide pricing"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide wholesale?",
+        "What EUR pricing and bulk tiers apply to peptide wholesale?",
+        "How should peptide wholesale reagents be stored in a research facility?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 90,
+      "status": "scheduled",
+      "publishAt": "2027-01-06",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-suppliers-uk-buying-guide",
+      "keyword": "peptide suppliers uk",
+      "secondaryKeywords": [
+        "peptide suppliers",
+        "peptides in uk",
+        "peptides eu supplier",
+        "synthetic peptides"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Suppliers Uk: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide suppliers uk?",
+        "What EUR pricing and bulk tiers apply to peptide suppliers uk?",
+        "How should peptide suppliers uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/about-us",
+      "priority": 88,
+      "status": "scheduled",
+      "publishAt": "2027-01-01",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-testing-uk-comparison",
+      "keyword": "peptide testing uk",
+      "secondaryKeywords": [
+        "tested peptides uk",
+        "peptides verified",
+        "high purity peptides for research",
+        "hplc peptide coa verification"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide testing uk?",
+        "What EUR pricing and bulk tiers apply to peptide testing uk?",
+        "How should peptide testing uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/coas",
+      "priority": 88,
+      "status": "scheduled",
+      "publishAt": "2026-12-16",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "retatrutide-research-peptide-how-to-guide",
+      "keyword": "retatrutide research peptide",
+      "secondaryKeywords": [
+        "retatrutide buy",
+        "reta peptide uk",
+        "retatrutide for sale uk",
+        "glp 3 peptide",
+        "g3 peptide"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Retatrutide Research Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for retatrutide research peptide?",
+        "What EUR pricing and bulk tiers apply to retatrutide research peptide?",
+        "How should retatrutide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/retatrutide",
+      "priority": 88,
+      "status": "scheduled",
+      "publishAt": "2027-01-11",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bacteriostatic-water-comparison",
+      "keyword": "bacteriostatic water",
+      "secondaryKeywords": [
+        "bacteriostatic water for peptide reconstitution",
+        "sterile reconstitution solvent lab",
+        "peptide dilution calculator guide"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Bacteriostatic Water Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bacteriostatic water?",
+        "What EUR pricing and bulk tiers apply to bacteriostatic water?",
+        "How should bacteriostatic water reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bacteriostatic-water",
+      "priority": 86,
+      "status": "scheduled",
+      "publishAt": "2026-12-23",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "cjc-1295-ipamorelin-buying-guide",
+      "keyword": "cjc 1295 ipamorelin",
+      "secondaryKeywords": [
+        "cjc 1295",
+        "cjc-1295 dac research peptide",
+        "cjc 1295 no dac blend"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Cjc 1295 Ipamorelin: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cjc 1295 ipamorelin?",
+        "What EUR pricing and bulk tiers apply to cjc 1295 ipamorelin?",
+        "How should cjc 1295 ipamorelin reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/cjc-1295-no-dac-ipamorelin-blend",
+      "priority": 86,
+      "status": "scheduled",
+      "publishAt": "2027-02-12",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-pens-how-to-guide",
+      "keyword": "peptide pens",
+      "secondaryKeywords": [
+        "peptide pens uk",
+        "pen peptide",
+        "pre mixed peptide pens uk",
+        "get peptide pen"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Pens Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide pens?",
+        "What EUR pricing and bulk tiers apply to peptide pens?",
+        "How should peptide pens reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 86,
+      "status": "scheduled",
+      "publishAt": "2027-01-18",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bpc-157-research-peptide-buying-guide",
+      "keyword": "bpc-157 research peptide",
+      "secondaryKeywords": [
+        "bpc157 tb500",
+        "glow peptide",
+        "bpc 157 lyophilized research"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Bpc-157 Research Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bpc-157 research peptide?",
+        "What EUR pricing and bulk tiers apply to bpc-157 research peptide?",
+        "How should bpc-157 research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bpc-157",
+      "priority": 84,
+      "status": "scheduled",
+      "publishAt": "2027-02-19",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-suppliers-uk-how-to-guide",
+      "keyword": "peptide suppliers uk",
+      "secondaryKeywords": [
+        "peptide suppliers",
+        "peptides in uk",
+        "peptides eu supplier",
+        "synthetic peptides"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Suppliers Uk Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide suppliers uk?",
+        "What EUR pricing and bulk tiers apply to peptide suppliers uk?",
+        "How should peptide suppliers uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/about-us",
+      "priority": 84,
+      "status": "scheduled",
+      "publishAt": "2027-01-25",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "retatrutide-research-peptide-comparison",
+      "keyword": "retatrutide research peptide",
+      "secondaryKeywords": [
+        "retatrutide buy",
+        "reta peptide uk",
+        "retatrutide for sale uk",
+        "glp 3 peptide",
+        "g3 peptide"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Retatrutide Research Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for retatrutide research peptide?",
+        "What EUR pricing and bulk tiers apply to retatrutide research peptide?",
+        "How should retatrutide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/retatrutide",
+      "priority": 84,
+      "status": "scheduled",
+      "publishAt": "2027-01-20",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "cjc-1295-ipamorelin-how-to-guide",
+      "keyword": "cjc 1295 ipamorelin",
+      "secondaryKeywords": [
+        "cjc 1295",
+        "cjc-1295 dac research peptide",
+        "cjc 1295 no dac blend"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Cjc 1295 Ipamorelin Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cjc 1295 ipamorelin?",
+        "What EUR pricing and bulk tiers apply to cjc 1295 ipamorelin?",
+        "How should cjc 1295 ipamorelin reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/cjc-1295-no-dac-ipamorelin-blend",
+      "priority": 82,
+      "status": "scheduled",
+      "publishAt": "2027-02-01",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "oral-peptides-buying-guide",
+      "keyword": "oral peptides",
+      "secondaryKeywords": [
+        "peptide capsules research",
+        "lyophilized vial vs capsule stability"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Oral Peptides: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for oral peptides?",
+        "What EUR pricing and bulk tiers apply to oral peptides?",
+        "How should oral peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/category/peptide-capsules",
+      "priority": 82,
+      "status": "scheduled",
+      "publishAt": "2027-02-26",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-pens-comparison",
+      "keyword": "peptide pens",
+      "secondaryKeywords": [
+        "peptide pens uk",
+        "pen peptide",
+        "pre mixed peptide pens uk",
+        "get peptide pen"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Pens Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide pens?",
+        "What EUR pricing and bulk tiers apply to peptide pens?",
+        "How should peptide pens reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 82,
+      "status": "scheduled",
+      "publishAt": "2027-01-13",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bpc-157-research-peptide-how-to-guide",
+      "keyword": "bpc-157 research peptide",
+      "secondaryKeywords": [
+        "bpc157 tb500",
+        "glow peptide",
+        "bpc 157 lyophilized research"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Bpc-157 Research Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bpc-157 research peptide?",
+        "What EUR pricing and bulk tiers apply to bpc-157 research peptide?",
+        "How should bpc-157 research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bpc-157",
+      "priority": 80,
+      "status": "scheduled",
+      "publishAt": "2027-02-08",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "peptide-suppliers-uk-comparison",
+      "keyword": "peptide suppliers uk",
+      "secondaryKeywords": [
+        "peptide suppliers",
+        "peptides in uk",
+        "peptides eu supplier",
+        "synthetic peptides"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Suppliers Uk Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide suppliers uk?",
+        "What EUR pricing and bulk tiers apply to peptide suppliers uk?",
+        "How should peptide suppliers uk reagents be stored in a research facility?"
+      ],
+      "targetPage": "/about-us",
+      "priority": 80,
+      "status": "scheduled",
+      "publishAt": "2027-02-03",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "tirzepatide-research-peptide-buying-guide",
+      "keyword": "tirzepatide research peptide",
+      "secondaryKeywords": [
+        "dual agonist research peptide",
+        "tirzepatide reference standard"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Tirzepatide Research Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tirzepatide research peptide?",
+        "What EUR pricing and bulk tiers apply to tirzepatide research peptide?",
+        "How should tirzepatide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/tirzepatide",
+      "priority": 80,
+      "status": "scheduled",
+      "publishAt": "2027-01-08",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "cjc-1295-ipamorelin-comparison",
+      "keyword": "cjc 1295 ipamorelin",
+      "secondaryKeywords": [
+        "cjc 1295",
+        "cjc-1295 dac research peptide",
+        "cjc 1295 no dac blend"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Cjc 1295 Ipamorelin Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cjc 1295 ipamorelin?",
+        "What EUR pricing and bulk tiers apply to cjc 1295 ipamorelin?",
+        "How should cjc 1295 ipamorelin reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/cjc-1295-no-dac-ipamorelin-blend",
+      "priority": 78,
+      "status": "scheduled",
+      "publishAt": "2027-01-27",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "kpv-peptide-buying-guide",
+      "keyword": "kpv peptide",
+      "secondaryKeywords": [
+        "tripeptide kpv research",
+        "alpha msh fragment research"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Kpv Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for kpv peptide?",
+        "What EUR pricing and bulk tiers apply to kpv peptide?",
+        "How should kpv peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/kpv",
+      "priority": 78,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.032Z"
+    },
+    {
+      "id": "oral-peptides-how-to-guide",
+      "keyword": "oral peptides",
+      "secondaryKeywords": [
+        "peptide capsules research",
+        "lyophilized vial vs capsule stability"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Oral Peptides Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for oral peptides?",
+        "What EUR pricing and bulk tiers apply to oral peptides?",
+        "How should oral peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/category/peptide-capsules",
+      "priority": 78,
+      "status": "scheduled",
+      "publishAt": "2027-02-15",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "bpc-157-research-peptide-comparison",
+      "keyword": "bpc-157 research peptide",
+      "secondaryKeywords": [
+        "bpc157 tb500",
+        "glow peptide",
+        "bpc 157 lyophilized research"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Bpc-157 Research Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for bpc-157 research peptide?",
+        "What EUR pricing and bulk tiers apply to bpc-157 research peptide?",
+        "How should bpc-157 research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/bpc-157",
+      "priority": 76,
+      "status": "scheduled",
+      "publishAt": "2027-02-17",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "mots-c-peptide-research-buying-guide",
+      "keyword": "mots c peptide research",
+      "secondaryKeywords": [
+        "mitochondrial derived peptide research",
+        "mots-c analytical assay"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Mots C Peptide Research: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for mots c peptide research?",
+        "What EUR pricing and bulk tiers apply to mots c peptide research?",
+        "How should mots c peptide research reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 76,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.034Z"
+    },
+    {
+      "id": "tirzepatide-research-peptide-how-to-guide",
+      "keyword": "tirzepatide research peptide",
+      "secondaryKeywords": [
+        "dual agonist research peptide",
+        "tirzepatide reference standard"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Tirzepatide Research Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tirzepatide research peptide?",
+        "What EUR pricing and bulk tiers apply to tirzepatide research peptide?",
+        "How should tirzepatide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/tirzepatide",
+      "priority": 76,
+      "status": "scheduled",
+      "publishAt": "2027-02-22",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "cagrilintide-research-peptide-buying-guide",
+      "keyword": "cagrilintide research peptide",
+      "secondaryKeywords": [
+        "amylin analog research peptide",
+        "cagrilintide lyophilized standard"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Cagrilintide Research Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cagrilintide research peptide?",
+        "What EUR pricing and bulk tiers apply to cagrilintide research peptide?",
+        "How should cagrilintide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 74,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.036Z"
+    },
+    {
+      "id": "kpv-peptide-how-to-guide",
+      "keyword": "kpv peptide",
+      "secondaryKeywords": [
+        "tripeptide kpv research",
+        "alpha msh fragment research"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Kpv Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for kpv peptide?",
+        "What EUR pricing and bulk tiers apply to kpv peptide?",
+        "How should kpv peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/kpv",
+      "priority": 74,
+      "status": "scheduled",
+      "publishAt": "2027-03-01",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "oral-peptides-comparison",
+      "keyword": "oral peptides",
+      "secondaryKeywords": [
+        "peptide capsules research",
+        "lyophilized vial vs capsule stability"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Oral Peptides Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for oral peptides?",
+        "What EUR pricing and bulk tiers apply to oral peptides?",
+        "How should oral peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/category/peptide-capsules",
+      "priority": 74,
+      "status": "scheduled",
+      "publishAt": "2027-02-10",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "mots-c-peptide-research-how-to-guide",
+      "keyword": "mots c peptide research",
+      "secondaryKeywords": [
+        "mitochondrial derived peptide research",
+        "mots-c analytical assay"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Mots C Peptide Research Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for mots c peptide research?",
+        "What EUR pricing and bulk tiers apply to mots c peptide research?",
+        "How should mots c peptide research reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 72,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.034Z"
+    },
+    {
+      "id": "tesamorelin-research-peptide-buying-guide",
+      "keyword": "tesamorelin research peptide",
+      "secondaryKeywords": [
+        "ghrh analog research peptide",
+        "tesamorelin laboratory handling"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Tesamorelin Research Peptide: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tesamorelin research peptide?",
+        "What EUR pricing and bulk tiers apply to tesamorelin research peptide?",
+        "How should tesamorelin research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 72,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.038Z"
+    },
+    {
+      "id": "tirzepatide-research-peptide-comparison",
+      "keyword": "tirzepatide research peptide",
+      "secondaryKeywords": [
+        "dual agonist research peptide",
+        "tirzepatide reference standard"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Tirzepatide Research Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tirzepatide research peptide?",
+        "What EUR pricing and bulk tiers apply to tirzepatide research peptide?",
+        "How should tirzepatide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/tirzepatide",
+      "priority": 72,
+      "status": "scheduled",
+      "publishAt": "2027-03-03",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "cagrilintide-research-peptide-how-to-guide",
+      "keyword": "cagrilintide research peptide",
+      "secondaryKeywords": [
+        "amylin analog research peptide",
+        "cagrilintide lyophilized standard"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Cagrilintide Research Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cagrilintide research peptide?",
+        "What EUR pricing and bulk tiers apply to cagrilintide research peptide?",
+        "How should cagrilintide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 70,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.036Z"
+    },
+    {
+      "id": "how-much-are-peptides-buying-guide",
+      "keyword": "how much are peptides",
+      "secondaryKeywords": [
+        "research peptide pricing eur",
+        "cost per mg peptide purity guide"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "How Much Are Peptides: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for how much are peptides?",
+        "What EUR pricing and bulk tiers apply to how much are peptides?",
+        "How should how much are peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-guide",
+      "priority": 70,
+      "status": "scheduled",
+      "publishAt": "2027-01-15",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "kpv-peptide-comparison",
+      "keyword": "kpv peptide",
+      "secondaryKeywords": [
+        "tripeptide kpv research",
+        "alpha msh fragment research"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Kpv Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for kpv peptide?",
+        "What EUR pricing and bulk tiers apply to kpv peptide?",
+        "How should kpv peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/product/kpv",
+      "priority": 70,
+      "status": "scheduled",
+      "publishAt": "2027-02-24",
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:31.994Z"
+    },
+    {
+      "id": "mots-c-peptide-research-comparison",
+      "keyword": "mots c peptide research",
+      "secondaryKeywords": [
+        "mitochondrial derived peptide research",
+        "mots-c analytical assay"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Mots C Peptide Research Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for mots c peptide research?",
+        "What EUR pricing and bulk tiers apply to mots c peptide research?",
+        "How should mots c peptide research reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 68,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.034Z"
+    },
+    {
+      "id": "peptide-reconstitution-calculator-buying-guide",
+      "keyword": "peptide reconstitution calculator",
+      "secondaryKeywords": [
+        "peptide dilution calculations",
+        "molar concentration preparation"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Reconstitution Calculator: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide reconstitution calculator?",
+        "What EUR pricing and bulk tiers apply to peptide reconstitution calculator?",
+        "How should peptide reconstitution calculator reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-calculator",
+      "priority": 68,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.042Z"
+    },
+    {
+      "id": "tesamorelin-research-peptide-how-to-guide",
+      "keyword": "tesamorelin research peptide",
+      "secondaryKeywords": [
+        "ghrh analog research peptide",
+        "tesamorelin laboratory handling"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Tesamorelin Research Peptide Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tesamorelin research peptide?",
+        "What EUR pricing and bulk tiers apply to tesamorelin research peptide?",
+        "How should tesamorelin research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 68,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.038Z"
+    },
+    {
+      "id": "cagrilintide-research-peptide-comparison",
+      "keyword": "cagrilintide research peptide",
+      "secondaryKeywords": [
+        "amylin analog research peptide",
+        "cagrilintide lyophilized standard"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Cagrilintide Research Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for cagrilintide research peptide?",
+        "What EUR pricing and bulk tiers apply to cagrilintide research peptide?",
+        "How should cagrilintide research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 66,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.036Z"
+    },
+    {
+      "id": "how-much-are-peptides-how-to-guide",
+      "keyword": "how much are peptides",
+      "secondaryKeywords": [
+        "research peptide pricing eur",
+        "cost per mg peptide purity guide"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify How Much Are Peptides Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for how much are peptides?",
+        "What EUR pricing and bulk tiers apply to how much are peptides?",
+        "How should how much are peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-guide",
+      "priority": 66,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.040Z"
+    },
+    {
+      "id": "peptide-storage-stability-buying-guide",
+      "keyword": "peptide storage stability",
+      "secondaryKeywords": [
+        "lyophilized peptide storage temperature",
+        "reconstituted peptide cold storage"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Peptide Storage Stability: European Laboratory Procurement Guide",
+      "angle": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide storage stability?",
+        "What EUR pricing and bulk tiers apply to peptide storage stability?",
+        "How should peptide storage stability reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-information",
+      "priority": 66,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.044Z"
+    },
+    {
+      "id": "peptide-reconstitution-calculator-how-to-guide",
+      "keyword": "peptide reconstitution calculator",
+      "secondaryKeywords": [
+        "peptide dilution calculations",
+        "molar concentration preparation"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Reconstitution Calculator Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide reconstitution calculator?",
+        "What EUR pricing and bulk tiers apply to peptide reconstitution calculator?",
+        "How should peptide reconstitution calculator reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-calculator",
+      "priority": 64,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.042Z"
+    },
+    {
+      "id": "tesamorelin-research-peptide-comparison",
+      "keyword": "tesamorelin research peptide",
+      "secondaryKeywords": [
+        "ghrh analog research peptide",
+        "tesamorelin laboratory handling"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Tesamorelin Research Peptide Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for tesamorelin research peptide?",
+        "What EUR pricing and bulk tiers apply to tesamorelin research peptide?",
+        "How should tesamorelin research peptide reagents be stored in a research facility?"
+      ],
+      "targetPage": "/shop",
+      "priority": 64,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.038Z"
+    },
+    {
+      "id": "how-much-are-peptides-comparison",
+      "keyword": "how much are peptides",
+      "secondaryKeywords": [
+        "research peptide pricing eur",
+        "cost per mg peptide purity guide"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "How Much Are Peptides Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for how much are peptides?",
+        "What EUR pricing and bulk tiers apply to how much are peptides?",
+        "How should how much are peptides reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-guide",
+      "priority": 62,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.040Z"
+    },
+    {
+      "id": "peptide-storage-stability-how-to-guide",
+      "keyword": "peptide storage stability",
+      "secondaryKeywords": [
+        "lyophilized peptide storage temperature",
+        "reconstituted peptide cold storage"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How Labs Verify Peptide Storage Stability Stability, COAs & Dilution",
+      "angle": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide storage stability?",
+        "What EUR pricing and bulk tiers apply to peptide storage stability?",
+        "How should peptide storage stability reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-information",
+      "priority": 62,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.044Z"
+    },
+    {
+      "id": "peptide-reconstitution-calculator-comparison",
+      "keyword": "peptide reconstitution calculator",
+      "secondaryKeywords": [
+        "peptide dilution calculations",
+        "molar concentration preparation"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Reconstitution Calculator Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide reconstitution calculator?",
+        "What EUR pricing and bulk tiers apply to peptide reconstitution calculator?",
+        "How should peptide reconstitution calculator reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-calculator",
+      "priority": 60,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.042Z"
+    },
+    {
+      "id": "peptide-storage-stability-comparison",
+      "keyword": "peptide storage stability",
+      "secondaryKeywords": [
+        "lyophilized peptide storage temperature",
+        "reconstituted peptide cold storage"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "workingTitle": "Peptide Storage Stability Formats & Bulk Tiers Compared for EU Labs",
+      "angle": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
+      "questionsToAnswer": [
+        "How do EU laboratories verify purity and batch COAs for peptide storage stability?",
+        "What EUR pricing and bulk tiers apply to peptide storage stability?",
+        "How should peptide storage stability reagents be stored in a research facility?"
+      ],
+      "targetPage": "/peptide-information",
+      "priority": 58,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-11T03:01:32.044Z"
+    }
+  ]
+}

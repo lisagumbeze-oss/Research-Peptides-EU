@@ -1,0 +1,63 @@
+{
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "complianceNote": "Questions strictly address analytical procurement, laboratory storage, purity documentation, and solution preparation.",
+  "questions": [
+    {
+      "question": "How do laboratories verify peptide purity on a Certificate of Analysis (COA)?",
+      "intent": "informational",
+      "target": "/coas",
+      "keyPoints": [
+        "Compare the RP-HPLC main peak area percentage against specification.",
+        "Confirm monoisotopic and average molecular weight via mass spectrometry.",
+        "Match batch or lot identifiers directly to the vial label."
+      ]
+    },
+    {
+      "question": "Where can European and UK research labs order verified peptides in EUR?",
+      "intent": "commercial",
+      "target": "/shop",
+      "keyPoints": [
+        "Direct EU fulfillment from Boxtel, Netherlands.",
+        "Transparent EUR pricing with retail and institutional wholesale tiers.",
+        "Batch COA lookup prior to assay deployment."
+      ]
+    },
+    {
+      "question": "What are the bulk volume discount tiers for peptide wholesale orders?",
+      "intent": "transactional",
+      "target": "/wholesale",
+      "keyPoints": [
+        "10–49 units receive a 5% Bulk 1 discount.",
+        "50–99 units receive a 10% Bulk 2 discount.",
+        "100+ units receive a 15% Bulk 3 discount with no artificial maximum cap."
+      ]
+    },
+    {
+      "question": "Why is bacteriostatic water used in in-vitro peptide reconstitution?",
+      "intent": "informational",
+      "target": "/product/bacteriostatic-water",
+      "keyPoints": [
+        "0.9% benzyl alcohol preservative helps maintain solution sterility during repeated laboratory withdrawals.",
+        "Must be paired with accurate mass-to-volume calculation using the peptide calculator."
+      ]
+    },
+    {
+      "question": "What is the difference between lyophilized vials, peptide pens, and capsules in research procurement?",
+      "intent": "informational",
+      "target": "/category/peptide-capsules",
+      "keyPoints": [
+        "Lyophilized powders optimize long-term cold-storage chemical stability before solvent addition.",
+        "Pre-mixed pens and encapsulated formats reduce preparation steps depending on the experimental model."
+      ]
+    },
+    {
+      "question": "When should lyophilized peptides be stored at -20 °C versus 2–8 °C?",
+      "intent": "informational",
+      "target": "/peptide-information",
+      "keyPoints": [
+        "Unreconstituted lyophilized cakes generally retain optimal stability desiccated at -20 °C.",
+        "Reconstituted aqueous aliquots should avoid repeated freeze-thaw cycles."
+      ]
+    }
+  ]
+}

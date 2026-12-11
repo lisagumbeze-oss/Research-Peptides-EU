@@ -1,0 +1,120 @@
+name: Auto Blog Engine
+
+on:
+  schedule:
+    # Weekly planner run: Sunday 18:00 UTC (confirms upcoming week & 12-week horizon)
+    - cron: '0 18 * * 0'
+    # Generate-and-publish run: Monday, Wednesday, Friday 08:00 UTC (09:00 CET)
+    - cron: '0 8 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Pipeline action to run'
+        required: true
+        default: 'generate-and-publish'
+        type: choice
+        options:
+          - generate-and-publish
+          - plan
+          - generate
+          - publish
+          - dry-run
+          - check
+      topic_id:
+        description: 'Optional specific topic ID to generate'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-blog-engine
+  cancel-in-progress: false
+
+jobs:
+  auto-blog:
+    name: Run Auto Blog Pipeline
+    runs-on: ubuntu-latest
+    if: ${{ vars.BLOG_AUTOMATION_ENABLED != 'false' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Health check & verify kill switch
+        env:
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: npm run blog:check
+
+      - name: Execute scheduled or manual pipeline step
+        env:
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+          BLOG_REQUIRE_APPROVAL: ${{ vars.BLOG_REQUIRE_APPROVAL || 'false' }}
+          BLOG_LLM_PROVIDER: ${{ vars.BLOG_LLM_PROVIDER || 'gemini' }}
+          BLOG_IMAGE_PROVIDER: ${{ vars.BLOG_IMAGE_PROVIDER || 'gemini' }}
+          BLOG_SEARCH_PROVIDER: ${{ vars.BLOG_SEARCH_PROVIDER || 'tavily' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.researchpeptide.eu' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          ACTION="${{ github.event.inputs.action }}"
+          TOPIC_FLAG=""
+          if [ -n "${{ github.event.inputs.topic_id }}" ]; then
+            TOPIC_FLAG="--topic ${{ github.event.inputs.topic_id }}"
+          fi
+
+          if [ "${{ github.event.schedule }}" = "0 18 * * 0" ] || [ "$ACTION" = "plan" ]; then
+            npm run blog:plan
+          elif [ "$ACTION" = "dry-run" ]; then
+            npm run blog:generate -- --count 3 --dry-run $TOPIC_FLAG
+          elif [ "$ACTION" = "generate" ]; then
+            npm run blog:generate -- --count 1 $TOPIC_FLAG
+          elif [ "$ACTION" = "publish" ]; then
+            npm run blog:publish
+          elif [ "$ACTION" = "check" ]; then
+            npm run blog:check
+          else
+            npm run blog:plan
+            npm run blog:generate -- --count 1 $TOPIC_FLAG
+            npm run blog:publish
+          fi
+
+      - name: Commit updated calendar, queue, drafts, and images
+        run: |
+          git config user.name "researchpeptide-eu-bot"
+          git config user.email "bot@researchpeptide.eu"
+          git add seo/ CONTENT_CALENDAR.md public/blog-images/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(blog): automated calendar and publication update [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No calendar or asset changes to commit."
+          fi

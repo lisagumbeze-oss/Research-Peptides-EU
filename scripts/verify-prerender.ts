@@ -77,7 +77,13 @@ if (fs.existsSync(blogDir)) {
   assert(blogSlugs.length > 0, `en/blog/* prerendered (${blogSlugs.length} slugs)`);
   if (blogSlugs.length > 0) {
     const sampleBlog = fs.readFileSync(path.join(blogDir, blogSlugs[0], 'index.html'), 'utf8');
-    assert(sampleBlog.includes('"@type":"Article"') || sampleBlog.includes('"@type": "Article"'), 'blog post JSON-LD Article type');
+    assert(
+      sampleBlog.includes('"@type":"BlogPosting"') ||
+        sampleBlog.includes('"@type": "BlogPosting"') ||
+        sampleBlog.includes('"@type":"Article"') ||
+        sampleBlog.includes('"@type": "Article"'),
+      'blog post JSON-LD BlogPosting/Article type',
+    );
   }
 }
 

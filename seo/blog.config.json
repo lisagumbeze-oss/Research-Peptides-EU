@@ -1,0 +1,38 @@
+{
+  "enabled": true,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/Amsterdam",
+  "generateLeadDays": 2,
+  "requireApproval": false,
+  "minWords": 1200,
+  "maxWords": 2000,
+  "languages": ["en"],
+  "author": {
+    "name": "Research Peptides EU Editorial Board",
+    "role": "Analytical & Biochemical Content Team",
+    "profilePath": "/about-us"
+  },
+  "aiDisclosure": true,
+  "llmProvider": "gemini",
+  "llmModel": "gemini-2.5-flash",
+  "imageProvider": "gemini",
+  "imageModel": "imagen-3.0-generate-002",
+  "searchProvider": "tavily",
+  "maxPostsPerRun": 1,
+  "maxRetriesPerTopic": 2,
+  "maxSimilarity": 0.45,
+  "maxKeywordDensityPercent": 2.5,
+  "refreshAgeDays": 270,
+  "verifyOutboundHttp": false,
+  "caps": {
+    "weeklyTokenCap": 150000,
+    "weeklyImageCap": 12,
+    "weeklyBudgetEur": 15
+  },
+  "notifications": {
+    "email": "info@researchpeptide.eu",
+    "deadManHours": 96
+  }
+}

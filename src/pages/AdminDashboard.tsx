@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabase';
 import { useAuthStore, isConfiguredAdminEmail } from '../store/useAuthStore';
 import { formatCurrency } from '../lib/utils';
-import { Plus, Trash2, LayoutDashboard, ShoppingBag, Package, Settings, TrendingUp, AlertTriangle, CheckCircle2, Clock, Pencil, X, Layers } from 'lucide-react';
+import { Plus, Trash2, LayoutDashboard, ShoppingBag, Package, Settings, TrendingUp, AlertTriangle, CheckCircle2, Clock, Pencil, X, Layers, BookOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DashboardSkeleton, StatSkeleton } from '../components/DashboardSkeleton';
 import { WholesaleAdminTab } from '../components/admin/WholesaleAdminTab';
+import { AutoBlogAdminTab } from '../components/admin/AutoBlogAdminTab';
 import {
   mapSeedProductToRow,
   referenceSeedCategories,
@@ -23,7 +24,7 @@ export default function AdminDashboard() {
   const [orders, setOrders] = useState<any[]>([]);
   const [ordersError, setOrdersError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'wholesale' | 'system'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'wholesale' | 'blog' | 'system'>('overview');
   const addToast = useToastStore(state => state.addToast);
 
   const [title, setTitle] = useState('');
@@ -417,6 +418,7 @@ export default function AdminDashboard() {
              { id: 'products', icon: ShoppingBag, label: 'Products' },
              { id: 'orders', icon: Package, label: 'Orders' },
              { id: 'wholesale', icon: Layers, label: 'Wholesale' },
+             { id: 'blog', icon: BookOpen, label: 'Auto Blog' },
              { id: 'system', icon: Settings, label: 'System' }
            ].map((tab) => (
              <button
@@ -754,6 +756,16 @@ export default function AdminDashboard() {
               animate={{ opacity: 1, y: 0 }}
             >
               <WholesaleAdminTab products={products} />
+            </motion.div>
+          )}
+
+          {activeTab === 'blog' && (
+            <motion.div
+              key="blog"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <AutoBlogAdminTab />
             </motion.div>
           )}
 

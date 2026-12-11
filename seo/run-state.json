@@ -1,0 +1,21 @@
+{
+  "lastPlanAt": "2026-12-11T03:01:31.994Z",
+  "lastGenerateAt": null,
+  "lastPublishAt": null,
+  "lastRunStatus": "idle",
+  "lastError": null,
+  "weeklyUsage": {
+    "weekKey": "2026-W50",
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostEur": 0,
+    "postsPublishedThisWeek": 0
+  },
+  "monthlyUsage": {
+    "monthKey": "2026-12",
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostEur": 0,
+    "postsPublished": 0
+  }
+}

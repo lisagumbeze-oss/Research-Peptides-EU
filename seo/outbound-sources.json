@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "rules": "Only non-competing, authoritative scientific, chemical, and regulatory reference domains. Always verify HTTP 200 and HTTPS before publishing.",
+  "sources": [
+    {
+      "name": "PubChem (NCBI)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "topicTags": ["molecular weight", "structure", "peptide", "bpc-157", "tirzepatide", "retatrutide", "cjc-1295", "kpv"]
+    },
+    {
+      "name": "PubMed (NCBI)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "topicTags": ["literature", "in-vitro", "assay", "peptide", "receptor"]
+    },
+    {
+      "name": "Europe PMC",
+      "url": "https://europepmc.org/",
+      "topicTags": ["european research", "preprint", "biochemistry", "peptide"]
+    },
+    {
+      "name": "UniProt Protein Knowledgebase",
+      "url": "https://www.uniprot.org/",
+      "topicTags": ["sequence", "protein", "motif", "peptide"]
+    },
+    {
+      "name": "European Chemicals Agency (ECHA)",
+      "url": "https://echa.europa.eu/",
+      "topicTags": ["eu", "chemical", "laboratory", "compliance", "safety"]
+    },
+    {
+      "name": "NIST Chemistry WebBook",
+      "url": "https://webbook.nist.gov/chemistry/",
+      "topicTags": ["chromatography", "mass spectrometry", "hplc", "analytical"]
+    }
+  ]
+}
