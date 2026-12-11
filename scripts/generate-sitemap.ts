@@ -147,37 +147,107 @@ async function categoryPaths(): Promise<string[]> {
     .filter((p): p is string => Boolean(p));
 }
 
-async function blogPaths(): Promise<string[]> {
+type BlogPostMetaRow = {
+  id: string;
+  title?: string | null;
+  content?: string | null;
+  image_url?: string | null;
+  created_at?: string | null;
+};
+
+function stripMarkdownExcerpt(content: string, max = 240): string {
+  const plain = String(content || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/^>\s+/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (plain.length <= max) return plain;
+  return `${plain.slice(0, max).replace(/\s+\S*$/, '').trimEnd()}…`;
+}
+
+async function fetchBlogRows(): Promise<BlogPostMetaRow[]> {
   const supabase = supabaseClient();
   if (!supabase) return [];
-  const { data, error } = await supabase.from('blog_posts').select('id, title').limit(500);
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .select('id, title, content, image_url, created_at')
+    .order('created_at', { ascending: false })
+    .limit(500);
   if (error) {
     console.warn('Blog fetch failed:', error.message);
     return [];
   }
-  return (data ?? []).map((row) => {
-    // Matches src/lib/blogUrl.ts blogSlug() — blog_posts has no slug column.
-    const id = String(row.id || '').trim();
-    const looksLikeUuid =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
-    if (id && !looksLikeUuid) return `/blog/${id}`;
-    const base =
-      String(row.title || 'post')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 80) || 'post';
-    const shortId = id.replace(/-/g, '').slice(0, 8);
-    return `/blog/${shortId ? `${base}-${shortId}` : base}`;
-  });
+  return (data ?? []) as BlogPostMetaRow[];
+}
+
+function blogPathFromRow(row: BlogPostMetaRow): string {
+  // Matches src/lib/blogUrl.ts blogSlug() — blog_posts has no slug column.
+  const id = String(row.id || '').trim();
+  const looksLikeUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+  if (id && !looksLikeUuid) return `/blog/${id}`;
+  const base =
+    String(row.title || 'post')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80) || 'post';
+  const shortId = id.replace(/-/g, '').slice(0, 8);
+  return `/blog/${shortId ? `${base}-${shortId}` : base}`;
+}
+
+function buildRssXml(rows: BlogPostMetaRow[]): string {
+  const itemsXml = rows
+    .slice(0, 50)
+    .map((row) => {
+      const link = `${SITE_ORIGIN}/en${blogPathFromRow(row)}`;
+      const pubDate = new Date(row.created_at || Date.now()).toUTCString();
+      const description =
+        stripMarkdownExcerpt(String(row.content || '')) || 'European laboratory research note.';
+      const image = row.image_url
+        ? row.image_url.startsWith('http')
+          ? row.image_url
+          : `${SITE_ORIGIN}${row.image_url.startsWith('/') ? '' : '/'}${row.image_url}`
+        : undefined;
+      const enclosure = image
+        ? `\n      <enclosure url="${escapeXml(image)}" type="image/webp" length="0" />`
+        : '';
+      return `    <item>
+      <title>${escapeXml(String(row.title || 'Research Article'))}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <pubDate>${escapeXml(pubDate)}</pubDate>
+      <description>${escapeXml(description)}</description>${enclosure}
+    </item>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Research Peptides EU Journal</title>
+    <link>${escapeXml(`${SITE_ORIGIN}/en/blog`)}</link>
+    <description>Laboratory research guides, COA analytical methodology, and European peptide storage and supply notes from Research Peptides EU.</description>
+    <language>en</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="${escapeXml(`${SITE_ORIGIN}/rss.xml`)}" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>`;
 }
 
 async function main() {
-  const [productRoutes, categoryRoutes, blogRoutes] = await Promise.all([
+  const [productRoutes, categoryRoutes, blogRows] = await Promise.all([
     productPaths(),
     categoryPaths(),
-    blogPaths(),
+    fetchBlogRows(),
   ]);
+  const blogRoutes = blogRows.map(blogPathFromRow);
   const entries: string[] = [];
 
   for (const p of STATIC_PATHS) {
@@ -231,6 +301,12 @@ ${entries.join('\n')}
     };
     fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2), 'utf8');
     console.log(`Wrote fallback route cache to ${jsonPath}`);
+  }
+
+  const rssPath = path.join(publicDir, 'rss.xml');
+  if (blogRows.length > 0 || !fs.existsSync(rssPath)) {
+    fs.writeFileSync(rssPath, `${buildRssXml(blogRows)}\n`, 'utf8');
+    console.log(`Wrote static RSS 2.0 feed (${blogRows.length} items) to ${rssPath}`);
   }
 
   // Remove obsolete TS cache if present (previous approach crashed the serverless import).

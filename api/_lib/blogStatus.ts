@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { requireAdmin } from '../_lib/auth.js';
-import { getNeonSql } from '../_lib/neonSql.js';
+import { requireAdmin } from './auth.js';
+import { getNeonSql } from './neonSql.js';
 
 function readSeoJson<T>(fileName: string, fallback: T): T {
   try {
@@ -64,7 +64,7 @@ async function saveDbOverride(patch: { enabled?: boolean; requireApproval?: bool
   return { enabled: nextEnabled, requireApproval: nextApproval };
 }
 
-export default async function handler(req: any, res: any) {
+export async function handleBlogStatus(req: any, res: any) {
   if (req.method === 'GET') {
     const baseConfig = readSeoJson<Record<string, any>>('blog.config.json', {
       enabled: true,

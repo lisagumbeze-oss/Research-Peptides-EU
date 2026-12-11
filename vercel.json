@@ -21,8 +21,8 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/rss.xml",
-      "destination": "/api/rss"
+      "source": "/api/blog/status",
+      "destination": "/api/wholesale/settings?scope=blog"
     },
     {
       "source": "/((?!api/|assets/|favicon|src/|sitemap\\.xml|sitemaps\\.xml|rss\\.xml|sitemap-routes\\.json|robots\\.txt|prerender-manifest\\.json|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|gif|webmanifest|js|css|map)$).*)",
@@ -35,6 +35,13 @@
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=900, must-revalidate" }
       ]
     },
     {

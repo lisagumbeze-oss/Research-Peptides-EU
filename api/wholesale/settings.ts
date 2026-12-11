@@ -1,7 +1,11 @@
 import { requireAdmin } from '../_lib/auth.js';
+import { handleBlogStatus } from '../_lib/blogStatus.js';
 import { getWholesaleConfig, saveWholesaleConfig } from '../_lib/wholesaleRepo.js';
 
 export default async function handler(req: any, res: any) {
+  if (req.query?.scope === 'blog') {
+    return handleBlogStatus(req, res);
+  }
   if (req.method === 'GET') {
     try {
       const config = await getWholesaleConfig();
