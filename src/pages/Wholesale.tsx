@@ -132,8 +132,8 @@ export default function Wholesale() {
 
   const seoConfig = useMemo(
     () => ({
-      title: `Wholesale & Bulk Peptides EU | ${BRAND_NAME}`,
-      description: `Order bulk research peptides from ${BRAND_NAME}. Save up to ${maxDiscount}% with public quantity tiers, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.`,
+      title: `Peptide Wholesale & Bulk Orders EU | ${BRAND_NAME}`,
+      description: `Peptide wholesale and bulk research peptides from ${BRAND_NAME}. Save up to ${maxDiscount}% on high-purity tested peptides with public EUR tiers and Netherlands dispatch.`,
       canonicalPath: '/wholesale',
       jsonLd: [
         breadcrumbJsonLd(
@@ -450,7 +450,7 @@ export default function Wholesale() {
               <p>
                 {BRAND_NAME} supplies institutional laboratories, university research groups, and independent
                 analytical facilities across the Netherlands, Germany, France, Spain, Italy, and the UK with
-                transparent wholesale pricing in EUR. Unlike traditional wholesale portals that lock bulk rates
+                transparent peptide wholesale pricing in EUR. Unlike traditional wholesale portals that lock bulk rates
                 behind manual account approvals, our public quantity-tier system displays exact volume pricing
                 for every compound directly on the storefront.
               </p>

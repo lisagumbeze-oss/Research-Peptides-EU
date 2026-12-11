@@ -1,0 +1,3373 @@
+{
+  "source": "Semrush UK organic keyword export 2026-12-11",
+  "source_file": "research-peptides_all-keywords_uk_2026-12-11.xlsx",
+  "market": "uk",
+  "total_keywords": 194,
+  "target_count": 92,
+  "competitor_noise_count": 90,
+  "compliance_skip_count": 12,
+  "keywords": [
+    {
+      "keyword": "peptides uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 22200,
+      "kd": 16,
+      "cpc_usd": 1.11,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "oxford peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 4400,
+      "kd": 10,
+      "cpc_usd": 0.73,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "dr peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 2400,
+      "kd": 4,
+      "cpc_usd": 1.22,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "pure peptides uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 1600,
+      "kd": 22,
+      "cpc_usd": 1.13,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "rp peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 1600,
+      "kd": 12,
+      "cpc_usd": 1.1,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "express peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 1300,
+      "kd": 7,
+      "cpc_usd": 1.72,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide pens",
+      "intent": [
+        "informational"
+      ],
+      "volume": 1300,
+      "kd": 19,
+      "cpc_usd": 0.69,
+      "serp_features": [
+        "Image pack",
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "river peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 1300,
+      "kd": 28,
+      "cpc_usd": 1.43,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide pens uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 880,
+      "kd": 7,
+      "cpc_usd": 0.98,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "regen med",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 880,
+      "kd": 19,
+      "cpc_usd": 3.9,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "best peptides uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 720,
+      "kd": 20,
+      "cpc_usd": 0.91,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "pendragon peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 720,
+      "kd": 17,
+      "cpc_usd": 1.22,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide barn anyone bought uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 590,
+      "kd": 17,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "reta peptide uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 590,
+      "kd": 11,
+      "cpc_usd": 1.6,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "retatrutide for sale uk",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 590,
+      "kd": 13,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "pen peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 15,
+      "cpc_usd": 0.69,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image pack",
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide sciences uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 1,
+      "cpc_usd": 1.05,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "petides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 22,
+      "cpc_usd": 1.01,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Knowledge panel",
+        "Related searches",
+        "People also search"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "precision peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 17,
+      "cpc_usd": 1.22,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "regen peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 9,
+      "cpc_usd": 1.94,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "renvex labs",
+      "intent": [
+        "informational"
+      ],
+      "volume": 480,
+      "kd": 7,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides lab uk reviews",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 390,
+      "kd": 23,
+      "cpc_usd": 1.68,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "retatrutide uk peptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 390,
+      "kd": 10,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "imperial peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 320,
+      "kd": 27,
+      "cpc_usd": 1.28,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide pens.",
+      "intent": [
+        "informational"
+      ],
+      "volume": 320,
+      "kd": 5,
+      "cpc_usd": 0.58,
+      "serp_features": [
+        "Video",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide suppliers",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 320,
+      "kd": 13,
+      "cpc_usd": 2.4,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Related searches",
+        "Ads bottom"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides pen uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 320,
+      "kd": 20,
+      "cpc_usd": 0.98,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptiology uk",
+      "intent": [
+        "navigational",
+        "transactional"
+      ],
+      "volume": 320,
+      "kd": 7,
+      "cpc_usd": 1.81,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "rp peptides uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 320,
+      "kd": 23,
+      "cpc_usd": 1.18,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "sterling peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 320,
+      "kd": 16,
+      "cpc_usd": 1.33,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "uk peps",
+      "intent": [
+        "informational"
+      ],
+      "volume": 320,
+      "kd": 18,
+      "cpc_usd": 1.28,
+      "serp_features": [
+        "AI Overview",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "ukpeps",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 320,
+      "kd": 2,
+      "cpc_usd": 1.2,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "buy retatrutide peptide uk",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 260,
+      "kd": 3,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "express peptide",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 260,
+      "kd": 12,
+      "cpc_usd": 1.72,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "glp 3 peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 260,
+      "kd": 17,
+      "cpc_usd": 2.56,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "pen peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 260,
+      "kd": 6,
+      "cpc_usd": 0.69,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image pack",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide suppliers uk",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 260,
+      "kd": 11,
+      "cpc_usd": 1.53,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Local pack",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide testing uk",
+      "intent": [
+        "informational",
+        "navigational"
+      ],
+      "volume": 260,
+      "kd": 27,
+      "cpc_usd": 1.86,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_testing_coa",
+      "status": "target",
+      "target_path": "/coas"
+    },
+    {
+      "keyword": "peptides4u",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 260,
+      "kd": 14,
+      "cpc_usd": 0.95,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptideslabuk",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 260,
+      "kd": 22,
+      "cpc_usd": 1.34,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptidesuk4u",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 260,
+      "kd": 9,
+      "cpc_usd": 1.11,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "raw peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 260,
+      "kd": 3,
+      "cpc_usd": 1.37,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "reta peptides uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 260,
+      "kd": 29,
+      "cpc_usd": 1.6,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "reta uk peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 260,
+      "kd": 1,
+      "cpc_usd": 1.11,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "tested peptides uk",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 260,
+      "kd": 6,
+      "cpc_usd": 1.16,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_testing_coa",
+      "status": "target",
+      "target_path": "/coas"
+    },
+    {
+      "keyword": "grow peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 210,
+      "kd": 29,
+      "cpc_usd": 1.37,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peplab uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 210,
+      "kd": 13,
+      "cpc_usd": 0.91,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peps4u",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 210,
+      "kd": 23,
+      "cpc_usd": 0.6,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides for muscle growth uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 210,
+      "kd": 9,
+      "cpc_usd": 1.38,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides lab uk:",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 210,
+      "kd": 29,
+      "cpc_usd": 1.07,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "People also ask",
+        "Local pack",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides labs uk",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 210,
+      "kd": 2,
+      "cpc_usd": 1.09,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "polygon peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 210,
+      "kd": 28,
+      "cpc_usd": 1.23,
+      "serp_features": [
+        "Sitelinks",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "supplement peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 210,
+      "kd": 26,
+      "cpc_usd": 1.06,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "ck peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 170,
+      "kd": 6,
+      "cpc_usd": 1.35,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image pack",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "ck-peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 170,
+      "kd": 26,
+      "cpc_usd": 1.66,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "leolab uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 170,
+      "kd": 11,
+      "cpc_usd": 1.54,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Image",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "op peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 170,
+      "kd": 6,
+      "cpc_usd": 1.51,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "penpeptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 170,
+      "kd": 7,
+      "cpc_usd": 0.63,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "pepti lab",
+      "intent": [
+        "informational"
+      ],
+      "volume": 170,
+      "kd": 5,
+      "cpc_usd": 1.11,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "river peptides uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 170,
+      "kd": 8,
+      "cpc_usd": 1.18,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "biosupplyuk",
+      "intent": [
+        "navigational",
+        "commercial"
+      ],
+      "volume": 140,
+      "kd": 7,
+      "cpc_usd": 2.84,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Related searches",
+        "Shopping ads"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "british research chemicals",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 19,
+      "cpc_usd": 1.08,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "core peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 23,
+      "cpc_usd": 1.7,
+      "serp_features": [
+        "Sitelinks",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "midshire labs",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 26,
+      "cpc_usd": 1.94,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "oral peptides.",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 23,
+      "cpc_usd": 0.99,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "oral_peptides",
+      "status": "target",
+      "target_path": "/category/peptide-capsules"
+    },
+    {
+      "keyword": "peptide pen uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 2,
+      "cpc_usd": 0.64,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide vault",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 11,
+      "cpc_usd": 1.05,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides pens",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 5,
+      "cpc_usd": 0.58,
+      "serp_features": [
+        "Image pack",
+        "Video",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides pens uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 7,
+      "cpc_usd": 0.64,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides uk review",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 140,
+      "kd": 17,
+      "cpc_usd": 1.02,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptilab uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 28,
+      "cpc_usd": 1.42,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "precision peptides uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 23,
+      "cpc_usd": 1.01,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "retatrutide peptide buy uk",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 140,
+      "kd": 5,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "retatrutide research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 2,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "revive peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 9,
+      "cpc_usd": 1.63,
+      "serp_features": [
+        "Sitelinks",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "sports research collagen peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 19,
+      "cpc_usd": 1.02,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "tyneside peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 140,
+      "kd": 17,
+      "cpc_usd": 0.94,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "vitality peptides uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 140,
+      "kd": 28,
+      "cpc_usd": 2.43,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "best place to buy retatrutide uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 4,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Local pack",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "direct peptides uk",
+      "intent": [
+        "navigational",
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 21,
+      "cpc_usd": 1.27,
+      "serp_features": [
+        "Sitelinks",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "future peptides uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 2,
+      "cpc_usd": 1.3,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "g3 peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 6,
+      "cpc_usd": 1.34,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "get peptide pen",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 110,
+      "kd": 22,
+      "cpc_usd": 1.0,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "how much are peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 21,
+      "cpc_usd": 0.51,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "hyb peptides",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 22,
+      "cpc_usd": 1.28,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "mypeptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 27,
+      "cpc_usd": 0.93,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Image",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "ni peptides",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 17,
+      "cpc_usd": 2.78,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "nupex uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 18,
+      "cpc_usd": 3.5,
+      "serp_features": [
+        "Sitelinks",
+        "People also ask",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "paisley peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 9,
+      "cpc_usd": 3.44,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "pen dragon peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 16,
+      "cpc_usd": 1.22,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "pendragon peptides co uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 1,
+      "cpc_usd": 0.95,
+      "serp_features": [
+        "AI Overview",
+        "Image pack",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "penpeptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 3,
+      "cpc_usd": 0.58,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peps4you",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 9,
+      "cpc_usd": 1.04,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Image",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide barn uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 19,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide code",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 0,
+      "cpc_usd": 1.45,
+      "serp_features": [
+        "AI Overview",
+        "Image pack",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide wholesale",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 110,
+      "kd": 0,
+      "cpc_usd": 1.74,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "peptide_wholesale",
+      "status": "target",
+      "target_path": "/wholesale"
+    },
+    {
+      "keyword": "peptidecode",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 16,
+      "cpc_usd": 1.38,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides bodybuilding uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 28,
+      "cpc_usd": 1.31,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides direct",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 25,
+      "cpc_usd": 1.45,
+      "serp_features": [
+        "AI Overview"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides in uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 28,
+      "cpc_usd": 0.87,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides verified",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 19,
+      "cpc_usd": 2.34,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Reviews",
+        "Video",
+        "Related searches"
+      ],
+      "cluster": "peptide_testing_coa",
+      "status": "target",
+      "target_path": "/coas"
+    },
+    {
+      "keyword": "peptigen uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 11,
+      "cpc_usd": 0.97,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptual",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 15,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Sitelinks",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "pre mixed peptide pens uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 2,
+      "cpc_usd": 1.01,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "Related searches",
+        "Popular products"
+      ],
+      "cluster": "peptide_pens",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "regen med retatrutide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 9,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Reviews",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "regen peptides uk",
+      "intent": [
+        "informational",
+        "navigational"
+      ],
+      "volume": 110,
+      "kd": 17,
+      "cpc_usd": 1.79,
+      "serp_features": [
+        "Sitelinks",
+        "AI Overview",
+        "Reviews",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "rize peptides uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 24,
+      "cpc_usd": 0.81,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "synthetic peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 110,
+      "kd": 11,
+      "cpc_usd": 5.9,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "trusted peptide sites uk",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 110,
+      "kd": 28,
+      "cpc_usd": 1.05,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "zentra peptides",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 110,
+      "kd": 0,
+      "cpc_usd": 1.55,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "future peptides co uk",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 90,
+      "kd": 21,
+      "cpc_usd": 1.03,
+      "serp_features": [
+        "Sitelinks",
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "onyx research peptides",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 90,
+      "kd": 2,
+      "cpc_usd": 1.16,
+      "serp_features": [
+        "AI Overview",
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptides in the uk",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 90,
+      "kd": 29,
+      "cpc_usd": 0.88,
+      "serp_features": [
+        "AI Overview",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides pharma",
+      "intent": [
+        "informational"
+      ],
+      "volume": 90,
+      "kd": 27,
+      "cpc_usd": 1.35,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Video",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptides for sale",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 90,
+      "kd": 0,
+      "cpc_usd": 1.39,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "uk peptides middlesbrough",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 90,
+      "kd": 14,
+      "cpc_usd": 1.1,
+      "serp_features": [
+        "Sitelinks",
+        "Video",
+        "People also ask",
+        "Knowledge panel",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "buy research peptides",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 70,
+      "kd": 0,
+      "cpc_usd": 1.48,
+      "serp_features": [
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "tirzepatide research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 70,
+      "kd": 0,
+      "cpc_usd": 1.22,
+      "serp_features": [
+        "Image"
+      ],
+      "cluster": "tirzepatide_research",
+      "status": "target",
+      "target_path": "/product/tirzepatide"
+    },
+    {
+      "keyword": "peptides for research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.36,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptides research uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.53,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "precision research peptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.06,
+      "serp_features": [
+        "Image"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research chemicals peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.35,
+      "serp_features": [
+        "AI Overview",
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.42,
+      "serp_features": [
+        "AI Overview"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptides and chemicals",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 0,
+      "cpc_usd": 1.35,
+      "serp_features": [
+        "Video",
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "uae peptides research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 50,
+      "kd": 5,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "buy research peptides online",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 40,
+      "kd": 10,
+      "cpc_usd": 1.56,
+      "serp_features": [
+        "AI Overview",
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "helix research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 40,
+      "kd": 0,
+      "cpc_usd": 1.14,
+      "serp_features": [
+        "AI Overview",
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "mercia research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 40,
+      "kd": 4,
+      "cpc_usd": 1.54,
+      "serp_features": [
+        "Reviews",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "mots c peptide research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 40,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "peptide research group telegram",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 40,
+      "kd": 22,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide synthesis for research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 40,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "reta research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 40,
+      "kd": 13,
+      "cpc_usd": 1.2,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "retatrutide research peptide uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 40,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Image pack",
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "apex research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "ascension research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 3,
+      "cpc_usd": 1.03,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "best grey market research peptides list",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 8,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "biouk research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 2,
+      "cpc_usd": 0.7,
+      "serp_features": [
+        "Video",
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "bpc-157 research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 3,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "bpc157_research",
+      "status": "target",
+      "target_path": "/product/bpc-157"
+    },
+    {
+      "keyword": "cagrilintide research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "People also ask"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "cjc-1295 dac research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "cjc1295_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "crush research peptides",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "Video",
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "ghrp-2 research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "glutathione research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 10,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "grey axis research peptides",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "high purity peptides for research",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "peptide_testing_coa",
+      "status": "target",
+      "target_path": "/coas"
+    },
+    {
+      "keyword": "hydro research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 14,
+      "cpc_usd": 0.9,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "kpv peptide research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image",
+        "People also ask"
+      ],
+      "cluster": "kpv_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "muscle research peptides",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "neurolabs research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 24,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "peptide synthesis for academic research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "peptide synthesis for pharmaceutical research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 4,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Video",
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "peptides for research uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "premium research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 1.4,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "prime research peptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 1.07,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "purchase peptides for research",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research labs peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 1.28,
+      "serp_features": [
+        "AI Overview",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptide supply",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptides lab",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 4,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "Video carousel",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "research peptides uk tirzepatide",
+      "intent": [
+        "informational",
+        "navigational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 1.73,
+      "serp_features": [
+        "AI Overview",
+        "Image"
+      ],
+      "cluster": "tirzepatide_research",
+      "status": "target",
+      "target_path": "/product/tirzepatide"
+    },
+    {
+      "keyword": "retatrutide uk research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Image"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "tesamorelin research peptide",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 30,
+      "kd": 3,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image",
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "tirzepatide research peptide uk",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 1.85,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "Image pack"
+      ],
+      "cluster": "tirzepatide_research",
+      "status": "target",
+      "target_path": "/product/tirzepatide"
+    },
+    {
+      "keyword": "tissue repair research peptides",
+      "intent": [
+        "informational",
+        "commercial"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "what is peptide research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "what is the most researched peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 30,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "alpha research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 1.26,
+      "serp_features": [
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "american peptides research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 3,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "aminos research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "apex peptide research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 11,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "are peptides research chemicals",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "are peptides well researched",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 21,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Video",
+        "Video carousel",
+        "People also ask"
+      ],
+      "cluster": "peptide_education",
+      "status": "target",
+      "target_path": "/peptide-guide"
+    },
+    {
+      "keyword": "are research peptides safe",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 5,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "australian research peptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 9,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Video",
+        "Video carousel",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "avant research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 11,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "best grey market research peptides list reddit",
+      "intent": [
+        "navigational"
+      ],
+      "volume": 20,
+      "kd": 22,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "best peptide research companies",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 10,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "best place to buy research peptides online",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 1.66,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "best research peptide company",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 9,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "best research peptides",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "best research peptides company",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 6,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "best research peptides uk",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 2,
+      "cpc_usd": 1.26,
+      "serp_features": [
+        "Image pack",
+        "People also ask",
+        "Discussions and forums"
+      ],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "beyond research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "bpc 157 research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "People also ask"
+      ],
+      "cluster": "bpc157_research",
+      "status": "target",
+      "target_path": "/product/bpc-157"
+    },
+    {
+      "keyword": "buy research peptides online uk",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [],
+      "cluster": "uk_eu_storefront",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "buy retatrutide research peptide",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Related searches"
+      ],
+      "cluster": "retatrutide_glp3",
+      "status": "target",
+      "target_path": "/product/retatrutide"
+    },
+    {
+      "keyword": "buy semaglutide research peptide",
+      "intent": [
+        "transactional"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image"
+      ],
+      "cluster": "compound_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "chinese research peptides",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 2.02,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "competitor",
+      "status": "competitor_noise",
+      "target_path": null
+    },
+    {
+      "keyword": "cjc 1295 no dac research peptide",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "cjc1295_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "cjc-1295 no dac research peptide",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 20,
+      "kd": 0,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "cjc1295_research",
+      "status": "target",
+      "target_path": "/shop"
+    },
+    {
+      "keyword": "collagen peptides powder sports research",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 16,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "Image",
+        "People also ask"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "collagen peptides research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 7,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "People also ask"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "collagen peptides reviews sports research",
+      "intent": [
+        "commercial"
+      ],
+      "volume": 20,
+      "kd": 16,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "AI Overview",
+        "Reviews",
+        "People also ask"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "collagen peptides sports research",
+      "intent": [
+        "informational"
+      ],
+      "volume": 20,
+      "kd": 15,
+      "cpc_usd": 1.39,
+      "serp_features": [
+        "AI Overview",
+        "Image",
+        "People also ask",
+        "Related searches"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    },
+    {
+      "keyword": "disguised research peptides",
+      "intent": [
+        "informational",
+        "transactional"
+      ],
+      "volume": 20,
+      "kd": 24,
+      "cpc_usd": 0.0,
+      "serp_features": [
+        "People also ask"
+      ],
+      "cluster": "skip",
+      "status": "compliance_skip",
+      "target_path": null
+    }
+  ]
+}

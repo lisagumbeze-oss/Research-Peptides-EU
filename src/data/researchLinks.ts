@@ -172,8 +172,8 @@ export const homepageInternalLinks: InternalResearchLink[] = [
     id: 'retatrutide',
     href: '/product/retatrutide',
     anchor: {
-      en: 'How much for Retatrutide in the UK',
-      uk: 'Where can I buy Retatrutide in the UK',
+      en: 'Retatrutide (GLP-3) research peptide',
+      uk: 'Retatrutide (GLP-3) research peptide UK & Europe',
       es: 'How to buy Retatrutide in Spain',
     },
     markets: ['eu', 'es', 'uk', 'us'],
@@ -424,13 +424,36 @@ export const homepageInternalLinks: InternalResearchLink[] = [
     id: 'coa',
     href: '/coas',
     anchor: {
-      en: 'COA library for research peptides',
+      en: 'COA library & peptide testing verification',
+      uk: 'Tested peptides UK & EU — peptide testing COA library',
       es: 'Biblioteca COA de péptidos de investigación',
       nl: 'COA-bibliotheek onderzoekspeptiden',
       de: 'COA-Bibliothek Forschungspeptide',
       fr: 'Bibliothèque COA peptides de recherche',
     },
     markets: ALL_EU,
+  },
+  {
+    id: 'wholesale-bulk',
+    href: '/wholesale',
+    anchor: {
+      en: 'Peptide wholesale & bulk tier pricing',
+      uk: 'Peptide wholesale UK & Europe — bulk research tiers',
+      es: 'Péptidos al por mayor y descuentos por volumen',
+      nl: 'Peptide groothandel & staffelprijzen',
+      de: 'Peptid-Großhandel & Mengenrabatte',
+      fr: 'Vente en gros de peptides & tarifs dégressifs',
+    },
+    markets: ALL_EU,
+  },
+  {
+    id: 'oral-peptides-capsules',
+    href: '/category/peptide-capsules',
+    anchor: {
+      en: 'Oral research peptides & capsule formats',
+      uk: 'Oral research peptides — capsule catalog',
+    },
+    markets: ['eu', 'uk', 'us'],
   },
   {
     id: 'shipping',
@@ -504,6 +527,7 @@ export const homepageInternalLinks: InternalResearchLink[] = [
 
 export const compactInternalLinkIds = [
   'shop-eu',
+  'wholesale-bulk',
   'categories-hub',
   'peptide-guide',
   'calculator',

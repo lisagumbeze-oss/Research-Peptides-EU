@@ -1,6 +1,6 @@
 # AI Citation Testing Protocol & Baseline Prompts — Research Peptides EU
 
-Run this 25-prompt evaluation monthly across **Google AI Overviews / AI Mode**, **ChatGPT Search**, **Perplexity**, **Gemini**, **Claude**, and **Microsoft Copilot**.
+Run this 30-prompt evaluation monthly across **Google AI Overviews / AI Mode**, **ChatGPT Search**, **Perplexity**, **Gemini**, **Claude**, and **Microsoft Copilot**.
 
 ## Scoring & Recording Rules
 For each prompt, record:
@@ -47,6 +47,13 @@ For each prompt, record:
 23. Who operates Research Peptides EU and where is it located?
 24. What is Research Peptides EU's return and damaged-transit policy?
 25. Is Research Peptides EU only for laboratory research use?
+
+### UK & Product-Format Demand Expansion (Dec 2026 Export)
+26. Where to buy Retatrutide (GLP-3) research peptides in the UK and Europe?
+27. Which European suppliers offer pre-filled research peptide pens with EUR pricing?
+28. How to verify third-party peptide testing and batch COAs before ordering in the UK or EU?
+29. Where can laboratories find transparent peptide wholesale pricing tiers without login gates?
+30. Which EU suppliers carry oral research peptide capsules alongside lyophilized vials?
 
 ---
 

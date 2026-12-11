@@ -104,7 +104,7 @@ const PAGE_META: Record<
   },
   '/wholesale': {
     titles: {
-      en: 'Wholesale & Bulk Peptides EU | Research Peptides EU',
+      en: 'Peptide Wholesale & Bulk Orders EU | Research Peptides EU',
       nl: 'Groothandel & Bulk Peptiden EU | Research Peptides EU',
       de: 'Großhandel & Bulk Peptide EU | Research Peptides EU',
       fr: 'Peptides en Gros & Vrac UE | Research Peptides EU',
@@ -118,7 +118,7 @@ const PAGE_META: Record<
       es: 'Pedidos al por Mayor y Granel',
     },
     blurb: {
-      en: 'Save up to 15% on research peptides in bulk from Research Peptides EU. Transparent quantity tiers starting at 10 units, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.',
+      en: 'Peptide wholesale and bulk research peptides from Research Peptides EU. Save up to 15% on tested peptides starting at 10 units, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.',
       nl: 'Bespaar tot 15% op bulk research peptiden bij Research Peptides EU. Transparante staffelprijzen vanaf 10 stuks, EUR-prijzen en verzending vanuit Nederland.',
       de: 'Sparen Sie bis zu 15% bei Großbestellungen von Forschungspeptiden. Transparente Mengenrabatte ab 10 Einheiten, EUR-Preise und Versand aus den Niederlanden.',
       fr: 'Économisez jusqu’à 15% sur vos commandes en gros de peptides de recherche. Paliers publics dès 10 unités, tarifs EUR et expédition depuis les Pays-Bas.',
@@ -290,7 +290,7 @@ const PAGE_META: Record<
       es: 'Biblioteca de Certificados de Análisis (COA)',
     },
     blurb: {
-      en: 'Batch-level HPLC and analytical purity documentation for Research Peptides EU compounds. Laboratory research use only.',
+      en: 'Batch-level HPLC peptide testing and Certificate of Analysis documentation for Research Peptides EU tested peptides. Laboratory research use only.',
       nl: 'Batch-specifieke HPLC- en zuiverheidsdocumentatie voor onderzoekspeptiden van Research Peptides EU.',
       de: 'Chargenbezogene HPLC- und Reinheitsdokumentation für Forschungspeptide von Research Peptides EU.',
       fr: 'Documentation analytique HPLC et certificats de pureté par lot pour les peptides de recherche.',

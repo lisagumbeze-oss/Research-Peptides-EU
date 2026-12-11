@@ -29,9 +29,9 @@ export default function COALibrary() {
   const locale = i18n.language as LocaleCode;
   const seoConfig = React.useMemo(
     () => ({
-      title: 'COA Library & Batch Purity | Research Peptides EU',
+      title: 'COA Library & Peptide Testing Verification | Research Peptides EU',
       description:
-        'View Certificate of Analysis (COA) batch references and HPLC purity verification for Research Peptides EU compounds.',
+        'Verified Certificate of Analysis (COA) references and HPLC peptide testing records for Research Peptides EU tested peptides.',
       canonicalPath: '/coas',
       jsonLd: [
         breadcrumbJsonLd(
@@ -75,8 +75,8 @@ export default function COALibrary() {
         <Reveal delay={0.04} className="mb-8 max-w-3xl mx-auto">
           <AnswerCapsule title="Quick answer: how does Research Peptides EU verify batch purity?">
             <p>
-              Catalog batches reference analytical HPLC purity targets and third-party verification records.
-              Browse the{' '}
+              Our peptide testing program publishes batch-level HPLC purity references so laboratories can
+              verify tested peptides before assay setup. Browse the{' '}
               <LocaleLink to="/shop" className="text-brand-700 font-semibold hover:underline">
                 EU peptide catalog
               </LocaleLink>{' '}
