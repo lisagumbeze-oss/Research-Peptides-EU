@@ -251,6 +251,190 @@ const PAGE_META: Record<
       es: 'Explore líneas de investigación especializadas en nuestro catálogo.',
     },
   },
+  '/blog': {
+    titles: {
+      en: 'Research Journal & Peptide Guides | Research Peptides EU',
+      nl: 'Onderzoeksjournal & Peptiden Gidsen | Research Peptides EU',
+      de: 'Forschungsjournal & Peptid-Guides | Research Peptides EU',
+      fr: 'Journal de Recherche sur les Peptides | Research Peptides EU',
+      es: 'Blog de Péptidos de Investigación | Research Peptides EU',
+    },
+    h1: {
+      en: 'Scientific Insights & Peptide Research Journal',
+      nl: 'Wetenschappelijke Inzichten & Peptidenonderzoek',
+      de: 'Wissenschaftliche Erkenntnisse & Peptidforschung',
+      fr: 'Analyses Scientifiques & Recherche sur les Peptides',
+      es: 'Investigación Científica y Guías de Péptidos',
+    },
+    blurb: {
+      en: 'In-depth European research articles on peptide synthesis, storage, reconstitution, and analytical standards from Research Peptides EU.',
+      nl: 'Verdiepende Europese onderzoeksartikelen over peptidesynthese, opslag, reconstitutie en analysestandaarden.',
+      de: 'Fachartikel zu Peptidsynthese, Lagerung, Rekonstitution und Analysestandards für europäische Labore.',
+      fr: 'Articles approfondis sur la synthèse peptidique, le stockage, la reconstitution et les normes analytiques.',
+      es: 'Artículos de investigación sobre síntesis de péptidos, almacenamiento, reconstitución y estándares analíticos.',
+    },
+  },
+  '/coas': {
+    titles: {
+      en: 'COA Library & Batch Purity Verification | Research Peptides EU',
+      nl: 'COA-bibliotheek & Zuiverheidsverificatie | Research Peptides EU',
+      de: 'COA-Bibliothek & Reinheitsprüfung | Research Peptides EU',
+      fr: 'Bibliothèque COA & Pureté des Lots | Research Peptides EU',
+      es: 'Biblioteca COA y Verificación de Pureza | Research Peptides EU',
+    },
+    h1: {
+      en: 'Certificate of Analysis (COA) Library',
+      nl: 'Certificate of Analysis (COA) Bibliotheek',
+      de: 'Certificate of Analysis (COA) Bibliothek',
+      fr: 'Bibliothèque de Certificats d’Analyse (COA)',
+      es: 'Biblioteca de Certificados de Análisis (COA)',
+    },
+    blurb: {
+      en: 'Batch-level HPLC and analytical purity documentation for Research Peptides EU compounds. Laboratory research use only.',
+      nl: 'Batch-specifieke HPLC- en zuiverheidsdocumentatie voor onderzoekspeptiden van Research Peptides EU.',
+      de: 'Chargenbezogene HPLC- und Reinheitsdokumentation für Forschungspeptide von Research Peptides EU.',
+      fr: 'Documentation analytique HPLC et certificats de pureté par lot pour les peptides de recherche.',
+      es: 'Documentación analítica HPLC y certificados de pureza por lote para péptidos de investigación.',
+    },
+  },
+  '/peptide-calculator': {
+    titles: {
+      en: 'Peptide Reconstitution Calculator | Research Peptides EU',
+      nl: 'Peptide Reconstitutie Calculator | Research Peptides EU',
+      de: 'Peptid-Rekonstitutionsrechner | Research Peptides EU',
+      fr: 'Calculateur de Reconstitution Peptidique | Research Peptides EU',
+      es: 'Calculadora de Reconstitución de Péptidos | Research Peptides EU',
+    },
+    h1: {
+      en: 'Peptide Reconstitution & Concentration Calculator',
+      nl: 'Peptide Reconstitutie & Concentratie Calculator',
+      de: 'Peptid-Rekonstitutions- und Konzentrationsrechner',
+      fr: 'Calculateur de Reconstitution et Concentration Peptidique',
+      es: 'Calculadora de Reconstitución y Concentración de Péptidos',
+    },
+    blurb: {
+      en: 'Calculate laboratory reconstitution volumes, bacteriostatic water dilution ratios, and syringe unit graduations accurately.',
+      nl: 'Bereken nauwkeurig reconstitutievolumes, verdunningen met bacteriostatisch water en spuitgraduaties.',
+      de: 'Berechnen Sie Rekonstitutionsvolumina, Verdünnungen mit bakteriostatischem Wasser und Einheiten präzise.',
+      fr: 'Calculez avec précision les volumes de reconstitution, dilutions à l’eau bactériostatique et unités.',
+      es: 'Calcule con precisión volúmenes de reconstitución, diluciones con agua bacteriostática y unidades.',
+    },
+  },
+  '/peptide-information': {
+    titles: {
+      en: 'Peptide Reference Information & Profiles | Research Peptides EU',
+      nl: 'Peptide Informatie & Profielen | Research Peptides EU',
+      de: 'Peptid-Informationen & Profile | Research Peptides EU',
+      fr: 'Informations & Profils Peptidiques | Research Peptides EU',
+      es: 'Información y Perfiles de Péptidos | Research Peptides EU',
+    },
+    h1: {
+      en: 'Research Peptide Reference Information',
+      nl: 'Referentie-informatie Onderzoekspeptiden',
+      de: 'Referenzinformationen zu Forschungspeptiden',
+      fr: 'Informations de Référence sur les Peptides',
+      es: 'Información de Referencia sobre Péptidos',
+    },
+    blurb: {
+      en: 'Compound reference profiles, molecular weights, storage temperatures, and handling guidance for laboratory researchers.',
+      nl: 'Verbindingsprofielen, molecuulgewichten, bewaartemperaturen en handleidingen voor laboratoriumonderzoek.',
+      de: 'Substanzprofile, Molekulargewichte, Lagertemperaturen und Handhabungshinweise für Laborforscher.',
+      fr: 'Profils moléculaires, masses molaires, températures de stockage et conseils de manipulation.',
+      es: 'Perfiles de compuestos, pesos moleculares, temperaturas de almacenamiento y guía de laboratorio.',
+    },
+  },
+  '/peptide-research': {
+    titles: {
+      en: 'Peptide Research Hub & Protocols | Research Peptides EU',
+      nl: 'Peptide Onderzoekshub & Protocollen | Research Peptides EU',
+      de: 'Peptid-Forschungszentrum & Protokolle | Research Peptides EU',
+      fr: 'Centre de Recherche sur les Peptides | Research Peptides EU',
+      es: 'Centro de Investigación de Péptidos | Research Peptides EU',
+    },
+    h1: {
+      en: 'European Peptide Research Hub',
+      nl: 'Europees Peptiden Onderzoekscentrum',
+      de: 'Europäisches Peptid-Forschungszentrum',
+      fr: 'Centre Européen de Recherche sur les Peptides',
+      es: 'Centro Europeo de Investigación de Péptidos',
+    },
+    blurb: {
+      en: 'Explore assay notes, receptor pathway summaries, and curated scientific literature references for peptide researchers.',
+      nl: 'Ontdek assay-notities, receptoroverzichten en wetenschappelijke literatuurreferenties.',
+      de: 'Entdecken Sie Assay-Hinweise, Rezeptorübersichten und wissenschaftliche Literaturreferenzen.',
+      fr: 'Découvrez des notes d’essais, synthèses de voies réceptrices et références scientifiques.',
+      es: 'Explore notas de ensayo, rutas receptoriales y referencias científicas para investigadores.',
+    },
+  },
+  '/terms': {
+    titles: {
+      en: 'Terms of Service | Research Peptides EU',
+      nl: 'Algemene Voorwaarden | Research Peptides EU',
+      de: 'Nutzungsbedingungen | Research Peptides EU',
+      fr: 'Conditions Générales | Research Peptides EU',
+      es: 'Términos y Condiciones | Research Peptides EU',
+    },
+    h1: {
+      en: 'Terms of Service',
+      nl: 'Algemene Voorwaarden',
+      de: 'Allgemeine Geschäftsbedingungen',
+      fr: 'Conditions Générales d’Utilisation',
+      es: 'Términos de Servicio',
+    },
+    blurb: {
+      en: 'Terms governing laboratory research purchases, age attestation, EU jurisdiction, and research-use-only compliance.',
+      nl: 'Voorwaarden voor laboratoriumonderzoeksaankopen, leeftijdsverklaring en EU-naleving.',
+      de: 'Bedingungen für Forschungsbestellungen, Altersbestätigung und Research-Only-Compliance.',
+      fr: 'Conditions régissant les achats pour recherche en laboratoire et la conformité UE.',
+      es: 'Condiciones que regulan compras de investigación en laboratorio y cumplimiento en la UE.',
+    },
+  },
+  '/privacy': {
+    titles: {
+      en: 'Privacy Policy & GDPR | Research Peptides EU',
+      nl: 'Privacybeleid & AVG (GDPR) | Research Peptides EU',
+      de: 'Datenschutzerklärung & DSGVO | Research Peptides EU',
+      fr: 'Politique de Confidentialité & RGPD | Research Peptides EU',
+      es: 'Política de Privacidad y RGPD | Research Peptides EU',
+    },
+    h1: {
+      en: 'Privacy Policy & GDPR Compliance',
+      nl: 'Privacybeleid & AVG-naleving',
+      de: 'Datenschutzerklärung & DSGVO-Konformität',
+      fr: 'Politique de Confidentialité & RGPD',
+      es: 'Política de Privacidad y RGPD',
+    },
+    blurb: {
+      en: 'How Research Peptides EU B.V. processes personal data, cookies, and order records in compliance with European GDPR.',
+      nl: 'Hoe Research Peptides EU B.V. persoonsgegevens, cookies en bestellingen verwerkt volgens de AVG.',
+      de: 'Wie Research Peptides EU B.V. personenbezogene Daten und Cookies DSGVO-konform verarbeitet.',
+      fr: 'Traitement des données personnelles et cookies par Research Peptides EU B.V. selon le RGPD.',
+      es: 'Cómo Research Peptides EU B.V. trata los datos personales y cookies conforme al RGPD europeo.',
+    },
+  },
+  '/refund-returns': {
+    titles: {
+      en: 'Refund & Returns Policy | Research Peptides EU',
+      nl: 'Retour- & Terugbetalingsbeleid | Research Peptides EU',
+      de: 'Rückgabe- & Erstattungsrichtlinie | Research Peptides EU',
+      fr: 'Politique de Retours & Remboursements | Research Peptides EU',
+      es: 'Política de Devoluciones y Reembolsos | Research Peptides EU',
+    },
+    h1: {
+      en: 'Refund & Returns Policy',
+      nl: 'Retour- & Terugbetalingsbeleid',
+      de: 'Rückgabe- & Erstattungsrichtlinie',
+      fr: 'Politique de Retours et Remboursements',
+      es: 'Política de Devoluciones y Reembolsos',
+    },
+    blurb: {
+      en: 'Return eligibility, transit damage resolution, and refund procedures for Research Peptides EU orders.',
+      nl: 'Retourvoorwaarden, transportschadeafhandeling en terugbetalingsprocedures voor EU-bestellingen.',
+      de: 'Rückgabebedingungen, Transportschadensregulierung und Erstattungsverfahren für Bestellungen.',
+      fr: 'Conditions de retour, prise en charge des dommages de transport et remboursements.',
+      es: 'Elegibilidad de devoluciones, incidencias en tránsito y procedimientos de reembolso.',
+    },
+  },
 };
 
 const STATIC_PATHS = Object.keys(PAGE_META);
@@ -330,6 +514,15 @@ function organizationJsonLd() {
     description: BRAND_DESCRIPTION,
     areaServed: { '@type': 'Place', name: 'European Union' },
     address: { '@type': 'PostalAddress', ...HQ_ADDRESS },
+    priceRange: '€€',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -370,6 +563,15 @@ function localBusinessJsonLd() {
     image: DEFAULT_OG,
     description: BRAND_DESCRIPTION,
     address: { '@type': 'PostalAddress', ...HQ_ADDRESS },
+    priceRange: '€€',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -396,6 +598,7 @@ function productJsonLd(product: ProductRow, locale: string, productPath: string)
     price: tier.unitPrice,
     availability,
     itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@id': `${SITE_ORIGIN}/#organization` },
     eligibleQuantity: {
       '@type': 'QuantitativeValue',
       minValue: tier.minQty,
@@ -421,6 +624,7 @@ function productJsonLd(product: ProductRow, locale: string, productPath: string)
           price: Number(product.price) || 0,
           availability,
           itemCondition: 'https://schema.org/NewCondition',
+          seller: { '@id': `${SITE_ORIGIN}/#organization` },
         };
 
   return {
@@ -641,6 +845,50 @@ async function fetchCategories(): Promise<CategoryRow[]> {
   return (data ?? []).filter((row) => row.slug && String(row.slug).trim()) as CategoryRow[];
 }
 
+type BlogRow = {
+  id: string;
+  title?: string | null;
+  content?: string | null;
+  image_url?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+};
+
+function blogSlugFromRow(row: BlogRow): string {
+  const id = String(row.id || '').trim();
+  const looksLikeUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+  if (id && !looksLikeUuid) return id;
+  const base =
+    String(row.title || 'post')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80) || 'post';
+  const shortId = id.replace(/-/g, '').slice(0, 8);
+  return shortId ? `${base}-${shortId}` : base;
+}
+
+async function fetchBlogPosts(): Promise<BlogRow[]> {
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) return [];
+  const supabase = createClient(url, key);
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .select('id, title, content, image_url, created_at, updated_at')
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) {
+    console.warn('[prerender] Blog fetch failed:', error.message);
+    return [];
+  }
+  return (data ?? []) as BlogRow[];
+}
+
 async function main() {
   const distDir = path.join(process.cwd(), 'dist');
   const templatePath = path.join(distDir, 'index.html');
@@ -648,7 +896,11 @@ async function main() {
     throw new Error('dist/index.html missing — run vite build first');
   }
   const template = fs.readFileSync(templatePath, 'utf8');
-  const [products, categories] = await Promise.all([fetchProducts(), fetchCategories()]);
+  const [products, categories, blogPosts] = await Promise.all([
+    fetchProducts(),
+    fetchCategories(),
+    fetchBlogPosts(),
+  ]);
 
   let written = 0;
 
@@ -657,7 +909,7 @@ async function main() {
       const meta = PAGE_META[routePath];
       const title = titleForStatic(routePath, locale);
       const description =
-        routePath === '/' || routePath === '/shop' || routePath === '/wholesale'
+        routePath === '/' || routePath === '/shop' || routePath === '/wholesale' || pickLocalized(meta.blurb, locale).length > 40
           ? pickLocalized(meta.blurb, locale)
           : descriptionForLocale(locale);
       const jsonLd: unknown[] = [
@@ -667,6 +919,64 @@ async function main() {
       ];
       if (routePath === '/shop' && products.length > 0) {
         jsonLd.push(itemListJsonLd(products, locale));
+      }
+      if (routePath === '/about-us') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: title,
+          url: absoluteUrl(locale, '/about-us'),
+          inLanguage: locale,
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          about: { '@id': `${SITE_ORIGIN}/#organization` },
+        });
+      }
+      if (routePath === '/contact') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: title,
+          url: absoluteUrl(locale, '/contact'),
+          inLanguage: locale,
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+        });
+      }
+      if (routePath === '/peptide-calculator') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'Research Peptides EU Reconstitution Calculator',
+          applicationCategory: 'ScienceApplication',
+          operatingSystem: 'Any (Web)',
+          url: absoluteUrl(locale, '/peptide-calculator'),
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+          provider: { '@id': `${SITE_ORIGIN}/#organization` },
+        });
+      }
+      if (routePath === '/faq') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Are Research Peptides EU products intended for laboratory research only?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. All peptides and reagents are supplied exclusively for controlled in-vitro laboratory research and are not for human or veterinary use.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Where do Research Peptides EU orders dispatch from?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `Orders dispatch from Boxtel, Netherlands (${HQ_ADDRESS.streetAddress}, ${HQ_ADDRESS.postalCode} ${HQ_ADDRESS.addressLocality}) across the European Union with EUR pricing.`,
+              },
+            },
+          ],
+        });
       }
       if (routePath === '/wholesale') {
         jsonLd.push({
@@ -723,6 +1033,17 @@ async function main() {
           .map((p) => {
             const href = localePath(locale, `/product/${String(p.slug).trim()}`);
             return `<li><a href="${escapeAttr(href)}">${escapeHtml(p.title)}</a></li>`;
+          })
+          .join('');
+        extraHtml = `<ul>${links}</ul>`;
+      }
+      if (routePath === '/blog' && blogPosts.length > 0) {
+        const links = blogPosts
+          .slice(0, 60)
+          .map((post) => {
+            const bSlug = blogSlugFromRow(post);
+            const href = localePath(locale, `/blog/${bSlug}`);
+            return `<li><a href="${escapeAttr(href)}">${escapeHtml(String(post.title || bSlug))}</a></li>`;
           })
           .join('');
         extraHtml = `<ul>${links}</ul>`;
@@ -855,6 +1176,73 @@ async function main() {
       writeRouteHtml(distDir, locale, routePath, html);
       written += 1;
     }
+
+    for (const post of blogPosts) {
+      const bSlug = blogSlugFromRow(post);
+      const routePath = `/blog/${bSlug}`;
+      const postTitle = String(post.title || 'Research Article');
+      const plainExcerpt = stripHtml(String(post.content || '').replace(/[#*_`>[\]()]/g, ' '))
+        .slice(0, 160)
+        .trim();
+      const title = `${postTitle} | ${BRAND} Journal`;
+      const description =
+        plainExcerpt || `${postTitle} — European laboratory peptide research guide from ${BRAND}.`;
+      const postUrl = absoluteUrl(locale, routePath);
+      const ogImage = post.image_url || DEFAULT_OG;
+      const jsonLd = [
+        organizationJsonLd(),
+        websiteJsonLd(locale),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: postTitle,
+          description,
+          image: [ogImage],
+          inLanguage: locale,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+          datePublished: post.created_at || new Date().toISOString(),
+          dateModified: post.updated_at || post.created_at || new Date().toISOString(),
+          author: { '@type': 'Organization', name: `${BRAND} Editorial Board` },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl(locale, '/') },
+            { '@type': 'ListItem', position: 2, name: 'Research Journal', item: absoluteUrl(locale, '/blog') },
+            { '@type': 'ListItem', position: 3, name: postTitle, item: postUrl },
+          ],
+        },
+      ];
+      const head = buildHeadInjection({
+        locale,
+        routePath,
+        title,
+        description,
+        ogType: 'article',
+        ogImage,
+        jsonLd,
+      });
+      const bodyPreview = stripHtml(String(post.content || '').replace(/[#*_`>[\]()]/g, ' ')).slice(0, 1200);
+      const body = buildBodyMain({
+        locale,
+        routePath,
+        h1: postTitle,
+        blurb: description,
+        extraHtml: `
+          <article>
+            <p>${escapeHtml(bodyPreview)}</p>
+            <p><a href="${escapeAttr(localePath(locale, '/blog'))}">Back to Research Journal</a>
+            · <a href="${escapeAttr(localePath(locale, '/shop'))}">Browse peptide catalog</a></p>
+          </article>
+        `,
+      });
+      const html = injectIntoTemplate(template, locale, head, body);
+      writeRouteHtml(distDir, locale, routePath, html);
+      written += 1;
+    }
   }
 
   // Manifest for verification / debugging
@@ -865,11 +1253,12 @@ async function main() {
     staticPaths: STATIC_PATHS,
     categoryCount: categories.length,
     productCount: products.length,
+    blogCount: blogPosts.length,
     pagesWritten: written,
   };
   fs.writeFileSync(path.join(distDir, 'prerender-manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(
-    `[prerender] Wrote ${written} HTML pages (${PRERENDER_LOCALES.length} locales × ${STATIC_PATHS.length} static + ${categories.length} categories + ${products.length} products) → ${distDir}`,
+    `[prerender] Wrote ${written} HTML pages (${PRERENDER_LOCALES.length} locales × ${STATIC_PATHS.length} static + ${categories.length} categories + ${products.length} products + ${blogPosts.length} blogs) → ${distDir}`,
   );
   if (products.length === 0) {
     console.warn('[prerender] Warning: 0 products prerendered. Set SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (or VITE_SUPABASE_*) for catalog pages.');

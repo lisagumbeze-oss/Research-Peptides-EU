@@ -37,6 +37,15 @@ export function CookieConsent() {
     } catch {
       /* ignore */
     }
+    try {
+      if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          analytics_storage: level === 'all' ? 'granted' : 'denied',
+        });
+      }
+    } catch {
+      /* ignore */
+    }
     setVisible(false);
     setCookieBannerOpen(false);
   };

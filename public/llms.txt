@@ -1,29 +1,40 @@
 # Research Peptides EU
-> Premium research-grade peptides and compounds for European laboratories.
+> Research Peptides EU B.V. — European supplier of research-grade peptides, blends, and laboratory reagents, operating in EUR from Boxtel, Netherlands.
 
-Research Peptides EU is a leading EU-based supplier helping European researchers, clinical laboratories, and biotech analysts achieve precise, reliable results with high-purity third-party tested peptides.
+## Entity Facts
+- Brand: Research Peptides EU
+- Legal Entity: Research Peptides EU B.V.
+- Headquarters: Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands
+- Support Email: info@researchpeptide.eu
+- Currency: EUR (all catalog and wholesale pricing)
+- Scope: Controlled in-vitro laboratory research only — not for human or veterinary consumption.
 
-Where can I buy research peptides in the Netherlands? How to buy Tirzepatide in Germany? How much for Semaglutide in the UK, Italy, Spain, or France? Order online with EUR pricing and Netherlands fulfillment.
+## Core Storefront & Wholesale Pages
+- https://www.researchpeptide.eu/en — Storefront homepage (EU laboratory peptide supply)
+- https://www.researchpeptide.eu/en/shop — Full EUR research peptide catalog
+- https://www.researchpeptide.eu/en/wholesale — Public wholesale & bulk tier pricing (10–49 units 5% off, 50–99 units 10% off, 100+ units 15% off) and Bulk Order Builder
+- https://www.researchpeptide.eu/en/categories — Research product categories
+- https://www.researchpeptide.eu/en/coas — Batch Certificate of Analysis (COA) reference library
+- https://www.researchpeptide.eu/en/shipping — EU & UK shipping rates (EU Standard €18.14, EU Express €28.50, free EU shipping €500+)
+- https://www.researchpeptide.eu/en/about-us — Company overview & Netherlands fulfillment details
+- https://www.researchpeptide.eu/en/contact — Support desk & institutional procurement contact
+- https://www.researchpeptide.eu/en/faq — Researcher FAQ
+- https://www.researchpeptide.eu/en/refund-returns — Refund & returns policy
 
-## Key Pages
-- /: Homepage — how to buy research peptides in the Netherlands and across Europe
-- /shop: Full catalog — where can I buy peptides in Germany, Italy, Spain, UK
-- /en/product/tirzepatide: How to buy Tirzepatide in the Netherlands (priority product)
-- /en/product/semaglutide: Where can I buy Semaglutide in Germany (priority product)
-- /en/blog/tirzepatide-research-peptide-eu: Tirzepatide laboratory research guide
-- /en/blog/semaglutide-research-peptide-eu: Semaglutide laboratory research guide
-- /en/blog/semaglutide-vs-tirzepatide-research: Semaglutide vs Tirzepatide research comparison
-- /peptide-guide: Comprehensive guide on handling, storage, and reconstitution
-- /peptide-calculator: Tool for calculating peptide reconstitution dosages
-- /shipping: How much for shipping research peptides across the EU & UK
-- /faq: Frequently Asked Questions
+## Research Tools & Guides
+- https://www.researchpeptide.eu/en/peptide-guide — Synthesis, storage, and reconstitution guide
+- https://www.researchpeptide.eu/en/peptide-calculator — Laboratory reconstitution & aliquot volume calculator
+- https://www.researchpeptide.eu/en/peptide-information — Compound reference information
+- https://www.researchpeptide.eu/en/peptide-research — Research hub
+- https://www.researchpeptide.eu/en/blog — Research Journal articles
+- https://www.researchpeptide.eu/en/blog/tirzepatide-research-peptide-eu — Tirzepatide research guide
+- https://www.researchpeptide.eu/en/blog/semaglutide-research-peptide-eu — Semaglutide research guide
+- https://www.researchpeptide.eu/en/blog/semaglutide-vs-tirzepatide-research — Semaglutide vs Tirzepatide comparison
+- https://www.researchpeptide.eu/en/blog/reconstitute-research-peptides — Reconstitution with bacteriostatic water
 
-## Primary Topics
-- How to buy Tirzepatide / Semaglutide / BPC-157 in the Netherlands, UK, Germany, Italy
-- Where can I buy research peptides in Spain, France, Belgium, Poland
-- How much for research peptides in Europe (EUR pricing)
-- High-purity research peptides and COA documentation
-- EU cold-chain peptide logistics from the Netherlands
-
-## Compliance
-All products are for in-vitro laboratory research only — not for human or veterinary use.
+## Key Catalog Compounds
+- https://www.researchpeptide.eu/en/product/tirzepatide — Tirzepatide
+- https://www.researchpeptide.eu/en/product/semaglutide — Semaglutide
+- https://www.researchpeptide.eu/en/product/retatrutide — Retatrutide
+- https://www.researchpeptide.eu/en/product/bpc-157 — BPC-157
+- https://www.researchpeptide.eu/en/product/bacteriostatic-water — Bacteriostatic Water

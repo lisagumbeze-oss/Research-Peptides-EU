@@ -1,6 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileCheck2, Search, ShieldCheck } from 'lucide-react';
 import { Reveal } from '../design-system';
+import { LocaleLink } from '../i18n/LocaleLink';
+import { AnswerCapsule } from '../components/seo/AnswerCapsule';
+import { usePageSeo } from '../seo/SeoProvider';
+import { breadcrumbJsonLd } from '../seo/structuredData';
+import type { LocaleCode } from '../i18n/locales';
 
 type COARow = {
   product: string;
@@ -19,6 +25,28 @@ const coaRows: COARow[] = [
 ];
 
 export default function COALibrary() {
+  const { i18n } = useTranslation();
+  const locale = i18n.language as LocaleCode;
+  const seoConfig = React.useMemo(
+    () => ({
+      title: 'COA Library & Batch Purity | Research Peptides EU',
+      description:
+        'View Certificate of Analysis (COA) batch references and HPLC purity verification for Research Peptides EU compounds.',
+      canonicalPath: '/coas',
+      jsonLd: [
+        breadcrumbJsonLd(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'COA Library', path: '/coas' },
+          ],
+          locale,
+        ),
+      ],
+    }),
+    [locale],
+  );
+  usePageSeo(seoConfig);
+
   const [query, setQuery] = React.useState('');
   const filteredRows = coaRows.filter((row) => {
     const q = query.trim().toLowerCase();
@@ -42,6 +70,23 @@ export default function COALibrary() {
           <p className="text-gray-500 mt-4 font-medium italic max-w-3xl mx-auto">
             Search batch-level Certificate of Analysis references for Research Peptides EU catalog lines.
           </p>
+        </Reveal>
+
+        <Reveal delay={0.04} className="mb-8 max-w-3xl mx-auto">
+          <AnswerCapsule title="Quick answer: how does Research Peptides EU verify batch purity?">
+            <p>
+              Catalog batches reference analytical HPLC purity targets and third-party verification records.
+              Browse the{' '}
+              <LocaleLink to="/shop" className="text-brand-700 font-semibold hover:underline">
+                EU peptide catalog
+              </LocaleLink>{' '}
+              or request full batch packs via{' '}
+              <a href="mailto:info@researchpeptide.eu" className="text-brand-700 font-semibold hover:underline">
+                info@researchpeptide.eu
+              </a>
+              .
+            </p>
+          </AnswerCapsule>
         </Reveal>
 
         <Reveal delay={0.08} className="mb-8">

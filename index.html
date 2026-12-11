@@ -10,13 +10,18 @@
       name="description"
       content="Research Peptides EU — premium research-grade peptides and compounds for European laboratories. Third-party tested, EU distribution."
     />
-    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="theme-color" content="#0F2744" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Research Peptides EU" />
     <meta property="og:image" content="https://www.researchpeptide.eu/brand_logo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Research Peptides EU — European Laboratory Peptide Supply" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.researchpeptide.eu/brand_logo.png" />
+    <meta name="twitter:image:alt" content="Research Peptides EU — European Laboratory Peptide Supply" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -29,10 +34,22 @@
       }
     </style>
 
-    <!-- Analytics deferred until after first paint -->
+    <!-- Analytics deferred until after first paint (Consent Mode v2 aware) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var consent = 'denied';
+        try {
+          if (localStorage.getItem('rp-eu-cookie-consent') === 'all') consent = 'granted';
+        } catch (e) {}
+        gtag('consent', 'default', {
+          analytics_storage: consent,
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      })();
       window.addEventListener('load', function () {
         var s = document.createElement('script');
         s.async = true;

@@ -11,7 +11,7 @@ import { BlogMarkdown } from '../components/blog/BlogMarkdown';
 import { RecommendedPostsSidebar } from '../components/blog/RecommendedPostsSidebar';
 import { ArticleShareButton } from '../components/blog/ArticleShareButton';
 import { usePageSeo } from '../seo/SeoProvider';
-import { breadcrumbJsonLd } from '../seo/structuredData';
+import { articleJsonLd, breadcrumbJsonLd } from '../seo/structuredData';
 import { blogPath, blogSlug } from '../lib/blogUrl';
 import {
   extractArticleHeadings,
@@ -125,17 +125,15 @@ export default function BlogPost() {
       ogType: 'article' as const,
       ogImage: coverImage || undefined,
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: post.title,
+        articleJsonLd({
+          title: String(post.title || 'Article'),
           description: excerpt,
-          image: coverImage ? [coverImage] : [],
+          path: blogPath(post),
+          locale,
+          imageUrl: coverImage,
           datePublished: post.created_at,
           dateModified: post.updated_at || post.created_at,
-          author: { '@type': 'Organization', name: AUTHOR_NAME },
-          publisher: { '@type': 'Organization', name: BRAND_NAME },
-        },
+        }),
         breadcrumbJsonLd(
           [
             { name: 'Home', path: '/' },

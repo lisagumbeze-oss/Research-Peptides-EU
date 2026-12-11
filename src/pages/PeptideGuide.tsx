@@ -79,7 +79,7 @@ export default function PeptideGuide() {
               delay={staggerDelay(idx)}
               className="bg-gray-50 border border-gray-100 rounded-3xl p-7"
             >
-              <h3 className="text-xl font-black tracking-tight mb-3">{topic.title}</h3>
+              <h2 className="text-xl font-black tracking-tight mb-3">{topic.title}</h2>
               <p className="text-sm text-gray-600 leading-relaxed">{topic.summary}</p>
             </Reveal>
           ))}
@@ -89,17 +89,17 @@ export default function PeptideGuide() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
               <FlaskConical className="h-6 w-6 text-brand-400 mb-3" />
-              <h4 className="font-black uppercase tracking-wider text-sm mb-2">Application Scope</h4>
+              <h3 className="font-black uppercase tracking-wider text-sm mb-2">Application Scope</h3>
               <p className="text-sm text-gray-300">In vitro and analytical laboratory workflows only.</p>
             </div>
             <div>
               <ShieldCheck className="h-6 w-6 text-brand-400 mb-3" />
-              <h4 className="font-black uppercase tracking-wider text-sm mb-2">Compliance First</h4>
+              <h3 className="font-black uppercase tracking-wider text-sm mb-2">Compliance First</h3>
               <p className="text-sm text-gray-300">Researchers are responsible for local regulatory compliance and approved handling.</p>
             </div>
             <div>
               <Beaker className="h-6 w-6 text-brand-400 mb-3" />
-              <h4 className="font-black uppercase tracking-wider text-sm mb-2">Need Calculation Help?</h4>
+              <h3 className="font-black uppercase tracking-wider text-sm mb-2">Need Calculation Help?</h3>
               <LocaleLink to="/peptide-calculator" className="text-sm text-brand-300 hover:text-brand-200 font-bold transition-colors">
                 Open Peptide Calculator
               </LocaleLink>

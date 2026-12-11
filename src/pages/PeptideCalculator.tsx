@@ -1,14 +1,40 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Calculator, Sigma } from 'lucide-react';
 import { Reveal } from '../design-system';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { ResearchLinkHub } from '../components/seo/ResearchLinkHub';
+import { usePageSeo } from '../seo/SeoProvider';
+import { breadcrumbJsonLd, softwareApplicationJsonLd } from '../seo/structuredData';
+import type { LocaleCode } from '../i18n/locales';
 
 function round(value: number) {
   return Math.round(value * 10000) / 10000;
 }
 
 export default function PeptideCalculator() {
+  const { i18n } = useTranslation();
+  const locale = i18n.language as LocaleCode;
+  const seoConfig = React.useMemo(
+    () => ({
+      title: 'Peptide Reconstitution Calculator | Research Peptides EU',
+      description:
+        'Free laboratory peptide reconstitution calculator for bacteriostatic water dilution ratios, concentration (mcg/mL), and aliquot volumes.',
+      canonicalPath: '/peptide-calculator',
+      jsonLd: [
+        softwareApplicationJsonLd(locale),
+        breadcrumbJsonLd(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'Peptide Calculator', path: '/peptide-calculator' },
+          ],
+          locale,
+        ),
+      ],
+    }),
+    [locale],
+  );
+  usePageSeo(seoConfig);
   const [massMg, setMassMg] = React.useState(10);
   const [diluentMl, setDiluentMl] = React.useState(2);
   const [aliquotMcg, setAliquotMcg] = React.useState(250);

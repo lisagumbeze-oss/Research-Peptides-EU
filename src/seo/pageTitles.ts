@@ -4,18 +4,18 @@ type TitleEntry = { en: string; nl?: string; de?: string; fr?: string; es?: stri
 
 export const PAGE_TITLES: Record<string, TitleEntry> = {
   '/': {
-    en: 'Research Peptides EU | How to Buy Research Peptides in the Netherlands',
-    nl: 'Research Peptides EU | Research Chem Peptide & Onderzoekspeptiden',
-    de: 'Research Peptides EU | Peptide for Research & Forschungspeptide',
-    fr: 'Research Peptides EU | European Peptide & Peptides de Recherche',
-    es: 'Péptidos de investigación en España y Europa | Research Peptides EU',
+    en: 'Research Peptides EU | Verified Lab Peptides in Europe',
+    nl: 'Research Peptides EU | Onderzoekspeptiden in Europa',
+    de: 'Research Peptides EU | Forschungspeptide für Labore',
+    fr: 'Research Peptides EU | Peptides de Recherche en Europe',
+    es: 'Péptidos de investigación en Europa | Research Peptides EU',
   },
   '/shop': {
-    en: 'Where Can I Buy Peptides in the Netherlands & UK | Research Catalog',
-    nl: 'Research Chemicals Peptides Kopen | EU-Catalogus',
-    de: 'Forschungspeptide kaufen | Peptide for Research Katalog',
-    fr: 'Boutique European Peptide | Catalogue de recherche',
-    es: 'Comprar péptidos en España y Europa | Catálogo de investigación',
+    en: 'Research Peptide Catalog | Buy Peptides in Europe',
+    nl: 'Onderzoekspeptiden Catalogus | Research Peptides EU',
+    de: 'Forschungspeptide Katalog | Research Peptides EU',
+    fr: 'Catalogue Peptides de Recherche | Research Peptides EU',
+    es: 'Catálogo de Péptidos de Investigación | Research Peptides EU',
   },
   '/wholesale': {
     en: 'Wholesale & Bulk Peptides EU | Research Peptides EU',
@@ -69,6 +69,13 @@ export const PAGE_TITLES: Record<string, TitleEntry> = {
     de: 'Peptid-Informationen',
     fr: 'Informations sur les peptides',
     es: 'Información sobre péptidos',
+  },
+  '/peptide-research': {
+    en: 'Peptide Research Hub',
+    nl: 'Peptide Onderzoekshub',
+    de: 'Peptid-Forschungszentrum',
+    fr: 'Centre de Recherche Peptidique',
+    es: 'Centro de Investigación de Péptidos',
   },
 };
 

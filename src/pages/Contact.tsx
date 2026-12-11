@@ -2,12 +2,35 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MessageSquare, Clock, ArrowRight, ShieldCheck, MapPin } from 'lucide-react';
 import { Container, Button, GlassPanel, GlowPanel, Reveal } from '../design-system';
-import { HQ_LOCATION, SUPPORT_EMAIL } from '../config/brand';
+import { BRAND_NAME, HQ_LOCATION, SUPPORT_EMAIL } from '../config/brand';
 import { useToastStore } from '../store/useToastStore';
 import { postContactEmail } from '../lib/transactionalEmailApi';
+import { usePageSeo } from '../seo/SeoProvider';
+import { breadcrumbJsonLd, contactPageJsonLd } from '../seo/structuredData';
+import type { LocaleCode } from '../i18n/locales';
 
 export default function Contact() {
-  const { t } = useTranslation('legal');
+  const { t, i18n } = useTranslation('legal');
+  const locale = i18n.language as LocaleCode;
+  const seoConfig = React.useMemo(
+    () => ({
+      title: `Contact ${BRAND_NAME} | Netherlands Support Desk`,
+      description: `Contact ${BRAND_NAME} at ${SUPPORT_EMAIL} or ${HQ_LOCATION} for laboratory supply, COA documentation, and bulk procurement inquiries.`,
+      canonicalPath: '/contact',
+      jsonLd: [
+        contactPageJsonLd(locale),
+        breadcrumbJsonLd(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ],
+          locale,
+        ),
+      ],
+    }),
+    [locale],
+  );
+  usePageSeo(seoConfig);
   const addToast = useToastStore((state) => state.addToast);
   const [fullName, setFullName] = React.useState('');
   const [email, setEmail] = React.useState('');

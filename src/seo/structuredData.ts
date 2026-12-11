@@ -51,6 +51,15 @@ export function organizationJsonLd() {
       '@type': 'PostalAddress',
       ...HQ_ADDRESS,
     },
+    priceRange: '€€',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -97,6 +106,15 @@ export function localBusinessJsonLd() {
       '@type': 'PostalAddress',
       ...HQ_ADDRESS,
     },
+    priceRange: '€€',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -144,6 +162,7 @@ export function productJsonLd(
 
   const eligible = isProductWholesaleEligible(product, wholesaleConfig);
   const tiers = eligible ? getTiers(product, wholesaleConfig) : [];
+  const origin = siteOrigin();
   const tierOffers = tiers.map((tier) => ({
     '@type': 'Offer',
     name: `${tier.label} (${tier.minQty}${tier.maxQty ? `–${tier.maxQty}` : '+'} units)`,
@@ -152,6 +171,7 @@ export function productJsonLd(
     price: tier.unitPrice,
     availability,
     itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@id': `${origin}/#organization` },
     eligibleQuantity: {
       '@type': 'QuantitativeValue',
       minValue: tier.minQty,
@@ -177,6 +197,7 @@ export function productJsonLd(
           price: Number(product.price) || 0,
           availability,
           itemCondition: 'https://schema.org/NewCondition',
+          seller: { '@id': `${origin}/#organization` },
         };
 
   return {
@@ -234,5 +255,76 @@ export function itemListJsonLd(products: ListProduct[], locale: LocaleCode, limi
         url: `${siteOrigin()}${pathWithLocale(locale, path)}`,
       };
     }),
+  };
+}
+
+export function aboutPageJsonLd(locale: LocaleCode) {
+  const origin = siteOrigin();
+  const url = `${origin}${pathWithLocale(locale, '/about-us')}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${BRAND_NAME}`,
+    url,
+    inLanguage: locale,
+    isPartOf: { '@id': `${origin}/#website` },
+    about: { '@id': `${origin}/#organization` },
+  };
+}
+
+export function contactPageJsonLd(locale: LocaleCode) {
+  const origin = siteOrigin();
+  const url = `${origin}${pathWithLocale(locale, '/contact')}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: `Contact ${BRAND_NAME}`,
+    url,
+    inLanguage: locale,
+    isPartOf: { '@id': `${origin}/#website` },
+    mainEntity: { '@id': `${origin}/#organization` },
+  };
+}
+
+export function softwareApplicationJsonLd(locale: LocaleCode) {
+  const origin = siteOrigin();
+  const url = `${origin}${pathWithLocale(locale, '/peptide-calculator')}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${BRAND_NAME} Reconstitution Calculator`,
+    applicationCategory: 'ScienceApplication',
+    operatingSystem: 'Any (Web)',
+    url,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: DEFAULT_CURRENCY },
+    provider: { '@id': `${origin}/#organization` },
+  };
+}
+
+export function articleJsonLd(params: {
+  title: string;
+  description: string;
+  path: string;
+  locale: LocaleCode;
+  imageUrl?: string | null;
+  datePublished?: string | null;
+  dateModified?: string | null;
+}) {
+  const origin = siteOrigin();
+  const url = `${origin}${pathWithLocale(params.locale, params.path)}`;
+  const image = params.imageUrl || defaultOgImage();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: params.title,
+    description: params.description,
+    image: [image],
+    inLanguage: params.locale,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: params.datePublished || undefined,
+    dateModified: params.dateModified || params.datePublished || undefined,
+    author: { '@type': 'Organization', name: `${BRAND_NAME} Editorial Board` },
+    publisher: { '@id': `${origin}/#organization` },
+    isPartOf: { '@id': `${origin}/#website` },
   };
 }

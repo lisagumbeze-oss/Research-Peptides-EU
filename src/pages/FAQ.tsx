@@ -84,9 +84,9 @@ export default function FAQ() {
           <section key={group.key}>
             <div className="flex items-center gap-3 mb-4 border-b border-brand-100 pb-3">
               <group.icon className="h-5 w-5 text-brand-600" aria-hidden />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-navy-950 m-0">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-navy-950 m-0">
                 {t(`faq.groups.${group.key}.title`)}
-              </h3>
+              </h2>
             </div>
             <div className="space-y-2">
               {items.map((item, qIdx) => {
@@ -141,7 +141,7 @@ export default function FAQ() {
 
       <Reveal className="bg-navy-950 rounded-3xl p-8 text-center relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/20 rounded-full blur-3xl" aria-hidden />
-        <h3 className="text-white font-display font-bold mb-2 relative z-10">{t('faq.ctaTitle')}</h3>
+        <h2 className="text-white font-display font-bold mb-2 relative z-10">{t('faq.ctaTitle')}</h2>
         <p className="text-silver-400 text-sm mb-6 relative z-10">{t('faq.ctaBody')}</p>
         <LocaleLink
           to="/contact"

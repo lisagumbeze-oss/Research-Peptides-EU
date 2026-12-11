@@ -7,6 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import { useAuthStore } from './store/useAuthStore';
 import { useWishlistStore } from './store/useWishlistStore';
 import { useWholesaleStore } from './store/useWholesaleStore';
+import { trackAiReferral } from './lib/analytics';
 import { supabase } from './supabase';
 
 /** Keep home in the main chunk for first paint; lazy-load the rest. */
@@ -39,6 +40,7 @@ const COALibrary = lazy(() => import('./pages/COALibrary'));
 const PeptideInformation = lazy(() => import('./pages/PeptideInformation'));
 const PeptideResearch = lazy(() => import('./pages/PeptideResearch'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   const { setUser, fetchProfile, setAuthReady } = useAuthStore();
@@ -47,6 +49,7 @@ export default function App() {
 
   React.useEffect(() => {
     void fetchWholesaleConfig();
+    trackAiReferral();
   }, [fetchWholesaleConfig]);
 
   React.useEffect(() => {
@@ -127,8 +130,10 @@ function AppRoutes() {
           <Route path="terms" element={<Terms />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="refund-returns" element={<RefundReturns />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
+      <Route path="*" element={<LocaleRedirect />} />
     </Routes>
   );
 }

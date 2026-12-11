@@ -11,8 +11,11 @@ const required = [
   'en/index.html',
   'en/shop/index.html',
   'en/wholesale/index.html',
-  'en/faq/index.html',
+  'en/blog/index.html',
+  'en/coas/index.html',
+  'en/peptide-calculator/index.html',
   'en/about-us/index.html',
+  'en/faq/index.html',
   'en/contact/index.html',
   'en/peptide-guide/index.html',
   'nl/index.html',
@@ -65,6 +68,18 @@ if (fs.existsSync(productDir)) {
 const wholesaleHtml = fs.readFileSync(path.join(dist, 'en/wholesale/index.html'), 'utf8');
 assert(wholesaleHtml.includes('"@type":"FAQPage"') || wholesaleHtml.includes('"@type": "FAQPage"'), 'en/wholesale has FAQPage JSON-LD');
 assert(wholesaleHtml.includes('"@type":"BreadcrumbList"') || wholesaleHtml.includes('"@type": "BreadcrumbList"'), 'en/wholesale has BreadcrumbList JSON-LD');
+
+const blogDir = path.join(dist, 'en', 'blog');
+if (fs.existsSync(blogDir)) {
+  const blogSlugs = fs.readdirSync(blogDir).filter((name) => {
+    return fs.existsSync(path.join(blogDir, name, 'index.html'));
+  });
+  assert(blogSlugs.length > 0, `en/blog/* prerendered (${blogSlugs.length} slugs)`);
+  if (blogSlugs.length > 0) {
+    const sampleBlog = fs.readFileSync(path.join(blogDir, blogSlugs[0], 'index.html'), 'utf8');
+    assert(sampleBlog.includes('"@type":"Article"') || sampleBlog.includes('"@type": "Article"'), 'blog post JSON-LD Article type');
+  }
+}
 
 const manifestPath = path.join(dist, 'prerender-manifest.json');
 assert(fs.existsSync(manifestPath), 'prerender-manifest.json exists');

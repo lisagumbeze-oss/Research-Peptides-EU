@@ -1,12 +1,38 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Building2, BadgeCheck, Microscope, Mail } from 'lucide-react';
 import { Container, GlassPanel, GlowPanel, Reveal } from '../design-system';
-import { HQ_LOCATION, SUPPORT_EMAIL } from '../config/brand';
+import { BRAND_NAME, HQ_LOCATION, LEGAL_ENTITY, SUPPORT_EMAIL } from '../config/brand';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { ResearchLinkHub } from '../components/seo/ResearchLinkHub';
+import { AnswerCapsule } from '../components/seo/AnswerCapsule';
+import { usePageSeo } from '../seo/SeoProvider';
+import { aboutPageJsonLd, breadcrumbJsonLd } from '../seo/structuredData';
+import type { LocaleCode } from '../i18n/locales';
 
 export default function AboutUs() {
-  const { t } = useTranslation('legal');
+  const { t, i18n } = useTranslation('legal');
+  const locale = i18n.language as LocaleCode;
+
+  const seoConfig = useMemo(
+    () => ({
+      title: `About ${BRAND_NAME} | European Laboratory Peptide Supply`,
+      description: `${LEGAL_ENTITY} supplies research-grade peptides in EUR from ${HQ_LOCATION} across Europe with batch COA documentation.`,
+      canonicalPath: '/about-us',
+      jsonLd: [
+        aboutPageJsonLd(locale),
+        breadcrumbJsonLd(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'About Us', path: '/about-us' },
+          ],
+          locale,
+        ),
+      ],
+    }),
+    [locale],
+  );
+  usePageSeo(seoConfig);
 
   return (
     <div className="min-h-screen bg-mist-50 pt-12 pb-20">
@@ -32,6 +58,24 @@ export default function AboutUs() {
             </LocaleLink>
             .
           </p>
+        </Reveal>
+
+        <Reveal className="mb-10">
+          <AnswerCapsule title={`Quick answer: who is ${BRAND_NAME}?`}>
+            <p>
+              {LEGAL_ENTITY} is a Netherlands-based supplier ({HQ_LOCATION}) providing research-grade peptides,
+              blends, and reagents in EUR to European laboratories. All materials are strictly for in-vitro
+              laboratory research, supported by batch references in our{' '}
+              <LocaleLink to="/coas" className="text-brand-700 font-semibold hover:underline">
+                COA library
+              </LocaleLink>{' '}
+              and EU dispatch options on our{' '}
+              <LocaleLink to="/shipping" className="text-brand-700 font-semibold hover:underline">
+                shipping page
+              </LocaleLink>
+              .
+            </p>
+          </AnswerCapsule>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
