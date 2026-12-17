@@ -17,7 +17,8 @@ import { usePageSeo } from '../seo/SeoProvider';
 import { breadcrumbJsonLd, faqPageJsonLd } from '../seo/structuredData';
 import { AnswerCapsule } from '../components/seo/AnswerCapsule';
 import { PromoCountdown } from '../components/promo/PromoCountdown';
-import { ProductCard } from '../components/products/ProductCard';
+import { ProductCard, type CatalogProduct } from '../components/products/ProductCard';
+import { useProductCatalogActions } from '../hooks/useProductCatalogActions';
 import { BRAND_NAME } from '../config/brand';
 import { Button, Container, Reveal, ScientificBackdrop, buttonClassName } from '../design-system';
 import { postNewsletterSubscribe } from '../lib/transactionalEmailApi';
@@ -27,7 +28,6 @@ import {
   getCampaignPhase,
   isCampaignLive,
 } from '../../shared/seasonalPromo';
-import type { Product } from '../types';
 
 const DEALS_FAQS = [
   {
@@ -58,7 +58,8 @@ export default function Deals() {
   const phase = getCampaignPhase(campaign);
   const live = isCampaignLive(campaign);
 
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<CatalogProduct[]>([]);
+  const { isInWishlist, handleToggleWishlist, handleAddToCart } = useProductCatalogActions();
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [email, setEmail] = useState('');
@@ -78,7 +79,7 @@ export default function Deals() {
           .select('*')
           .order('created_at', { ascending: false })
           .limit(24);
-        if (data) setProducts(data as Product[]);
+        if (data) setProducts(data as CatalogProduct[]);
       } catch (err) {
         console.error('Error loading deals catalog:', err);
       } finally {
@@ -347,8 +348,15 @@ export default function Deals() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featuredRegularProducts.map((prod) => (
-                <ProductCard key={prod.id} product={prod} />
+              {featuredRegularProducts.map((prod, idx) => (
+                <ProductCard
+                  key={prod.id}
+                  product={prod}
+                  index={idx}
+                  inWishlist={isInWishlist(prod.id)}
+                  onToggleWishlist={(e) => handleToggleWishlist(prod.id, e)}
+                  onAddToCart={(qty) => handleAddToCart(prod, qty)}
+                />
               ))}
             </div>
           )}
