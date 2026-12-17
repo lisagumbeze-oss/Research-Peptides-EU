@@ -331,15 +331,4 @@
       will-change: auto;
     }
   }
-
-  #tawk-bubble-container,
-  .tawk-min-container,
-  .tawk-button,
-  .tawk-branding,
-  .tawk-branding-small {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
 }

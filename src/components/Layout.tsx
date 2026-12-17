@@ -19,7 +19,7 @@ import MobileBottomNav from './MobileBottomNav';
 import SalesNotification from './SalesNotification';
 import CartDrawer from './cart/CartDrawer';
 import Omnisearch from './search/Omnisearch';
-import TawkToChat from './chat/TawkToChat';
+import SmartsuppChat from './chat/SmartsuppChat';
 import { CookieConsent } from './gdpr/CookieConsent';
 import { AgeGate } from './gdpr/AgeGate';
 import { PageLoader } from './PageLoader';
@@ -194,7 +194,7 @@ function LayoutShell() {
       <ToastContainer />
       <AgeGate />
       <CookieConsent />
-      {!location.pathname.includes('/admin') && <TawkToChat />}
+      <SmartsuppChat />
     </div>
   );
 }
