@@ -37,14 +37,26 @@ export function siteOriginFromConfig(): string {
   );
 }
 
+const RETIRED_WHATSAPP_DIGITS = '447447412559';
+const DEFAULT_WHATSAPP_NUMBER = '+447456046099';
+
+const rawEnvWhatsApp = String(import.meta.env.VITE_WHATSAPP_NUMBER || '').trim();
 export const WHATSAPP_NUMBER =
-  import.meta.env.VITE_WHATSAPP_NUMBER || '+447447412559';
+  rawEnvWhatsApp && rawEnvWhatsApp.replace(/[^\d]/g, '') !== RETIRED_WHATSAPP_DIGITS
+    ? rawEnvWhatsApp
+    : DEFAULT_WHATSAPP_NUMBER;
+
+export function buildGeneralWhatsAppLink(
+  message = `Hello ${BRAND_NAME}! I have a laboratory research supply inquiry.`,
+): string {
+  const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export function buildWhatsAppLink(productTitle: string, routePath: string): string {
   const origin = siteOriginFromConfig();
   const fullUrl = `${origin}${routePath.startsWith('/') ? routePath : `/${routePath}`}`;
   const text = `Hello! I would like to inquire about ${productTitle} (${fullUrl})`;
-  const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+  return buildGeneralWhatsAppLink(text);
 }
 

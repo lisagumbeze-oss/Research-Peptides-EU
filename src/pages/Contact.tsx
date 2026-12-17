@@ -2,7 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MessageSquare, Clock, ArrowRight, ShieldCheck, MapPin } from 'lucide-react';
 import { Container, Button, GlassPanel, GlowPanel, Reveal } from '../design-system';
-import { BRAND_NAME, HQ_LOCATION, SUPPORT_EMAIL } from '../config/brand';
+import { BRAND_NAME, HQ_LOCATION, SUPPORT_EMAIL, buildGeneralWhatsAppLink } from '../config/brand';
+import { WhatsappIcon } from '../components/icons/WhatsappIcon';
 import { useToastStore } from '../store/useToastStore';
 import { postContactEmail } from '../lib/transactionalEmailApi';
 import { usePageSeo } from '../seo/SeoProvider';
@@ -88,6 +89,25 @@ export default function Contact() {
                 </h4>
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-navy-950 break-words hover:text-brand-600">
                   {SUPPORT_EMAIL}
+                </a>
+              </GlassPanel>
+              </Reveal>
+
+              <Reveal delay={0.04}>
+              <GlassPanel variant="light" padding="sm" className="p-6 shadow-card h-full">
+                <WhatsappIcon className="h-6 w-6 text-[#25D366] mb-3" />
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-silver-400 mb-2">
+                  WhatsApp Support
+                </h4>
+                <a
+                  href={buildGeneralWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-semibold text-navy-950 hover:text-brand-600"
+                  aria-label="Chat on WhatsApp"
+                >
+                  Chat on WhatsApp
+                  <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden />
                 </a>
               </GlassPanel>
               </Reveal>

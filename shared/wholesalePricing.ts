@@ -127,7 +127,7 @@ export const DEFAULT_WHOLESALE_CONFIG: WholesaleConfig = {
   stackPromoWithBulk: false,
   countAcrossVariants: true,
   inquiryNotificationEmail: 'info@researchpeptide.eu',
-  whatsappNumber: '+447447412559',
+  whatsappNumber: '+447456046099',
   defaultTiers: DEFAULT_WHOLESALE_TIERS,
   categoryRules: {},
   productOverrides: {},
@@ -269,10 +269,12 @@ export function sanitizeWholesaleConfig(
       typeof raw.inquiryNotificationEmail === 'string' && raw.inquiryNotificationEmail.trim()
         ? raw.inquiryNotificationEmail.trim()
         : base.inquiryNotificationEmail,
-    whatsappNumber:
-      typeof raw.whatsappNumber === 'string' && raw.whatsappNumber.trim()
-        ? raw.whatsappNumber.trim()
-        : base.whatsappNumber,
+    whatsappNumber: (() => {
+      const candidate = typeof raw.whatsappNumber === 'string' ? raw.whatsappNumber.trim() : '';
+      const digits = candidate.replace(/[^\d]/g, '');
+      if (!candidate || digits === '447447412559') return base.whatsappNumber;
+      return candidate;
+    })(),
     defaultTiers,
     categoryRules,
     productOverrides,

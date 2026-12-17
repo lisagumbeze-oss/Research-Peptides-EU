@@ -5,7 +5,8 @@ import logo from '../../assets/brandLogo';
 import { Container, ScientificBackdrop } from '../../design-system';
 import { footerInventory, footerLegal, footerResearch, footerSupport } from '../../navigation/config';
 import { brandName } from '../../design-system/tokens';
-import { BRAND_NAME, HQ_LOCATION, LEGAL_ENTITY, SUPPORT_EMAIL } from '../../config/brand';
+import { BRAND_NAME, HQ_LOCATION, LEGAL_ENTITY, SUPPORT_EMAIL, buildGeneralWhatsAppLink } from '../../config/brand';
+import { WhatsappIcon } from '../icons/WhatsappIcon';
 
 type SiteFooterProps = {
   newsletterEmail: string;
@@ -57,9 +58,20 @@ export default function SiteFooter({
                 GDPR Compliant
               </span>
             </div>
-            <address className="not-italic text-silver-400 text-sm leading-relaxed mt-8 max-w-sm">
+            <address className="not-italic text-silver-400 text-sm leading-relaxed mt-8 max-w-sm flex flex-wrap items-center gap-4">
               <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition-colors">
                 {SUPPORT_EMAIL}
+              </a>
+              <a
+                href={buildGeneralWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+                className="inline-flex items-center gap-1.5 text-brand-200 hover:text-white transition-colors"
+              >
+                <WhatsappIcon className="h-4 w-4 text-[#25D366]" />
+                <span>WhatsApp</span>
               </a>
             </address>
           </div>
