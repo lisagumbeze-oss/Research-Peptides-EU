@@ -96,6 +96,10 @@ jobs:
           elif [ "$ACTION" = "dry-run" ]; then
             npm run blog:generate -- --count 3 --dry-run $TOPIC_FLAG
           elif [ "$ACTION" = "generate" ]; then
+            if [ -z "$GEMINI_API_KEY$OPENAI_API_KEY$ANTHROPIC_API_KEY" ]; then
+              echo "::error::Missing LLM API key. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in GitHub Repository Secrets."
+              exit 1
+            fi
             npm run blog:generate -- --count 1 $TOPIC_FLAG
           elif [ "$ACTION" = "publish" ]; then
             npm run blog:publish
@@ -103,6 +107,10 @@ jobs:
             npm run blog:check
           else
             npm run blog:plan
+            if [ -z "$GEMINI_API_KEY$OPENAI_API_KEY$ANTHROPIC_API_KEY" ]; then
+              echo "::error::Missing LLM API key. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in GitHub Repository Secrets to enable automated generation and publishing."
+              exit 1
+            fi
             npm run blog:generate -- --count 1 $TOPIC_FLAG
             npm run blog:publish
           fi
@@ -113,7 +121,12 @@ jobs:
           git config user.email "bot@researchpeptide.eu"
           git add seo/ CONTENT_CALENDAR.md public/blog-images/ || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(blog): automated calendar and publication update [skip ci]"
+            if git diff --cached --name-only | grep -q '^public/blog-images/'; then
+              # Allow CI/Vercel deploy so new WebP/AVIF assets, static rss.xml, and prerendered blog HTML go live
+              git commit -m "chore(blog): publish new post assets and update calendar"
+            else
+              git commit -m "chore(blog): automated calendar and queue update [skip ci]"
+            fi
             git push origin HEAD:main
           else
             echo "No calendar or asset changes to commit."
