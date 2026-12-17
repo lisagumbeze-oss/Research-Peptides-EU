@@ -105,6 +105,11 @@ export default function SiteFooter({
           <div className="md:col-span-2">
             <h4 className="text-caption text-brand-400 mb-5">{tNav('footer.support')}</h4>
             <ul className="space-y-3 text-sm text-silver-400">
+                <li key="/deals">
+                  <LocaleLink to="/deals" className="text-brand-300 font-semibold hover:text-white transition-colors">
+                    Seasonal Deals
+                  </LocaleLink>
+                </li>
               {footerSupport.map((item) => (
                 <li key={item.href}>
                   <LocaleLink to={item.href} className="hover:text-white transition-colors">

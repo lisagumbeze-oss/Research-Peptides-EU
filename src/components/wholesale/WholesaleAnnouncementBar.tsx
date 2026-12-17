@@ -3,6 +3,7 @@ import { ArrowRight, Layers, X } from 'lucide-react';
 import { LocaleLink } from '../../i18n/LocaleLink';
 import { useWholesaleStore } from '../../store/useWholesaleStore';
 import { trackWholesaleEvent } from '../../lib/analytics';
+import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../../shared/seasonalPromo';
 
 const DISMISS_KEY = 'rp-eu-wholesale-bar-dismissed';
 
@@ -25,7 +26,7 @@ export function WholesaleAnnouncementBar() {
     }
   }, []);
 
-  if (!wholesaleConfig.enabled || dismissed) return null;
+  if (!wholesaleConfig.enabled || dismissed || isCampaignLive(ACTIVE_SEASONAL_CAMPAIGN)) return null;
 
   const maxDiscount = Math.max(
     ...wholesaleConfig.defaultTiers.map((t) => t.discountPercent),

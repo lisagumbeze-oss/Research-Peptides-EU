@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HeroSection } from '../components/home/HeroSection';
+import { SeasonalPromoBanner } from '../components/promo/SeasonalPromoBanner';
 import { WholesaleBannerSection } from '../components/home/WholesaleBannerSection';
 import { FeaturedProductsSection } from '../components/home/FeaturedProductsSection';
 import { NewestProductsSection } from '../components/home/NewestProductsSection';
@@ -69,6 +70,7 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       <HeroSection />
+      <SeasonalPromoBanner />
       <WholesaleBannerSection />
       <div id="catalog-preview" className="scroll-mt-28" />
       <FeaturedProductsSection />

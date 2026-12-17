@@ -1,5 +1,5 @@
 import React, { lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LocaleLayout } from './i18n/LocaleLayout';
 import { LocaleRedirect } from './i18n/LocaleRedirect';
 import Layout from './components/Layout';
@@ -26,6 +26,7 @@ const Search = lazy(() => import('./pages/Search'));
 const Categories = lazy(() => import('./pages/Categories'));
 const CategoryLanding = lazy(() => import('./pages/CategoryLanding'));
 const Wholesale = lazy(() => import('./pages/Wholesale'));
+const Deals = lazy(() => import('./pages/Deals'));
 const Login = lazy(() => import('./pages/Login'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const Shipping = lazy(() => import('./pages/Shipping'));
@@ -104,6 +105,8 @@ function AppRoutes() {
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
           <Route path="wholesale" element={<Wholesale />} />
+          <Route path="deals" element={<Deals />} />
+          <Route path="winter-sale" element={<Navigate to="../deals" replace />} />
           <Route path="product/:slug" element={<ProductDetails />} />
           <Route path="product/:id" element={<ProductDetails />} />
           <Route path="cart" element={<Cart />} />

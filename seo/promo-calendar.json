@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "timezone": "Europe/Amsterdam",
+  "location": {
+    "country": "Netherlands (NL) serving EU & UK",
+    "hemisphere": "Northern",
+    "season": "Winter (meteorological & Q4 Year-End)",
+    "currency": "EUR"
+  },
+  "horizon": {
+    "start": "2026-12-17",
+    "end": "2027-03-17"
+  },
+  "activeCampaignId": "winter-lab-2026",
+  "occasions": [
+    {
+      "id": "winter-lab-2026",
+      "name": "Year-End & Winter Solstice Lab Dispatch",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-31",
+      "type": "year-end-seasonal-dispatch",
+      "momentCategory": "fiscal-grant-spend-and-winter",
+      "leadTimeDays": 0,
+      "relevanceScore": 98,
+      "status": "active",
+      "notes": "Captures European & UK university Q4 budget clearing, winter ambient-cold-chain advantages for lyophilized vials, and pre-holiday dispatch."
+    },
+    {
+      "id": "boxing-day-clearance-2026",
+      "name": "St. Stephen's / Boxing Day EU Institutional Restock",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-31",
+      "type": "shopping-event",
+      "momentCategory": "uk-eu-holiday-shopping",
+      "leadTimeDays": 3,
+      "relevanceScore": 84,
+      "status": "covered-by-winter-lab-2026",
+      "notes": "Folded cleanly into the Dec 17–31 Winter Lab Dispatch window with the same WINTER26 tiered spend offer to avoid mid-holiday fatigue."
+    },
+    {
+      "id": "new-year-q1-kickoff-2027",
+      "name": "New Year Q1 2027 Assay Calibration & Lab Kickoff",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-18",
+      "type": "academic-quarter-start",
+      "momentCategory": "seasonal-procurement-cycle",
+      "leadTimeDays": 7,
+      "relevanceScore": 92,
+      "status": "upcoming",
+      "notes": "Academic labs resume full wet-bench schedules in January across NL/DE/FR/ES/UK; ideal for Lyophilized Solvent & COA Verification starter kits."
+    },
+    {
+      "id": "january-payday-restock-2027",
+      "name": "Late-January EU Research Supply Replenishment",
+      "startDate": "2027-01-25",
+      "endDate": "2027-02-02",
+      "type": "payday-cycle",
+      "momentCategory": "monthly-budget-refresh",
+      "leadTimeDays": 5,
+      "relevanceScore": 78,
+      "status": "upcoming",
+      "notes": "End-of-month grant release & individual researcher replenishment."
+    },
+    {
+      "id": "paired-reagent-event-2027",
+      "name": "Mid-Winter Paired Vial + Bacteriostatic Diluent Event",
+      "startDate": "2027-02-10",
+      "endDate": "2027-02-18",
+      "type": "catalog-cross-sell",
+      "momentCategory": "protocol-pairing",
+      "leadTimeDays": 5,
+      "relevanceScore": 86,
+      "status": "upcoming",
+      "notes": "Respectful, scientific alternative to Valentine's Day: pair lyophilized standards with sterile bacteriostatic water."
+    },
+    {
+      "id": "spring-q1-audit-drive-2027",
+      "name": "Pre-Spring Q1 Close & Batch Multi-Pack Drive",
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-21",
+      "type": "season-transition",
+      "momentCategory": "quarter-close",
+      "leadTimeDays": 7,
+      "relevanceScore": 82,
+      "status": "upcoming",
+      "notes": "Lock cold-cabinet stock before warmer European spring ambient temperatures arrive."
+    }
+  ]
+}

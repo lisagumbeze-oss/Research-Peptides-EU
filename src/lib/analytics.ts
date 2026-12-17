@@ -44,6 +44,34 @@ const AI_REFERRER_PATTERNS: Array<{ match: RegExp; source: string }> = [
   { match: /(?:^|\.)edgeservices\.bing\.com$/i, source: 'copilot' },
 ];
 
+export type PromoAnalyticsEvent =
+  | 'promo_view'
+  | 'promo_click'
+  | 'select_promotion'
+  | 'offer_applied'
+  | 'free_shipping_threshold_reached'
+  | 'promo_add_to_cart'
+  | 'promo_purchase'
+  | 'promo_signup';
+
+export function trackPromoEvent(
+  eventName: PromoAnalyticsEvent,
+  params: Record<string, unknown> = {},
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+      return;
+    }
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...params });
+    }
+  } catch {
+    // Never let analytics break user flows.
+  }
+}
+
 export function trackAiReferral(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   try {

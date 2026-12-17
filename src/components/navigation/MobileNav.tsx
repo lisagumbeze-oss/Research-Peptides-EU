@@ -13,6 +13,7 @@ import { categoryPath } from '../../lib/categoryUrl';
 import { localizedCategoryName } from '../../lib/localizedCategory';
 import type { LocaleCode } from '../../i18n/locales';
 import { trackWholesaleEvent } from '../../lib/analytics';
+import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../../shared/seasonalPromo';
 
 type MobileNavProps = {
   open: boolean;
@@ -120,12 +121,26 @@ export default function MobileNav({
                     }}
                   >
                     <span>{tNav('primary.wholesale')}</span>
-                    <span className="text-[10px] uppercase tracking-wider bg-brand-500 text-white px-2 py-0.5 rounded-full">
-                      Save 15%
-                    </span>
-                  </LocaleLink>
-                </li>
-              </ul>
+                      <span className="text-[10px] uppercase tracking-wider bg-brand-500 text-white px-2 py-0.5 rounded-full">
+                        Save 15%
+                      </span>
+                    </LocaleLink>
+                  </li>
+                  {isCampaignLive(ACTIVE_SEASONAL_CAMPAIGN) ? (
+                    <li>
+                      <LocaleLink
+                        to="/deals"
+                        className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-950 hover:bg-brand-700"
+                        onClick={onClose}
+                      >
+                        <span>Winter Deals</span>
+                        <span className="text-[10px] uppercase tracking-wider bg-brand-500 text-white px-2 py-0.5 rounded-full">
+                          €250 Ship
+                        </span>
+                      </LocaleLink>
+                    </li>
+                  ) : null}
+                </ul>
 
               <div>
                 <button

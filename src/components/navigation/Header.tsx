@@ -12,6 +12,7 @@ import { primaryNav, type MegaMenuId } from '../../navigation/config';
 import { Button, CountBadge } from '../../design-system';
 import { cn } from '../../lib/utils';
 import { trackWholesaleEvent } from '../../lib/analytics';
+import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../../shared/seasonalPromo';
 import LanguageSwitcher from './LanguageSwitcher';
 import MegaMenu from './MegaMenu';
 import AccountMenu from './AccountMenu';
@@ -149,6 +150,19 @@ export default function Header({
                 </LocaleLink>
               );
             })}
+            {isCampaignLive(ACTIVE_SEASONAL_CAMPAIGN) ? (
+              <LocaleLink
+                to="/deals"
+                className={cn(
+                  'px-3.5 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap',
+                  pathWithoutLocale === '/deals'
+                    ? 'bg-navy-950 text-white shadow-card'
+                    : 'bg-navy-950/5 text-navy-950 border border-brand-200 hover:bg-navy-950 hover:text-white',
+                )}
+              >
+                Winter Deals
+              </LocaleLink>
+            ) : null}
           </nav>
 
           <div

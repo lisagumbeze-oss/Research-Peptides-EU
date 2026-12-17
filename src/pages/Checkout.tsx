@@ -12,8 +12,9 @@ import { isEuropeanCountry, EUROPEAN_COUNTRIES } from '../data/europeanCountries
 import { postOrderCreatedEmail, postBtcPaymentDeclared } from '../lib/transactionalEmailApi';
 import { createOrder } from '../lib/ordersApi';
 import { CheckoutSkeleton } from '../components/Skeleton';
-import { PRIMARY_PROMO_CODE, PROMO_DISCOUNT_PERCENT, isValidPromoCode } from '../lib/promoCodes';
-import { getAvailableShippingMethods } from '../../shared/checkoutPricing';
+import { PRIMARY_PROMO_CODE, isValidPromoCode, normalizePromoCode } from '../lib/promoCodes';
+import { calculateOrderPricing, getAvailableShippingMethods } from '../../shared/checkoutPricing';
+import { findCachedProduct } from '../lib/catalogCache';
 import { Button, Container, FormError } from '../design-system';
 import { accordionMotion, scaleInVariants } from '../design-system/motion';
 import { CatalogPageHeader } from '../components/catalog/CatalogPageHeader';
@@ -100,7 +101,7 @@ export default function Checkout() {
 
   const [promoCode, setPromoCode] = useState(() => cartPromoCode || '');
   const [appliedPromoCode, setAppliedPromoCode] = useState<string | null>(() =>
-    cartPromoCode && isValidPromoCode(cartPromoCode) ? PRIMARY_PROMO_CODE : null,
+    cartPromoCode && isValidPromoCode(cartPromoCode) ? normalizePromoCode(cartPromoCode) : null,
   );
   const [promoError, setPromoError] = useState('');
   const [showPromo, setShowPromo] = useState(false);
@@ -147,23 +148,44 @@ export default function Checkout() {
   const selectedMethod = availableMethods.find(m => m.id === selectedShippingId) || availableMethods[0];
   const shippingCost = selectedMethod.price;
 
-  const subtotalValue = wholesaleSummary.subtotal;
-  const wholesaleSavingsValue = wholesaleSummary.wholesaleSavings;
-  const promoEligibleCents = wholesaleConfig.stackPromoWithBulk
-    ? wholesaleSummary.subtotalCents
-    : wholesaleSummary.retailEligibleSubtotalCents;
-  const promoDiscountValue = appliedPromoCode
-    ? Math.min(subtotalValue, Math.round((promoEligibleCents * PROMO_DISCOUNT_PERCENT) / 100) / 100)
-    : 0;
-  const orderTotalBeforePayment = subtotalValue - promoDiscountValue + shippingCost;
-  const merchandiseNet = Math.max(0, subtotalValue - promoDiscountValue);
-  const cryptoDiscountValue =
-    paymentMethod === 'crypto' ? cryptoPaymentDiscountAmount(merchandiseNet) : 0;
+  const productsById = React.useMemo(() => {
+    const map: Record<string, any> = {};
+    for (const item of items) {
+      const cached = findCachedProduct(item.productId) ?? (item.slug ? findCachedProduct(item.slug) : undefined);
+      map[item.productId] = {
+        id: item.productId,
+        slug: item.slug ?? cached?.slug ?? null,
+        title: item.title,
+        price: cached?.price ?? item.retailPrice ?? item.price,
+        compare_at_price: item.compare_at_price ?? cached?.compare_at_price ?? null,
+        inventory: item.inventory ?? cached?.inventory ?? null,
+        categories: item.categories ?? cached?.categories ?? null,
+        variants: item.variants ?? cached?.variants ?? null,
+      };
+    }
+    return map;
+  }, [items]);
+
+  const orderPricing = calculateOrderPricing({
+    items,
+    productsById,
+    wholesaleConfig,
+    country: shipping.country,
+    shippingMethodId: selectedShippingId,
+    promoCode: appliedPromoCode,
+    paymentMethod,
+  });
+
+  const subtotalValue = orderPricing.cart.subtotal;
+  const wholesaleSavingsValue = orderPricing.cart.wholesaleSavings;
+  const promoDiscountValue = orderPricing.promoDiscount;
+  const orderTotalBeforePayment = orderPricing.merchandiseNet + shippingCost;
+  const cryptoDiscountValue = orderPricing.cryptoDiscount;
   const bankTransferAvailable = orderTotalBeforePayment >= BANK_TRANSFER_MIN_EUR;
   const availablePaymentMethods = ALL_PAYMENT_METHODS.filter(
     (method) => method.id === 'crypto' || (method.id === 'bank' && bankTransferAvailable),
   );
-  const finalTotalValue = Math.max(0, orderTotalBeforePayment - cryptoDiscountValue);
+  const finalTotalValue = orderPricing.finalTotal;
 
   // If bank drops below the threshold (e.g. shipping/promo change), fall back to crypto.
   React.useEffect(() => {
@@ -179,10 +201,11 @@ export default function Checkout() {
         setPromoError('Promo codes cannot be stacked with wholesale tier discounts.');
         return;
       }
-      setAppliedPromoCode(PRIMARY_PROMO_CODE);
+      const normalized = normalizePromoCode(promoCode);
+      setAppliedPromoCode(normalized === 'PEPTI10' ? PRIMARY_PROMO_CODE : normalized);
       setPromoError('');
     } else {
-      setPromoError(`Invalid code. Try ${PRIMARY_PROMO_CODE}`);
+      setPromoError(`Invalid code. Try WINTER26 or ${PRIMARY_PROMO_CODE}`);
       setAppliedPromoCode(null);
     }
   };
@@ -296,7 +319,7 @@ export default function Checkout() {
         total_amount: finalTotalValue,
         currency: DEFAULT_CURRENCY,
         status: 'pending',
-        promo_code: appliedPromoCode,
+        promo_code: orderPricing.promoCodeApplied || appliedPromoCode,
         shipping_address: {
           ...shipping,
           payment_method: paymentMethod,
@@ -754,7 +777,11 @@ export default function Checkout() {
               )}
               {(lockedTotals?.promoDiscount ?? promoDiscountValue) > 0 && (
                 <div className="flex justify-between text-sm font-black text-emerald-500">
-                  <span>Promo Discount</span>
+                  <span>
+                    {orderPricing.promoCodeApplied
+                      ? `Promo (${orderPricing.promoCodeApplied}${orderPricing.seasonalPromo.promoDiscountPercent ? ` −${orderPricing.seasonalPromo.promoDiscountPercent}%` : ''})`
+                      : 'Promo Discount'}
+                  </span>
                   <span>-{formatCurrency(lockedTotals?.promoDiscount ?? promoDiscountValue)}</span>
                 </div>
               )}

@@ -435,6 +435,29 @@ const PAGE_META: Record<
       es: 'Elegibilidad de devoluciones, incidencias en tránsito y procedimientos de reembolso.',
     },
   },
+  '/deals': {
+    titles: {
+      en: 'Year-End Winter Lab Dispatch: Up to 15% Off & €250 Free EU Shipping | Research Peptides EU',
+      nl: 'Winter Lab Actie: Tot 15% Korting & Gratis EU Verzending vanaf €250 | Research Peptides EU',
+      de: 'Winter Labor-Aktion: Bis zu 15% Rabatt & Gratis EU-Versand ab €250 | Research Peptides EU',
+      fr: 'Offre Hiver Laboratoire : Jusqu’à -15% & Livraison UE Offerte dès 250€ | Research Peptides EU',
+      es: 'Campaña Invierno Laboratorio: Hasta -15% y Envío UE Gratis desde 250€ | Research Peptides EU',
+    },
+    h1: {
+      en: 'Year-End Winter Lab Dispatch Deals',
+      nl: 'Eindejaars Winter Lab Aanbiedingen',
+      de: 'Jahresend-Winter-Laborangebote',
+      fr: 'Offres Spéciales Hiver Laboratoire',
+      es: 'Ofertas de Invierno para Laboratorios',
+    },
+    blurb: {
+      en: 'Save 10% at €150+ or 15% at €300+ (WINTER26) plus complimentary EU & UK shipping from €250 through 31 Dec 2026 on laboratory research peptides.',
+      nl: 'Bespaar 10% vanaf €150 of 15% vanaf €300 (WINTER26) plus gratis EU- en VK-verzending vanaf €250 t/m 31 dec 2026.',
+      de: 'Sparen Sie 10% ab €150 oder 15% ab €300 (WINTER26) sowie gratis EU- & UK-Versand ab €250 bis 31. Dez. 2026.',
+      fr: 'Économisez 10% dès 150€ ou 15% dès 300€ (WINTER26) et profitez de la livraison UE/UK offerte dès 250€ jusqu’au 31 déc. 2026.',
+      es: 'Ahorre 10% desde 150€ o 15% desde 300€ (WINTER26) más envío UE y UK gratis desde 250€ hasta el 31 de dic. de 2026.',
+    },
+  },
 };
 
 const STATIC_PATHS = Object.keys(PAGE_META);
@@ -978,6 +1001,38 @@ async function main() {
           ],
         });
       }
+      if (routePath === '/deals') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl(locale, '/') },
+            { '@type': 'ListItem', position: 2, name: 'Year-End Winter Lab Dispatch', item: absoluteUrl(locale, '/deals') },
+          ],
+        });
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How does the Year-End Winter Lab Dispatch offer work at Research Peptides EU?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Eligible regular-priced retail orders automatically unlock 10% off at €150+ or 15% off at €300+ through December 31, 2026 (23:59 CET), alongside complimentary EU and UK shipping starting from €250.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Which products are excluded from seasonal spend tiers?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Items already carrying a reduced sale price and orders receiving 10+ unit wholesale bulk tiers are excluded from stacking extra seasonal discounts.',
+              },
+            },
+          ],
+        });
+      }
       if (routePath === '/wholesale') {
         jsonLd.push({
           '@context': 'https://schema.org',
@@ -1012,6 +1067,38 @@ async function main() {
       }
 
       let extraHtml = '';
+      if (routePath === '/deals') {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl(locale, '/') },
+            { '@type': 'ListItem', position: 2, name: 'Year-End Winter Lab Dispatch', item: absoluteUrl(locale, '/deals') },
+          ],
+        });
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How does the Year-End Winter Lab Dispatch offer work at Research Peptides EU?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Eligible regular-priced retail orders automatically unlock 10% off at €150+ or 15% off at €300+ through December 31, 2026 (23:59 CET), alongside complimentary EU and UK shipping starting from €250.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Which products are excluded from seasonal spend tiers?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Items already carrying a reduced sale price and orders receiving 10+ unit wholesale bulk tiers are excluded from stacking extra seasonal discounts.',
+              },
+            },
+          ],
+        });
+      }
       if (routePath === '/wholesale') {
         extraHtml = `
           <section>

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-17T15:33:00+01:00",
+  "campaigns": [
+    {
+      "id": "winter-lab-2026",
+      "name": "Year-End Winter Lab Dispatch",
+      "occasionId": "winter-lab-2026",
+      "season": "Winter / Q4 Year-End",
+      "startsAt": "2026-12-17T00:00:00+01:00",
+      "endsAt": "2026-12-31T23:59:59+01:00",
+      "timezone": "Europe/Amsterdam",
+      "code": "WINTER26",
+      "mechanics": [
+        "spend-and-save-tiered (EUR 150 -> 10% off, EUR 300 -> 15% off)",
+        "temporary free EU/UK shipping threshold reduction (EUR 500 -> EUR 250)",
+        "automatic best-of evaluation (no stacking with wholesale tiers or sale items)"
+      ],
+      "guardrails": {
+        "maxDiscountPercent": 20,
+        "excludeSaleItems": true,
+        "stackWithBulk": false,
+        "stackCodes": false,
+        "totalBudgetEur": 25000
+      },
+      "status": "active",
+      "baselineNotes": "Initial seasonal promo campaign run; future runs must avoid back-to-back spend-tier mechanics by rotating to New Year starter pairing or lab sample-with-purchase."
+    }
+  ]
+}

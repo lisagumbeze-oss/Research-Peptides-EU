@@ -1292,6 +1292,52 @@
       "publishAt": null,
       "url": null,
       "updatedAt": "2026-12-11T03:01:32.044Z"
+    },
+    {
+      "id": "winter-cold-chain-peptide-dispatch-eu-2026",
+      "keyword": "peptide storage stability",
+      "secondaryKeywords": [
+        "winter lyophilized peptide shipping",
+        "eu laboratory cold-chain procurement"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "Winter Cold-Chain Dispatch: Year-End Peptide Stability in EU Labs",
+      "angle": "leveraging winter ambient EU transit conditions, silica desiccation, and -20 °C intake verification alongside /deals seasonal dispatch thresholds",
+      "questionsToAnswer": [
+        "Why do European winter temperatures favor lyophilized peptide dispatch?",
+        "How should laboratories inspect lyophilized vials upon winter delivery?",
+        "What EUR shipping thresholds apply during the Year-End Winter Lab Dispatch?"
+      ],
+      "targetPage": "/deals",
+      "priority": 97,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-17T15:35:00.000Z"
+    },
+    {
+      "id": "q1-2027-european-peptide-procurement-checklist",
+      "keyword": "buy research peptides",
+      "secondaryKeywords": [
+        "q1 2027 laboratory peptide grant procurement",
+        "european research peptides eur bulk"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist",
+      "angle": "year-end grant allocation planning, RP-HPLC COA batch matching, and transitioning between seasonal tiers and unbounded wholesale tiers",
+      "questionsToAnswer": [
+        "How can research labs allocate Q4/Q1 grant budgets efficiently in EUR?",
+        "Which batches benefit most from multi-vial seasonal vs wholesale tiers?",
+        "Where do European researchers access batch COA records before ordering?"
+      ],
+      "targetPage": "/deals",
+      "priority": 95,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "updatedAt": "2026-12-17T15:35:00.000Z"
     }
   ]
 }

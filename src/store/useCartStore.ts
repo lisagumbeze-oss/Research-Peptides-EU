@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { PRIMARY_PROMO_CODE, PROMO_DISCOUNT_PERCENT, isValidPromoCode } from '../lib/promoCodes';
+import { PRIMARY_PROMO_CODE, isValidPromoCode, normalizePromoCode } from '../lib/promoCodes';
 import {
   DEFAULT_WHOLESALE_CONFIG,
   fromCents,
@@ -9,6 +9,10 @@ import {
   type WholesaleConfig,
   type WholesaleProductLike,
 } from '../../shared/wholesalePricing';
+import {
+  evaluateSeasonalPromo,
+  type SeasonalPromoEvaluation,
+} from '../../shared/seasonalPromo';
 import { useWholesaleStore } from './useWholesaleStore';
 import { findCachedProduct } from '../lib/catalogCache';
 
@@ -58,6 +62,7 @@ interface CartState {
   applyPromoCode: (code: string) => boolean;
   clearPromoCode: () => void;
   getWholesaleSummary: (config?: WholesaleConfig) => CartWholesaleSummary;
+  getSeasonalEvaluation: (config?: WholesaleConfig) => SeasonalPromoEvaluation;
   getPromoDiscountAmount: (config?: WholesaleConfig) => number;
   getTotal: (config?: WholesaleConfig) => number;
   getSubtotal: (config?: WholesaleConfig) => number;
@@ -134,7 +139,9 @@ export const useCartStore = create<CartState>()(
       clearCart: () => set({ items: [], promoCode: null, discount: 0 }),
       applyPromoCode: (code: string) => {
         if (isValidPromoCode(code)) {
-          set({ promoCode: PRIMARY_PROMO_CODE, discount: PROMO_DISCOUNT_PERCENT });
+          const normalized = normalizePromoCode(code);
+          const resolvedCode = normalized === 'PEPTI10' ? PRIMARY_PROMO_CODE : normalized;
+          set({ promoCode: resolvedCode, discount: 10 });
           return true;
         }
         return false;
@@ -145,19 +152,22 @@ export const useCartStore = create<CartState>()(
         const items = get().items;
         return priceCartLines(items, buildProductsMap(items), activeConfig);
       },
+      getSeasonalEvaluation: (config) => {
+        const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;
+        const items = get().items;
+        const cart = priceCartLines(items, buildProductsMap(items), activeConfig);
+        return evaluateSeasonalPromo({
+          cart,
+          productsById: buildProductsMap(items),
+          wholesaleConfig: activeConfig,
+          promoCode: get().promoCode,
+        });
+      },
       getSubtotal: (config) => {
         return get().getWholesaleSummary(config).subtotal;
       },
       getPromoDiscountAmount: (config) => {
-        const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;
-        const pct = get().discount;
-        if (!pct || pct <= 0) return 0;
-        const summary = get().getWholesaleSummary(activeConfig);
-        const baseCents = activeConfig.stackPromoWithBulk
-          ? summary.subtotalCents
-          : summary.retailEligibleSubtotalCents;
-        const discountCents = Math.min(summary.subtotalCents, Math.round((baseCents * pct) / 100));
-        return fromCents(discountCents);
+        return fromCents(get().getSeasonalEvaluation(config).promoDiscountCents);
       },
       getTotal: (config) => {
         const activeConfig = config ?? useWholesaleStore.getState().config ?? DEFAULT_WHOLESALE_CONFIG;

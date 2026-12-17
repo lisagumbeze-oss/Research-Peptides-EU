@@ -43,6 +43,7 @@ export type RecomputedOrderPricing = {
     shipping_cost: number;
     final_total: number;
     currency: string;
+    seasonal_promo?: Record<string, unknown>;
   };
   shippingMethodName: string;
   shippingCost: number;
@@ -163,6 +164,7 @@ export async function recomputeOrderOnServer(params: {
       shipping_cost: calc.shippingCost,
       final_total: calc.finalTotal,
       currency: wholesaleConfig.currency || 'EUR',
+      seasonal_promo: calc.seasonalPromo.snapshot,
     },
     shippingMethodName: calc.shippingMethod.name,
     shippingCost: calc.shippingCost,

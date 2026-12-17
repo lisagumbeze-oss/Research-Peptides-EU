@@ -10,22 +10,32 @@ import { overlayMotion, slideFromRightMotion } from '../../design-system/motion'
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { CartLineItem } from './CartLineItem';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
-
-const FREE_SHIPPING_THRESHOLD = 500;
+import { getFreeShippingThresholdForCountry } from '../../../shared/checkoutPricing';
+import { ACTIVE_SEASONAL_CAMPAIGN } from '../../../shared/seasonalPromo';
 
 export default function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, updateQuantity, getTotal, getWholesaleSummary } =
-    useCartStore();
+  const {
+    items,
+    isOpen,
+    closeCart,
+    removeItem,
+    updateQuantity,
+    getTotal,
+    getWholesaleSummary,
+    getSeasonalEvaluation,
+  } = useCartStore();
   const wholesaleConfig = useWholesaleStore((s) => s.config);
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusTrap(isOpen, panelRef, closeCart);
 
   const summary = getWholesaleSummary(wholesaleConfig);
+  const seasonalEval = getSeasonalEvaluation(wholesaleConfig);
+  const freeShippingThreshold = getFreeShippingThresholdForCountry('Netherlands');
   const cartLineCount = summary.totalUnits;
   const subtotal = summary.subtotal;
-  const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
-  const amountToFreeShipping = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0);
+  const progress = Math.min((subtotal / freeShippingThreshold) * 100, 100);
+  const amountToFreeShipping = Math.max(freeShippingThreshold - subtotal, 0);
   const overlay = overlayMotion(Boolean(reduceMotion));
   const panel = slideFromRightMotion(Boolean(reduceMotion));
 
@@ -88,8 +98,15 @@ export default function CartDrawer() {
                 />
               </div>
               <p className="text-[10px] text-center mt-2 text-silver-400">
-                Complimentary EU delivery on orders over {formatCurrency(FREE_SHIPPING_THRESHOLD)}
+                Complimentary EU delivery on orders over {formatCurrency(freeShippingThreshold)}
+                {seasonalEval.live ? ` · ${ACTIVE_SEASONAL_CAMPAIGN.shortLabel}` : ''}
               </p>
+              {seasonalEval.live && seasonalEval.nextTier ? (
+                <p className="text-[11px] text-center mt-1.5 font-semibold text-brand-700">
+                  Add {formatCurrency(seasonalEval.nextTier.amountNeeded)} more in eligible items for{' '}
+                  {seasonalEval.nextTier.discountPercent}% off ({ACTIVE_SEASONAL_CAMPAIGN.code})
+                </p>
+              ) : null}
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -141,6 +158,16 @@ export default function CartDrawer() {
                   <div className="flex justify-between text-xs font-bold text-success">
                     <span>Wholesale tier savings</span>
                     <span className="tabular-nums">−{formatCurrency(summary.wholesaleSavings)}</span>
+                  </div>
+                ) : null}
+                {seasonalEval.promoDiscount > 0 ? (
+                  <div className="flex justify-between text-xs font-bold text-success">
+                    <span>
+                      {seasonalEval.matchedTier
+                        ? `${seasonalEval.matchedTier.label} (${seasonalEval.promoDiscountPercent}% off)`
+                        : `Promo (${seasonalEval.promoCodeApplied})`}
+                    </span>
+                    <span className="tabular-nums">−{formatCurrency(seasonalEval.promoDiscount)}</span>
                   </div>
                 ) : null}
                 <div className="flex justify-between font-semibold text-navy-950">

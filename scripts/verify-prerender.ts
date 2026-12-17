@@ -11,6 +11,7 @@ const required = [
   'en/index.html',
   'en/shop/index.html',
   'en/wholesale/index.html',
+  'en/deals/index.html',
   'en/blog/index.html',
   'en/coas/index.html',
   'en/peptide-calculator/index.html',

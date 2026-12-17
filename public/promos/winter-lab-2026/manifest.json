@@ -1,0 +1,31 @@
+{
+  "campaignId": "winter-lab-2026",
+  "campaignName": "Year-End Winter Lab Dispatch",
+  "generatedAt": "2026-12-17T14:40:10.601Z",
+  "assets": [
+    {
+      "name": "og-1200x630",
+      "width": 1200,
+      "height": 630,
+      "webp": "/promos/winter-lab-2026/og-1200x630.webp",
+      "png": "/promos/winter-lab-2026/og-1200x630.png",
+      "bytes": 34662
+    },
+    {
+      "name": "social-square-1080x1080",
+      "width": 1080,
+      "height": 1080,
+      "webp": "/promos/winter-lab-2026/social-square-1080x1080.webp",
+      "png": "/promos/winter-lab-2026/social-square-1080x1080.png",
+      "bytes": 39208
+    },
+    {
+      "name": "social-story-1080x1920",
+      "width": 1080,
+      "height": 1920,
+      "webp": "/promos/winter-lab-2026/social-story-1080x1920.webp",
+      "png": "/promos/winter-lab-2026/social-story-1080x1920.png",
+      "bytes": 46144
+    }
+  ]
+}

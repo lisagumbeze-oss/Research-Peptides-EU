@@ -35,7 +35,9 @@
     "blog:publish": "tsx scripts/auto-blog/publish.ts",
     "blog:check": "tsx scripts/auto-blog/check.ts",
     "blog:unpublish": "tsx scripts/auto-blog/unpublish.ts",
-    "test:auto-blog": "tsx --test tests/autoBlogEngine.test.ts"
+    "test:auto-blog": "tsx --test tests/autoBlogEngine.test.ts",
+    "promo:creatives": "tsx scripts/generate-promo-creatives.ts",
+    "test:promo": "tsx --test tests/seasonalPromo.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

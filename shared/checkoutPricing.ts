@@ -8,6 +8,16 @@ import {
   type WholesaleConfig,
   type WholesaleProductLike,
 } from './wholesalePricing.js';
+import {
+  ACTIVE_SEASONAL_CAMPAIGN,
+  evaluateSeasonalPromo,
+  getEffectiveFreeShippingThreshold,
+  isLegacyPromoCode,
+  isValidAnyPromoCode,
+  normalizePromoCodeInput,
+  type SeasonalCampaignConfig,
+  type SeasonalPromoEvaluation,
+} from './seasonalPromo.js';
 
 export const EUROPEAN_COUNTRIES = [
   'Albania',
@@ -94,25 +104,43 @@ export const PRIMARY_PROMO_CODE = 'PEPTIDE10';
 export const PROMO_DISCOUNT_PERCENT = 10;
 
 export function normalizePromoCode(input: string): string {
-  return input.trim().toUpperCase();
+  return normalizePromoCodeInput(input);
 }
 
 export function isValidPromoCode(input: string): boolean {
-  const normalized = normalizePromoCode(input);
-  return normalized === PRIMARY_PROMO_CODE || normalized === 'PEPTI10';
+  return isLegacyPromoCode(input) || isValidAnyPromoCode(input);
 }
 
-export function getAvailableShippingMethods(country: string, subtotal: number): ShippingMethodOption[] {
-  let baseMethods: readonly ShippingMethodOption[] = SHIPPING_METHODS.INTL;
-  let threshold = 1000;
+export function getFreeShippingThresholdForCountry(
+  country: string,
+  now: Date = new Date(),
+  campaign: SeasonalCampaignConfig = ACTIVE_SEASONAL_CAMPAIGN,
+): number {
+  return getEffectiveFreeShippingThreshold(
+    country,
+    now,
+    campaign,
+    (c) => isEuropeanCountry(c) || c === 'United Kingdom',
+  );
+}
 
-  if (isEuropeanCountry(country)) {
-    baseMethods = SHIPPING_METHODS.EUROPE;
-    threshold = 500;
-  } else if (country === 'United Kingdom') {
+export function getAvailableShippingMethods(
+  country: string,
+  subtotal: number,
+  options?: { now?: Date; campaign?: SeasonalCampaignConfig },
+): ShippingMethodOption[] {
+  let baseMethods: readonly ShippingMethodOption[] = SHIPPING_METHODS.INTL;
+  if (country === 'United Kingdom') {
     baseMethods = SHIPPING_METHODS.UK;
-    threshold = 500;
+  } else if (isEuropeanCountry(country)) {
+    baseMethods = SHIPPING_METHODS.EUROPE;
   }
+
+  const threshold = getFreeShippingThresholdForCountry(
+    country,
+    options?.now,
+    options?.campaign,
+  );
 
   if (subtotal >= threshold) {
     return [
@@ -132,6 +160,7 @@ export type OrderPricingCalculation = {
   promoBlockedByBulk: boolean;
   promoDiscountCents: number;
   promoDiscount: number;
+  seasonalPromo: SeasonalPromoEvaluation;
   merchandiseNetCents: number;
   merchandiseNet: number;
   cryptoDiscountCents: number;
@@ -148,11 +177,33 @@ export function calculateOrderPricing(params: {
   shippingMethodId?: string | null;
   promoCode?: string | null;
   paymentMethod: 'crypto' | 'bank' | string;
+  now?: Date;
+  seasonalCampaign?: SeasonalCampaignConfig;
 }): OrderPricingCalculation {
   const config = params.wholesaleConfig ?? DEFAULT_WHOLESALE_CONFIG;
+  const now = params.now ?? new Date();
+  const campaign = params.seasonalCampaign ?? ACTIVE_SEASONAL_CAMPAIGN;
   const cart = priceCartLines(params.items, params.productsById, config);
 
-  const available = getAvailableShippingMethods(params.country, cart.subtotal);
+  const seasonalPromo = evaluateSeasonalPromo({
+    cart,
+    productsById: params.productsById,
+    wholesaleConfig: config,
+    promoCode: params.promoCode,
+    now,
+    campaign,
+  });
+
+  const promoCodeApplied = seasonalPromo.promoCodeApplied;
+  const promoDiscountCents = Math.min(seasonalPromo.promoDiscountCents, cart.subtotalCents);
+  const promoBlockedByBulk = seasonalPromo.promoBlockedByBulk;
+
+  const merchandiseNetCents = Math.max(0, cart.subtotalCents - promoDiscountCents);
+
+  const available = getAvailableShippingMethods(params.country, cart.subtotal, {
+    now,
+    campaign,
+  });
   const selectedMethod =
     available.find(
       (m) =>
@@ -161,27 +212,6 @@ export function calculateOrderPricing(params: {
     ) ?? available[0];
 
   const shippingCostCents = toCents(selectedMethod.price);
-
-  const promoRaw = String(params.promoCode || '').trim();
-  const promoValid = promoRaw.length > 0 && isValidPromoCode(promoRaw);
-  let promoDiscountCents = 0;
-  let promoCodeApplied: string | null = null;
-  let promoBlockedByBulk = false;
-
-  if (promoValid) {
-    if (config.stackPromoWithBulk) {
-      promoDiscountCents = Math.round((cart.subtotalCents * PROMO_DISCOUNT_PERCENT) / 100);
-      promoCodeApplied = PRIMARY_PROMO_CODE;
-    } else if (cart.retailEligibleSubtotalCents > 0) {
-      promoDiscountCents = Math.round((cart.retailEligibleSubtotalCents * PROMO_DISCOUNT_PERCENT) / 100);
-      promoCodeApplied = PRIMARY_PROMO_CODE;
-    } else {
-      promoBlockedByBulk = cart.hasBulkItems;
-    }
-  }
-
-  promoDiscountCents = Math.min(promoDiscountCents, cart.subtotalCents);
-  const merchandiseNetCents = Math.max(0, cart.subtotalCents - promoDiscountCents);
 
   const isCrypto = String(params.paymentMethod || '').toLowerCase().trim() === 'crypto';
   const cryptoDiscountCents = isCrypto
@@ -199,6 +229,7 @@ export function calculateOrderPricing(params: {
     promoBlockedByBulk,
     promoDiscountCents,
     promoDiscount: fromCents(promoDiscountCents),
+    seasonalPromo,
     merchandiseNetCents,
     merchandiseNet: fromCents(merchandiseNetCents),
     cryptoDiscountCents,

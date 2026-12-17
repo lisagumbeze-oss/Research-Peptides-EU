@@ -29,6 +29,7 @@ import { postNewsletterSubscribe } from '../lib/transactionalEmailApi';
 import { overlayMotion } from '../design-system/motion';
 import { useChromeStore } from '../store/useChromeStore';
 import { WholesaleAnnouncementBar } from './wholesale/WholesaleAnnouncementBar';
+import { SeasonalAnnouncementBar } from './promo/SeasonalAnnouncementBar';
 import { useWholesaleStore } from '../store/useWholesaleStore';
 import { trackWholesaleEvent } from '../lib/analytics';
 
@@ -122,6 +123,7 @@ function LayoutShell() {
       </a>
 
       <div className="sticky top-0 z-50 isolate">
+        <SeasonalAnnouncementBar />
         <WholesaleAnnouncementBar />
         <LiveTicker />
         <Header

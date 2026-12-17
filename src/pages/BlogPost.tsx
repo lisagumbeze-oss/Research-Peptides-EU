@@ -32,6 +32,7 @@ import { formatLocaleDate } from '../lib/formatLocaleDate';
 import { stripLocaleFromPath } from '../i18n/routing';
 import { BRAND_NAME } from '../config/brand';
 import logo from '../assets/brandLogo';
+import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../shared/seasonalPromo';
 
 const AUTHOR_NAME = `${BRAND_NAME} Editorial Board`;
 
@@ -316,6 +317,11 @@ export default function BlogPost() {
                   <LocaleLink to="/wholesale" className={buttonClassName({ variant: 'outline', size: 'md' })}>
                     Bulk &amp; wholesale tiers
                   </LocaleLink>
+                  {isCampaignLive(ACTIVE_SEASONAL_CAMPAIGN) ? (
+                    <LocaleLink to="/deals" className={buttonClassName({ variant: 'outline', size: 'md' })}>
+                      Winter Lab Deals (-15%)
+                    </LocaleLink>
+                  ) : null}
                   <LocaleLink to="/contact" className={buttonClassName({ variant: 'outline', size: 'md' })}>
                     Contact EU support
                   </LocaleLink>

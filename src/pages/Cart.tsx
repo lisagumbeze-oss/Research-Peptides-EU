@@ -2,8 +2,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
-import { ShoppingBag, Layers, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Layers, ArrowRight, Sparkles } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import { ACTIVE_SEASONAL_CAMPAIGN } from '../../shared/seasonalPromo';
 import { useWholesaleStore } from '../store/useWholesaleStore';
 import { CartPageSkeleton } from '../components/Skeleton';
 import { Container, buttonClassName, Reveal } from '../design-system';
@@ -21,24 +22,28 @@ export default function Cart() {
     items,
     removeItem,
     updateQuantity,
-    getTotal,
     getWholesaleSummary,
+    getSeasonalEvaluation,
     getPromoDiscountAmount,
     promoCode,
     discount,
     applyPromoCode,
     clearPromoCode,
+    getTotal,
     hasHydrated,
   } = useCartStore();
   const wholesaleConfig = useWholesaleStore((s) => s.config);
   const summary = getWholesaleSummary(wholesaleConfig);
+  const seasonalEval = getSeasonalEvaluation(wholesaleConfig);
   const promoAmount = getPromoDiscountAmount(wholesaleConfig);
   const promoNotice =
-    promoCode && !wholesaleConfig.stackPromoWithBulk && summary.hasBulkItems
-      ? promoAmount > 0
-        ? 'Promo code applies only to non-bulk retail items.'
-        : 'Promo codes cannot be stacked with wholesale tier discounts.'
-      : null;
+    seasonalEval.promoBlockedByBulk
+      ? 'Promo codes cannot be stacked with wholesale tier discounts.'
+      : seasonalEval.live && seasonalEval.excludedSale > 0
+        ? `Already-discounted items (€${seasonalEval.excludedSale.toFixed(2)}) are excluded from seasonal tier discounts.`
+        : promoCode && !wholesaleConfig.stackPromoWithBulk && summary.hasBulkItems && promoAmount > 0
+          ? 'Promo code applies only to non-bulk retail items.'
+          : null;
   const [promoInput, setPromoInput] = React.useState('');
   const [promoError, setPromoError] = React.useState('');
   const navigate = useLocaleNavigate();
@@ -100,6 +105,36 @@ export default function Cart() {
       />
 
       <Container className="py-10 md:py-12">
+        {seasonalEval.live ? (
+          <div className="mb-4 rounded-2xl border border-brand-200 bg-brand-50/80 px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-card">
+            <div className="flex items-center gap-2.5 text-sm">
+              <Sparkles className="h-4 w-4 text-brand-600 shrink-0" aria-hidden />
+              <span className="text-navy-950 font-medium">
+                {seasonalEval.promoDiscount > 0 ? (
+                  <>
+                    <strong>{ACTIVE_SEASONAL_CAMPAIGN.name}</strong> applied ({seasonalEval.promoDiscountPercent}% off ·{' '}
+                    <span className="text-success font-bold">−€{seasonalEval.promoDiscount.toFixed(2)}</span>
+                    {seasonalEval.nextTier
+                      ? ` · Add €${seasonalEval.nextTier.amountNeeded.toFixed(2)} more for ${seasonalEval.nextTier.discountPercent}% off`
+                      : ''}
+                    )
+                  </>
+                ) : (
+                  <>
+                    <strong>{ACTIVE_SEASONAL_CAMPAIGN.name}:</strong> Spend €150+ save 10%, €300+ save 15% ({ACTIVE_SEASONAL_CAMPAIGN.code}) + Free EU/UK shipping from €250.
+                  </>
+                )}
+              </span>
+            </div>
+            <LocaleLink
+              to="/deals"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:underline whitespace-nowrap"
+            >
+              View campaign terms
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </LocaleLink>
+          </div>
+        ) : null}
         {wholesaleConfig.enabled ? (
           <div className="mb-6 rounded-2xl border border-brand-200 bg-white px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-card">
             <div className="flex items-center gap-2.5 text-sm">
@@ -156,12 +191,12 @@ export default function Cart() {
             subtotal={summary.subtotal}
             retailSubtotal={summary.retailSubtotal}
             wholesaleSavings={summary.wholesaleSavings}
-            discount={discount}
-            discountPercent={discount}
+            discount={seasonalEval.promoDiscountPercent || discount}
+            discountPercent={seasonalEval.promoDiscountPercent || discount}
             promoAmount={promoAmount}
             promoNotice={promoNotice}
             total={getTotal(wholesaleConfig)}
-            promoCode={promoCode}
+            promoCode={seasonalEval.promoCodeApplied || promoCode}
             promoInput={promoInput}
             promoError={promoError}
             onPromoInputChange={setPromoInput}

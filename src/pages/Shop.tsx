@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Layers, Snowflake } from 'lucide-react';
+import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../shared/seasonalPromo';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { usePageSeo } from '../seo/SeoProvider';
 import { breadcrumbJsonLd, itemListJsonLd } from '../seo/structuredData';
@@ -214,6 +215,31 @@ export default function Shop() {
       <CatalogTrustBar />
 
       <Container className="py-10 md:py-12">
+        {isCampaignLive(ACTIVE_SEASONAL_CAMPAIGN) ? (
+          <div className="mb-4 rounded-2xl border border-brand-500/30 bg-navy-950 text-white px-4 py-3 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-card">
+            <div className="flex items-center gap-3">
+              <span className="h-9 w-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0">
+                <Snowflake className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-white">
+                  {ACTIVE_SEASONAL_CAMPAIGN.name}: Save 10% at €150+ · 15% at €300+
+                </p>
+                <p className="text-xs text-brand-200">
+                  Free EU &amp; UK shipping from €{ACTIVE_SEASONAL_CAMPAIGN.freeShippingEuEur} through Dec 31 · Code{' '}
+                  <code className="font-mono font-bold text-white">{ACTIVE_SEASONAL_CAMPAIGN.code}</code>
+                </p>
+              </div>
+            </div>
+            <LocaleLink
+              to="/deals"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-xs font-bold text-white whitespace-nowrap shrink-0 transition-colors"
+            >
+              Winter Deals
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </LocaleLink>
+          </div>
+        ) : null}
         {wholesaleConfig.enabled ? (
           <div className="mb-6 rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 via-white to-mist-50 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-card">
             <div className="flex items-center gap-3">

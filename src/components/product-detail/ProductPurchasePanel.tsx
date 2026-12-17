@@ -24,6 +24,7 @@ import { cn } from '../../lib/utils';
 import { WhatsappIcon } from '../icons/WhatsappIcon';
 import { buildWhatsAppLink } from '../../config/brand';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
+import { ProductPromoBox } from '../promo/ProductPromoBox';
 import type {
   LineTotalResult,
   NextTierResult,
@@ -421,6 +422,11 @@ export function ProductPurchasePanel({
           </div>
         </div>
       ) : null}
+
+      <ProductPromoBox
+        isOnSale={Boolean(compareWas != null && compareWas > currentPrice)}
+        isBulkEligible={Boolean(wholesaleEligible)}
+      />
 
       <div className="grid grid-cols-3 gap-2">
         {trustBadges.map(({ icon: Icon, label }) => (
