@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Tag, X, ShieldCheck, Truck } from 'lucide-react';
+import { AlertCircle, Tag, X, ShieldCheck, Truck } from 'lucide-react';
 import { Button, FormError, GlassPanel } from '../../design-system';
 import { accordionMotion } from '../../design-system/motion';
 import { formatCurrency, cn } from '../../lib/utils';
 import { PRIMARY_PROMO_CODE } from '../../lib/promoCodes';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
+import { MIN_ORDER_AMOUNT_EUR } from '../../../shared/checkoutPricing';
 
 type OrderSummaryPanelProps = {
   subtotal: number;
@@ -25,6 +26,7 @@ type OrderSummaryPanelProps = {
   onCheckout: () => void;
   checkoutLabel?: string;
   sticky?: boolean;
+  minimumOrderAmount?: number;
 };
 
 export function OrderSummaryPanel({
@@ -45,12 +47,15 @@ export function OrderSummaryPanel({
   onCheckout,
   checkoutLabel,
   sticky = true,
+  minimumOrderAmount = MIN_ORDER_AMOUNT_EUR,
 }: OrderSummaryPanelProps) {
   const { t } = useTranslation('checkout');
   const reduceMotion = useReducedMotion();
   const promoMotion = accordionMotion(Boolean(reduceMotion));
   const proceedLabel = checkoutLabel ?? t('cart.proceed');
   const discountAmount = promoAmount ?? (subtotal * discount) / 100;
+  const meetsMinimumOrder = total >= minimumOrderAmount;
+  const amountToMinimum = Math.max(0, Math.round((minimumOrderAmount - total) * 100) / 100);
 
   return (
     <GlassPanel
@@ -156,7 +161,21 @@ export function OrderSummaryPanel({
         </div>
       </dl>
 
-      <Button size="lg" fullWidth onClick={onCheckout}>
+      {!meetsMinimumOrder ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 flex items-start gap-2 text-xs font-semibold text-amber-900"
+        >
+          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden />
+          <span>
+            Minimum order amount is {formatCurrency(minimumOrderAmount)} (€100 / £100). Add{' '}
+            <span className="font-bold tabular-nums">{formatCurrency(amountToMinimum)}</span> more to proceed to checkout.
+          </span>
+        </div>
+      ) : null}
+
+      <Button size="lg" fullWidth onClick={onCheckout} disabled={!meetsMinimumOrder}>
         {proceedLabel}
       </Button>
 

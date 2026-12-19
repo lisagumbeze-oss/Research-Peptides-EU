@@ -1,11 +1,20 @@
 import {
   calculateOrderPricing,
-  BANK_TRANSFER_MIN_EUR,
+  getMinimumOrderCurrencySymbol,
   CRYPTO_PAYMENT_DISCOUNT_PERCENT,
 } from '../../shared/checkoutPricing.js';
 import type { CartItemLike, WholesaleProductLike } from '../../shared/wholesalePricing.js';
 import { fetchProductsByIds } from './supabaseProducts.js';
 import { getWholesaleConfig } from './wholesaleRepo.js';
+
+export class OrderValidationError extends Error {
+  readonly statusCode = 400;
+
+  constructor(message: string) {
+    super(message);
+    this.name = 'OrderValidationError';
+  }
+}
 
 export type ServerOrderItemSnapshot = {
   productId: string;
@@ -57,6 +66,7 @@ export async function recomputeOrderOnServer(params: {
   rawItems: unknown[];
   shippingAddress: Record<string, unknown>;
   promoCode?: string | null;
+  currency?: string | null;
 }): Promise<RecomputedOrderPricing> {
   if (!Array.isArray(params.rawItems) || params.rawItems.length === 0) {
     throw new Error('Order must contain at least one item.');
@@ -105,6 +115,10 @@ export async function recomputeOrderOnServer(params: {
         : undefined;
   const paymentMethod = String(shipping.payment_method || 'crypto').toLowerCase();
 
+  const effectiveCurrency = String(params.currency || wholesaleConfig.currency || 'EUR')
+    .trim()
+    .toUpperCase();
+
   const calc = calculateOrderPricing({
     items: normalizedItems,
     productsById,
@@ -113,12 +127,13 @@ export async function recomputeOrderOnServer(params: {
     shippingMethodId,
     promoCode: params.promoCode ?? (typeof shipping.promo_code === 'string' ? shipping.promo_code : null),
     paymentMethod,
+    currency: effectiveCurrency,
   });
 
-  const orderBeforePayment = calc.merchandiseNet + calc.shippingCost;
-  if (paymentMethod === 'bank' && orderBeforePayment < BANK_TRANSFER_MIN_EUR) {
-    throw new Error(
-      `Bank transfer requires a minimum order total of €${BANK_TRANSFER_MIN_EUR.toFixed(2)}.`,
+  if (!calc.meetsMinimumOrder) {
+    const sym = getMinimumOrderCurrencySymbol(effectiveCurrency);
+    throw new OrderValidationError(
+      `Minimum order amount is ${sym}${calc.minimumOrderAmount.toFixed(2)} (€100 / £100). Add ${sym}${calc.amountToMinimumOrder.toFixed(2)} more to place your order.`,
     );
   }
 
@@ -163,7 +178,7 @@ export async function recomputeOrderOnServer(params: {
       shipping_method: calc.shippingMethod.name,
       shipping_cost: calc.shippingCost,
       final_total: calc.finalTotal,
-      currency: wholesaleConfig.currency || 'EUR',
+      currency: effectiveCurrency,
       seasonal_promo: calc.seasonalPromo.snapshot,
     },
     shippingMethodName: calc.shippingMethod.name,

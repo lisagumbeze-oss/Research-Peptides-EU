@@ -5,6 +5,7 @@ import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
 import { ShoppingBag, Layers, ArrowRight, Sparkles } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { ACTIVE_SEASONAL_CAMPAIGN } from '../../shared/seasonalPromo';
+import { MIN_ORDER_AMOUNT_EUR } from '../../shared/checkoutPricing';
 import { useWholesaleStore } from '../store/useWholesaleStore';
 import { CartPageSkeleton } from '../components/Skeleton';
 import { Container, buttonClassName, Reveal } from '../design-system';
@@ -202,7 +203,10 @@ export default function Cart() {
             onPromoInputChange={setPromoInput}
             onApplyPromo={handleApplyPromo}
             onClearPromo={clearPromoCode}
-            onCheckout={() => navigate('/checkout')}
+            onCheckout={() => {
+              if (getTotal(wholesaleConfig) < MIN_ORDER_AMOUNT_EUR) return;
+              navigate('/checkout');
+            }}
           />
         </div>
       </Container>

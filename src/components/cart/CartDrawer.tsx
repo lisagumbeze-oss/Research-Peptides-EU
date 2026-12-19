@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { LocaleLink } from '../../i18n/LocaleLink';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ShoppingBag, X } from 'lucide-react';
+import { AlertCircle, ShoppingBag, X } from 'lucide-react';
 import { useCartStore } from '../../store/useCartStore';
 import { useWholesaleStore } from '../../store/useWholesaleStore';
 import { formatCurrency, cn } from '../../lib/utils';
@@ -10,7 +10,10 @@ import { overlayMotion, slideFromRightMotion } from '../../design-system/motion'
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { CartLineItem } from './CartLineItem';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
-import { getFreeShippingThresholdForCountry } from '../../../shared/checkoutPricing';
+import {
+  getFreeShippingThresholdForCountry,
+  MIN_ORDER_AMOUNT_EUR,
+} from '../../../shared/checkoutPricing';
 import { ACTIVE_SEASONAL_CAMPAIGN } from '../../../shared/seasonalPromo';
 
 export default function CartDrawer() {
@@ -36,6 +39,10 @@ export default function CartDrawer() {
   const subtotal = summary.subtotal;
   const progress = Math.min((subtotal / freeShippingThreshold) * 100, 100);
   const amountToFreeShipping = Math.max(freeShippingThreshold - subtotal, 0);
+  const cartTotal = getTotal(wholesaleConfig);
+  const meetsMinimumOrder = cartTotal >= MIN_ORDER_AMOUNT_EUR;
+  const amountToMinimum = Math.max(0, Math.round((MIN_ORDER_AMOUNT_EUR - cartTotal) * 100) / 100);
+  const minOrderProgress = Math.min((cartTotal / MIN_ORDER_AMOUNT_EUR) * 100, 100);
   const overlay = overlayMotion(Boolean(reduceMotion));
   const panel = slideFromRightMotion(Boolean(reduceMotion));
 
@@ -172,17 +179,52 @@ export default function CartDrawer() {
                 ) : null}
                 <div className="flex justify-between font-semibold text-navy-950">
                   <span>Subtotal</span>
-                  <span className="tabular-nums">{formatCurrency(getTotal(wholesaleConfig))}</span>
+                  <span className="tabular-nums">{formatCurrency(cartTotal)}</span>
                 </div>
                 <p className="text-xs text-steel-600">Shipping &amp; VAT calculated at checkout.</p>
+                {!meetsMinimumOrder ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2"
+                  >
+                    <div className="flex items-start gap-2 text-xs font-semibold text-amber-900">
+                      <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden />
+                      <span>
+                        Minimum order amount is {formatCurrency(MIN_ORDER_AMOUNT_EUR)} (€100 / £100). Add{' '}
+                        <span className="font-bold tabular-nums">{formatCurrency(amountToMinimum)}</span> more to checkout.
+                      </span>
+                    </div>
+                    <div className="w-full bg-amber-100 rounded-full h-1.5 overflow-hidden">
+                      <div
+                        className="h-1.5 bg-amber-500 rounded-full transition-all duration-300"
+                        style={{ width: `${minOrderProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                ) : null}
                 <CryptoDiscountNotice compact />
-                <LocaleLink
-                  to="/checkout"
-                  onClick={closeCart}
-                  className={buttonClassName({ fullWidth: true, size: 'lg' })}
-                >
-                  Checkout securely
-                </LocaleLink>
+                {meetsMinimumOrder ? (
+                  <LocaleLink
+                    to="/checkout"
+                    onClick={closeCart}
+                    className={buttonClassName({ fullWidth: true, size: 'lg' })}
+                  >
+                    Checkout securely
+                  </LocaleLink>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className={buttonClassName({
+                      fullWidth: true,
+                      size: 'lg',
+                      className: 'opacity-50 cursor-not-allowed',
+                    })}
+                  >
+                    Minimum order {formatCurrency(MIN_ORDER_AMOUNT_EUR)} required
+                  </button>
+                )}
                 <LocaleLink
                   to="/cart"
                   onClick={closeCart}

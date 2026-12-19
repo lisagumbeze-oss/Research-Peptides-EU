@@ -7,13 +7,17 @@ import { useAuthStore } from '../store/useAuthStore';
 import { useWholesaleStore } from '../store/useWholesaleStore';
 import { formatCurrency, DEFAULT_CURRENCY, cn } from '../lib/utils';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
-import { CheckCircle, Loader2, Truck, Package, Globe, Shield, Landmark, Wallet } from 'lucide-react';
+import { AlertCircle, CheckCircle, Loader2, Truck, Package, Globe, Shield, Landmark, Wallet } from 'lucide-react';
 import { isEuropeanCountry, EUROPEAN_COUNTRIES } from '../data/europeanCountries';
 import { postOrderCreatedEmail, postBtcPaymentDeclared } from '../lib/transactionalEmailApi';
 import { createOrder } from '../lib/ordersApi';
 import { CheckoutSkeleton } from '../components/Skeleton';
 import { PRIMARY_PROMO_CODE, isValidPromoCode, normalizePromoCode } from '../lib/promoCodes';
-import { calculateOrderPricing, getAvailableShippingMethods } from '../../shared/checkoutPricing';
+import {
+  calculateOrderPricing,
+  getAvailableShippingMethods,
+  MIN_ORDER_AMOUNT_EUR,
+} from '../../shared/checkoutPricing';
 import { findCachedProduct } from '../lib/catalogCache';
 import { Button, Container, FormError } from '../design-system';
 import { accordionMotion, scaleInVariants } from '../design-system/motion';
@@ -46,9 +50,6 @@ const SHIPPING_METHODS = {
     { id: 'intl_row', name: 'International', subtext: '5–14 business days', price: 29.84 },
   ],
 };
-
-/** Bank transfer is only offered once merchandise + shipping reaches this EUR amount. */
-const BANK_TRANSFER_MIN_EUR = 100;
 
 type PaymentMethodId = 'bank' | 'crypto';
 
@@ -179,13 +180,15 @@ export default function Checkout() {
   const subtotalValue = orderPricing.cart.subtotal;
   const wholesaleSavingsValue = orderPricing.cart.wholesaleSavings;
   const promoDiscountValue = orderPricing.promoDiscount;
-  const orderTotalBeforePayment = orderPricing.merchandiseNet + shippingCost;
   const cryptoDiscountValue = orderPricing.cryptoDiscount;
-  const bankTransferAvailable = orderTotalBeforePayment >= BANK_TRANSFER_MIN_EUR;
+  const meetsMinimumOrder = orderPricing.meetsMinimumOrder;
+  const amountToMinimumOrder = orderPricing.amountToMinimumOrder;
+  const bankTransferAvailable = meetsMinimumOrder;
   const availablePaymentMethods = ALL_PAYMENT_METHODS.filter(
     (method) => method.id === 'crypto' || (method.id === 'bank' && bankTransferAvailable),
   );
   const finalTotalValue = orderPricing.finalTotal;
+  const minOrderMessage = `Minimum order amount is ${formatCurrency(MIN_ORDER_AMOUNT_EUR)} (€100 / £100). Add ${formatCurrency(amountToMinimumOrder)} more to your cart to complete checkout.`;
 
   // If bank drops below the threshold (e.g. shipping/promo change), fall back to crypto.
   React.useEffect(() => {
@@ -248,8 +251,8 @@ export default function Checkout() {
     const errors: Record<string, string> = {};
     if (!paymentMethod) {
       errors.paymentMethod = 'Please select a payment method.';
-    } else if (paymentMethod === 'bank' && !bankTransferAvailable) {
-      errors.paymentMethod = `Bank transfer is only available for orders of ${formatCurrency(BANK_TRANSFER_MIN_EUR)} or more.`;
+    } else if (!meetsMinimumOrder) {
+      errors.paymentMethod = minOrderMessage;
     } else if (!availablePaymentMethods.some((m) => m.id === paymentMethod)) {
       errors.paymentMethod = 'Please select a payment method.';
     }
@@ -270,16 +273,28 @@ export default function Checkout() {
   };
 
   const handleContinueToPayment = () => {
+    if (!meetsMinimumOrder) {
+      setCheckoutMessage(minOrderMessage);
+      return;
+    }
     if (!validateShippingStep()) return;
     setStep(2);
   };
 
   const handleConfirmPaymentChoice = () => {
+    if (!meetsMinimumOrder) {
+      setCheckoutMessage(minOrderMessage);
+      return;
+    }
     if (!validatePaymentStep()) return;
     setStep(3);
   };
 
   const handleOrderSubmit = async () => {
+    if (!meetsMinimumOrder) {
+      setCheckoutMessage(minOrderMessage);
+      return;
+    }
     if (!validateShippingStep()) {
       setStep(1);
       return;
@@ -430,6 +445,25 @@ export default function Checkout() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-8">
+          {step < 4 && !meetsMinimumOrder ? (
+            <div
+              role="alert"
+              className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden />
+                <p className="text-sm font-semibold text-amber-900">{minOrderMessage}</p>
+              </div>
+              <div className="flex items-center gap-3 shrink-0 text-xs font-bold">
+                <LocaleLink to="/cart" className="text-amber-900 underline hover:text-amber-950 whitespace-nowrap">
+                  Edit cart
+                </LocaleLink>
+                <LocaleLink to="/shop" className="text-brand-700 underline hover:text-brand-800 whitespace-nowrap">
+                  Continue shopping
+                </LocaleLink>
+              </div>
+            </div>
+          ) : null}
           <div className="bg-white p-6 sm:p-10 rounded-3xl shadow-card border border-brand-100 min-h-[500px] overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
             {step === 1 && (
@@ -513,7 +547,7 @@ export default function Checkout() {
 
                 <CryptoDiscountNotice />
 
-                <Button type="button" size="lg" fullWidth onClick={handleContinueToPayment} className="h-auto py-5 text-lg">
+                <Button type="button" size="lg" fullWidth onClick={handleContinueToPayment} disabled={!meetsMinimumOrder} className="h-auto py-5 text-lg">
                   Continue to Payment
                 </Button>
               </div>
@@ -557,14 +591,12 @@ export default function Checkout() {
                     </button>
                   ))}
                 </div>
-                {!bankTransferAvailable && (
-                  <p className="text-xs font-semibold text-steel-600">
-                    Bank transfer becomes available for orders of {formatCurrency(BANK_TRANSFER_MIN_EUR)} or more.
-                  </p>
-                )}
+                <p className="text-xs font-semibold text-steel-600">
+                  Minimum order amount: {formatCurrency(MIN_ORDER_AMOUNT_EUR)} (€100 / £100) for all payment methods.
+                </p>
                 <FormError message={paymentErrors.paymentMethod} />
 
-                <Button type="button" size="lg" fullWidth onClick={handleConfirmPaymentChoice} className="h-auto py-5 text-lg">
+                <Button type="button" size="lg" fullWidth onClick={handleConfirmPaymentChoice} disabled={!meetsMinimumOrder} className="h-auto py-5 text-lg">
                   Confirm Payment Choice
                 </Button>
               </div>
@@ -636,7 +668,7 @@ export default function Checkout() {
                   size="lg"
                   fullWidth
                   onClick={handleOrderSubmit}
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !meetsMinimumOrder}
                   aria-busy={isSubmitting}
                   className="h-auto py-6 text-xl shadow-glow"
                 >

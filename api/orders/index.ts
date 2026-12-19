@@ -1,6 +1,6 @@
 import { insertOrder, listOrders } from '../_lib/neonOrders.js';
 import { getUserFromRequest, isAdminUser } from '../_lib/auth.js';
-import { recomputeOrderOnServer } from '../_lib/orderPricing.js';
+import { recomputeOrderOnServer, OrderValidationError } from '../_lib/orderPricing.js';
 import { ensureWholesaleTables } from '../_lib/wholesaleRepo.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -48,10 +48,12 @@ export default async function handler(req: any, res: any) {
           ? (body.shipping_address as Record<string, unknown>)
           : {};
 
+      const currency = typeof body.currency === 'string' ? body.currency : 'EUR';
       const recomputed = await recomputeOrderOnServer({
         rawItems: body.items,
         shippingAddress: shippingInput,
         promoCode: typeof body.promo_code === 'string' ? body.promo_code : null,
+        currency,
       });
 
       const canonicalShippingAddress = {
@@ -70,7 +72,7 @@ export default async function handler(req: any, res: any) {
         user_id: userId,
         items: recomputed.items,
         total_amount: recomputed.totalAmount,
-        currency: typeof body.currency === 'string' ? body.currency : 'EUR',
+        currency,
         status: typeof body.status === 'string' ? body.status : 'pending',
         shipping_address: canonicalShippingAddress,
         crypto_tx_hash: body.crypto_tx_hash || null,
@@ -80,6 +82,9 @@ export default async function handler(req: any, res: any) {
 
       return res.status(201).json({ success: true, order });
     } catch (error: unknown) {
+      if (error instanceof OrderValidationError) {
+        return res.status(error.statusCode).json({ success: false, error: error.message });
+      }
       console.error('orders POST:', error);
       const msg = error instanceof Error ? error.message : String(error);
       return res.status(500).json({ success: false, error: msg });

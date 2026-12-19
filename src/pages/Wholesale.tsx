@@ -314,7 +314,7 @@ export default function Wholesale() {
                   <p className="text-xs text-steel-600 mt-4">
                     {tier.discountPercent > 0
                       ? `Applied automatically on product pages, builder, and checkout.`
-                      : `Standard retail catalog pricing with no minimum order.`}
+                      : `Standard retail catalog pricing (no bulk unit MOQ; €100 minimum order total applies).`}
                   </p>
                 </div>
               );

@@ -37,7 +37,8 @@
     "blog:unpublish": "tsx scripts/auto-blog/unpublish.ts",
     "test:auto-blog": "tsx --test tests/autoBlogEngine.test.ts",
     "promo:creatives": "tsx scripts/generate-promo-creatives.ts",
-    "test:promo": "tsx --test tests/seasonalPromo.test.ts"
+    "test:promo": "tsx --test tests/seasonalPromo.test.ts",
+    "test:min-order": "tsx --test tests/minimumOrder.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

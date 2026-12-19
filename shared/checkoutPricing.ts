@@ -98,10 +98,23 @@ export const SHIPPING_METHODS = {
   ],
 } as const;
 
-export const BANK_TRANSFER_MIN_EUR = 100;
+export const MIN_ORDER_AMOUNT_EUR = 100;
+export const MIN_ORDER_AMOUNT_GBP = 100;
+export const MIN_ORDER_AMOUNT_CENTS = 10000;
+export const BANK_TRANSFER_MIN_EUR = MIN_ORDER_AMOUNT_EUR;
 export const CRYPTO_PAYMENT_DISCOUNT_PERCENT = 10;
 export const PRIMARY_PROMO_CODE = 'PEPTIDE10';
 export const PROMO_DISCOUNT_PERCENT = 10;
+
+export function getMinimumOrderAmount(currency?: string | null): number {
+  return String(currency || 'EUR').trim().toUpperCase() === 'GBP'
+    ? MIN_ORDER_AMOUNT_GBP
+    : MIN_ORDER_AMOUNT_EUR;
+}
+
+export function getMinimumOrderCurrencySymbol(currency?: string | null): string {
+  return String(currency || 'EUR').trim().toUpperCase() === 'GBP' ? '£' : '€';
+}
 
 export function normalizePromoCode(input: string): string {
   return normalizePromoCodeInput(input);
@@ -163,6 +176,11 @@ export type OrderPricingCalculation = {
   seasonalPromo: SeasonalPromoEvaluation;
   merchandiseNetCents: number;
   merchandiseNet: number;
+  minimumOrderAmount: number;
+  minimumOrderCents: number;
+  meetsMinimumOrder: boolean;
+  amountToMinimumOrderCents: number;
+  amountToMinimumOrder: number;
   cryptoDiscountCents: number;
   cryptoDiscount: number;
   finalTotalCents: number;
@@ -177,6 +195,7 @@ export function calculateOrderPricing(params: {
   shippingMethodId?: string | null;
   promoCode?: string | null;
   paymentMethod: 'crypto' | 'bank' | string;
+  currency?: string | null;
   now?: Date;
   seasonalCampaign?: SeasonalCampaignConfig;
 }): OrderPricingCalculation {
@@ -199,6 +218,15 @@ export function calculateOrderPricing(params: {
   const promoBlockedByBulk = seasonalPromo.promoBlockedByBulk;
 
   const merchandiseNetCents = Math.max(0, cart.subtotalCents - promoDiscountCents);
+
+  const effectiveCurrency = String(params.currency || config.currency || 'EUR')
+    .trim()
+    .toUpperCase();
+  const minimumOrderAmount = getMinimumOrderAmount(effectiveCurrency);
+  const minimumOrderCents = toCents(minimumOrderAmount);
+  const meetsMinimumOrder = merchandiseNetCents >= minimumOrderCents;
+  const amountToMinimumOrderCents = Math.max(0, minimumOrderCents - merchandiseNetCents);
+  const amountToMinimumOrder = fromCents(amountToMinimumOrderCents);
 
   const available = getAvailableShippingMethods(params.country, cart.subtotal, {
     now,
@@ -232,6 +260,11 @@ export function calculateOrderPricing(params: {
     seasonalPromo,
     merchandiseNetCents,
     merchandiseNet: fromCents(merchandiseNetCents),
+    minimumOrderAmount,
+    minimumOrderCents,
+    meetsMinimumOrder,
+    amountToMinimumOrderCents,
+    amountToMinimumOrder,
     cryptoDiscountCents,
     cryptoDiscount: fromCents(cryptoDiscountCents),
     finalTotalCents,
