@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-17T14:51:53.196Z",
+  "generatedAt": "2026-12-20T21:01:47.590Z",
   "timezone": "Europe/Amsterdam",
   "postsPerWeek": 3,
   "totalWeeks": 12,
   "entries": [
     {
       "week": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "topicId": "buy-research-peptides-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Buy Research Peptides: European Laboratory Procurement Guide",
@@ -33,7 +33,7 @@
         "/blog-images/buy-research-peptides-european-laboratory-procurement-guide/buy-research-peptides-european-laboratory-procurement-guide-figure-1.webp"
       ],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -43,7 +43,7 @@
     },
     {
       "week": 1,
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "topicId": "winter-cold-chain-peptide-dispatch-eu-2026",
       "topic": "leveraging winter ambient EU transit conditions, silica desiccation, and -20 °C intake verification alongside /deals seasonal dispatch thresholds",
       "workingTitle": "Winter Cold-Chain Dispatch: Year-End Peptide Stability in EU Labs",
@@ -62,7 +62,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -72,7 +72,7 @@
     },
     {
       "week": 1,
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "topicId": "peptide-wholesale-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs",
@@ -91,7 +91,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -101,7 +101,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "topicId": "peptide-wholesale-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Peptide Wholesale: European Laboratory Procurement Guide",
@@ -120,7 +120,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -130,7 +130,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-28",
+      "date": "2026-12-30",
       "topicId": "buy-research-peptides-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Buy Research Peptides Stability, COAs & Dilution",
@@ -149,7 +149,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -159,7 +159,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "topicId": "peptide-testing-uk-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs",
@@ -185,7 +185,7 @@
         "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-figure-1.webp"
       ],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -195,7 +195,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-01",
+      "date": "2027-01-04",
       "topicId": "q1-2027-european-peptide-procurement-checklist",
       "topic": "year-end grant allocation planning, RP-HPLC COA batch matching, and transitioning between seasonal tiers and unbounded wholesale tiers",
       "workingTitle": "Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist",
@@ -214,7 +214,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -224,7 +224,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-04",
+      "date": "2027-01-06",
       "topicId": "peptide-wholesale-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Peptide Wholesale Stability, COAs & Dilution",
@@ -250,7 +250,7 @@
         "/blog-images/how-labs-verify-peptide-wholesale-stability-coas-dilution/how-labs-verify-peptide-wholesale-stability-coas-dilution-figure-1.webp"
       ],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -260,7 +260,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-06",
+      "date": "2027-01-08",
       "topicId": "bacteriostatic-water-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Bacteriostatic Water Formats & Bulk Tiers Compared for EU Labs",
@@ -279,7 +279,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -289,7 +289,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-08",
+      "date": "2027-01-11",
       "topicId": "retatrutide-research-peptide-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Retatrutide Research Peptide: European Laboratory Procurement Guide",
@@ -308,7 +308,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -318,7 +318,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-11",
+      "date": "2027-01-13",
       "topicId": "peptide-testing-uk-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Peptide Testing Uk Stability, COAs & Dilution",
@@ -337,7 +337,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -347,7 +347,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-13",
+      "date": "2027-01-15",
       "topicId": "buy-research-peptides-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Buy Research Peptides Formats & Bulk Tiers Compared for EU Labs",
@@ -366,7 +366,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -376,7 +376,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-15",
+      "date": "2027-01-18",
       "topicId": "peptide-suppliers-uk-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Peptide Suppliers Uk: European Laboratory Procurement Guide",
@@ -395,7 +395,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -405,7 +405,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-18",
+      "date": "2027-01-20",
       "topicId": "bacteriostatic-water-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Bacteriostatic Water Stability, COAs & Dilution",
@@ -424,7 +424,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -434,7 +434,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-20",
+      "date": "2027-01-22",
       "topicId": "retatrutide-research-peptide-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Retatrutide Research Peptide Formats & Bulk Tiers Compared for EU Labs",
@@ -453,7 +453,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -463,7 +463,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-22",
+      "date": "2027-01-25",
       "topicId": "tirzepatide-research-peptide-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Tirzepatide Research Peptide: European Laboratory Procurement Guide",
@@ -482,7 +482,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -492,7 +492,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-25",
+      "date": "2027-01-27",
       "topicId": "retatrutide-research-peptide-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Retatrutide Research Peptide Stability, COAs & Dilution",
@@ -511,7 +511,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -521,7 +521,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-27",
+      "date": "2027-01-29",
       "topicId": "peptide-pens-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Peptide Pens Formats & Bulk Tiers Compared for EU Labs",
@@ -540,7 +540,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -550,7 +550,7 @@
     },
     {
       "week": 7,
-      "date": "2027-01-29",
+      "date": "2027-02-01",
       "topicId": "how-much-are-peptides-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "How Much Are Peptides: European Laboratory Procurement Guide",
@@ -569,7 +569,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -579,7 +579,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-01",
+      "date": "2027-02-03",
       "topicId": "peptide-pens-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Peptide Pens Stability, COAs & Dilution",
@@ -598,7 +598,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -608,7 +608,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-03",
+      "date": "2027-02-05",
       "topicId": "peptide-suppliers-uk-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Peptide Suppliers Uk Formats & Bulk Tiers Compared for EU Labs",
@@ -627,7 +627,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -637,7 +637,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-05",
+      "date": "2027-02-08",
       "topicId": "peptide-testing-uk-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Peptide Testing Uk: European Laboratory Procurement Guide",
@@ -656,7 +656,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -666,7 +666,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-08",
+      "date": "2027-02-10",
       "topicId": "peptide-suppliers-uk-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Peptide Suppliers Uk Stability, COAs & Dilution",
@@ -685,7 +685,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -695,7 +695,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-10",
+      "date": "2027-02-12",
       "topicId": "cjc-1295-ipamorelin-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Cjc 1295 Ipamorelin Formats & Bulk Tiers Compared for EU Labs",
@@ -714,7 +714,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -724,7 +724,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-12",
+      "date": "2027-02-15",
       "topicId": "bacteriostatic-water-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Bacteriostatic Water: European Laboratory Procurement Guide",
@@ -743,7 +743,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -753,7 +753,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-15",
+      "date": "2027-02-17",
       "topicId": "cjc-1295-ipamorelin-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Cjc 1295 Ipamorelin Stability, COAs & Dilution",
@@ -772,7 +772,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -782,7 +782,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-17",
+      "date": "2027-02-19",
       "topicId": "bpc-157-research-peptide-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Bpc-157 Research Peptide Formats & Bulk Tiers Compared for EU Labs",
@@ -801,7 +801,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -811,7 +811,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-19",
+      "date": "2027-02-22",
       "topicId": "peptide-pens-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Peptide Pens: European Laboratory Procurement Guide",
@@ -830,7 +830,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -840,7 +840,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-22",
+      "date": "2027-02-24",
       "topicId": "bpc-157-research-peptide-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Bpc-157 Research Peptide Stability, COAs & Dilution",
@@ -859,7 +859,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -869,7 +869,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-24",
+      "date": "2027-02-26",
       "topicId": "oral-peptides-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Oral Peptides Formats & Bulk Tiers Compared for EU Labs",
@@ -888,7 +888,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -898,7 +898,7 @@
     },
     {
       "week": 11,
-      "date": "2027-02-26",
+      "date": "2027-03-01",
       "topicId": "cjc-1295-ipamorelin-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Cjc 1295 Ipamorelin: European Laboratory Procurement Guide",
@@ -917,7 +917,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -927,7 +927,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-01",
+      "date": "2027-03-03",
       "topicId": "oral-peptides-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Oral Peptides Stability, COAs & Dilution",
@@ -946,7 +946,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -956,7 +956,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-03",
+      "date": "2027-03-05",
       "topicId": "tirzepatide-research-peptide-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Tirzepatide Research Peptide Formats & Bulk Tiers Compared for EU Labs",
@@ -975,7 +975,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -985,7 +985,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-05",
+      "date": "2027-03-08",
       "topicId": "bpc-157-research-peptide-buying-guide",
       "topic": "analytical purity specifications, EUR transparency, and Netherlands EU dispatch criteria",
       "workingTitle": "Bpc-157 Research Peptide: European Laboratory Procurement Guide",
@@ -1004,7 +1004,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -1014,7 +1014,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-08",
+      "date": "2027-03-10",
       "topicId": "tirzepatide-research-peptide-how-to-guide",
       "topic": "step-by-step HPLC chromatogram reading, ESI-MS checks, and reconstitution math",
       "workingTitle": "How Labs Verify Tirzepatide Research Peptide Stability, COAs & Dilution",
@@ -1033,7 +1033,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -1043,7 +1043,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-10",
+      "date": "2027-03-12",
       "topicId": "kpv-peptide-comparison",
       "topic": "lyophilized vials vs pen/capsule formats and 5%/10%/15% wholesale tier scaling",
       "workingTitle": "Kpv Peptide Formats & Bulk Tiers Compared for EU Labs",
@@ -1062,7 +1062,7 @@
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-17T14:51:53.196Z",
+      "updatedAt": "2026-12-20T21:01:47.590Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
