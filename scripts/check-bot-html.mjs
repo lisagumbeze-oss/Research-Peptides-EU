@@ -1,5 +1,5 @@
 /** Quick live vs local prerender presence check */
-const url = process.argv[2] || 'https://www.researchpeptide.eu/en';
+const url = process.argv[2] || 'https://researchpeptide.eu/en';
 
 const res = await fetch(url, { headers: { 'User-Agent': 'Googlebot' } });
 const t = await res.text();

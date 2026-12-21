@@ -75,7 +75,7 @@ export function injectReciprocalLink(
 async function pingIndexNow(urls: string[]): Promise<boolean> {
   const key = process.env.INDEXNOW_KEY;
   if (!key || urls.length === 0) return false;
-  const host = new URL(process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').host;
+  const host = new URL(process.env.VITE_SITE_URL || 'https://researchpeptide.eu').host;
   try {
     const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
@@ -146,7 +146,7 @@ export async function runPublish(options?: {
     const publishedSlugs: string[] = [];
     const skippedReasons: string[] = [];
     const indexNowUrls: string[] = [];
-    const siteOrigin = (process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(/\/+$/, '');
+    const siteOrigin = (process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(/\/+$/, '');
 
     for (const artifact of draftFiles.slice(0, config.maxPostsPerRun || 1)) {
       const { slug } = artifact.draft;

@@ -8,7 +8,7 @@
  * public/sitemap.xml — a static file there overrides the rewrite and can strand an
  * incomplete build-time sitemap (static pages only).
  *
- * Canonical host must match production redirects (apex → www) or Google Search Console
+ * Canonical host must match production redirects (www → apex) or Google Search Console
  * reports "Sitemap could not be read" / discovers 0 URLs.
  */
 import 'dotenv/config';
@@ -16,14 +16,14 @@ import fs from 'fs';
 import path from 'path';
 import { createClient } from '@supabase/supabase-js';
 
-/** Prefer www — production redirects researchpeptide.eu → www.researchpeptide.eu */
+/** Prefer apex — Vercel Production serves researchpeptide.eu and 301-redirects www → apex */
 function canonicalOrigin(raw: string): string {
   let origin = raw.replace(/\/+$/, '');
-  origin = origin.replace('://researchpeptide.eu', '://www.researchpeptide.eu');
+  origin = origin.replace('://www.researchpeptide.eu', '://researchpeptide.eu');
   return origin;
 }
 
-const SITE_ORIGIN = canonicalOrigin(process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu');
+const SITE_ORIGIN = canonicalOrigin(process.env.VITE_SITE_URL || 'https://researchpeptide.eu');
 
 /** Keep in sync with src/i18n/locales.ts supportedLocales */
 const LOCALES = [

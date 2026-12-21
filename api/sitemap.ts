@@ -68,13 +68,13 @@ function escapeXml(value: string) {
     .replace(/"/g, '&quot;');
 }
 
-/** Always www — matches production redirects and the GSC www property. */
+/** Always apex — matches Vercel Production domain (www redirects 301 → apex). */
 function siteOrigin(): string {
-  const raw = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(
+  const raw = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(
     /\/+$/,
     '',
   );
-  return raw.replace('://researchpeptide.eu', '://www.researchpeptide.eu');
+  return raw.replace('://www.researchpeptide.eu', '://researchpeptide.eu');
 }
 
 function loc(origin: string, locale: string, p: string) {

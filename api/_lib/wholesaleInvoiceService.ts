@@ -356,7 +356,7 @@ export function buildProformaInvoiceSnapshot(params: {
   const validUntil = new Date(now.getTime() + validityDays * 86400 * 1000);
   const validUntilIso = validUntil.toISOString();
   const locale = sanitizeSingleLine(params.locale || 'en', 10) || 'en';
-  const origin = String(params.siteOrigin || 'https://www.researchpeptide.eu').replace(/\/+$/, '');
+  const origin = String(params.siteOrigin || 'https://researchpeptide.eu').replace(/\/+$/, '');
   const resumeUrl = `${origin}/${locale}/wholesale?invoice=${encodeURIComponent(params.resumeToken)}#bulk-builder`;
 
   return {

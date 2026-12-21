@@ -21,8 +21,8 @@ import {
 } from '../shared/wholesalePricing.js';
 
 const SITE_ORIGIN = (() => {
-  let origin = (process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(/\/+$/, '');
-  origin = origin.replace('://researchpeptide.eu', '://www.researchpeptide.eu');
+  let origin = (process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(/\/+$/, '');
+  origin = origin.replace('://www.researchpeptide.eu', '://researchpeptide.eu');
   return origin;
 })();
 

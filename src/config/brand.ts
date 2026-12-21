@@ -8,7 +8,7 @@ export const SUPPORT_EMAIL =
   import.meta.env.VITE_SUPPORT_EMAIL || 'info@researchpeptide.eu';
 
 export const SITE_URL =
-  import.meta.env.VITE_SITE_URL || 'https://www.researchpeptide.eu';
+  import.meta.env.VITE_SITE_URL || 'https://researchpeptide.eu';
 
 /** Single-line NAP for footers and copy */
 export const HQ_LOCATION = 'Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands';
@@ -32,8 +32,8 @@ export function defaultOgImageUrl(origin = SITE_URL.replace(/\/+$/, '')): string
 
 export function siteOriginFromConfig(): string {
   return SITE_URL.replace(/\/+$/, '').replace(
-    '://researchpeptide.eu',
     '://www.researchpeptide.eu',
+    '://researchpeptide.eu',
   );
 }
 

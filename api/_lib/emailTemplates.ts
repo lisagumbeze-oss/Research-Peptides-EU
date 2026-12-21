@@ -27,10 +27,10 @@ function paymentMethodLabel(method: string | undefined) {
 function cryptoQrUrl(qrSrc: string | undefined) {
   if (!qrSrc) return '';
   if (/^https?:\/\//i.test(qrSrc)) return qrSrc;
-  const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(
+  const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(
     /\/+$/,
     '',
-  );
+  ).replace('://www.researchpeptide.eu', '://researchpeptide.eu');
   return `${siteUrl}${qrSrc.startsWith('/') ? qrSrc : `/${qrSrc}`}`;
 }
 
@@ -90,10 +90,10 @@ function renderBtcPaymentInstructions(payload: {
 function renderBrandLayout(params: { title: string; preheader: string; bodyHtml: string }) {
   const brandName = process.env.EMAIL_BRAND_NAME || 'Research Peptides EU';
   const supportAddress = process.env.EMAIL_SUPPORT_ADDRESS || 'info@researchpeptide.eu';
-  const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.researchpeptide.eu').replace(
+  const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(
     /\/+$/,
     '',
-  );
+  ).replace('://www.researchpeptide.eu', '://researchpeptide.eu');
   const logoUrl = `${siteUrl}/brand_logo.png`;
 
   return `<!doctype html>

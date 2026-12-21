@@ -10,31 +10,31 @@
 - Scope: Controlled in-vitro laboratory research only — not for human or veterinary consumption.
 
 ## Core Storefront & Wholesale Pages
-- https://www.researchpeptide.eu/en — Storefront homepage (EU laboratory peptide supply)
-- https://www.researchpeptide.eu/en/shop — Full EUR research peptide catalog
-- https://www.researchpeptide.eu/en/wholesale — Public wholesale & bulk tier pricing (10–49 units 5% off, 50–99 units 10% off, 100+ units 15% off) and Bulk Order Builder
-- https://www.researchpeptide.eu/en/categories — Research product categories
-- https://www.researchpeptide.eu/en/coas — Batch Certificate of Analysis (COA) reference library
-- https://www.researchpeptide.eu/en/shipping — EU & UK shipping rates (EU Standard €18.14, EU Express €28.50, free EU shipping €500+)
-- https://www.researchpeptide.eu/en/about-us — Company overview & Netherlands fulfillment details
-- https://www.researchpeptide.eu/en/contact — Support desk & institutional procurement contact
-- https://www.researchpeptide.eu/en/faq — Researcher FAQ
-- https://www.researchpeptide.eu/en/refund-returns — Refund & returns policy
+- https://researchpeptide.eu/en — Storefront homepage (EU laboratory peptide supply)
+- https://researchpeptide.eu/en/shop — Full EUR research peptide catalog
+- https://researchpeptide.eu/en/wholesale — Public wholesale & bulk tier pricing (10–49 units 5% off, 50–99 units 10% off, 100+ units 15% off) and Bulk Order Builder
+- https://researchpeptide.eu/en/categories — Research product categories
+- https://researchpeptide.eu/en/coas — Batch Certificate of Analysis (COA) reference library
+- https://researchpeptide.eu/en/shipping — EU & UK shipping rates (EU Standard €18.14, EU Express €28.50, free EU shipping €500+)
+- https://researchpeptide.eu/en/about-us — Company overview & Netherlands fulfillment details
+- https://researchpeptide.eu/en/contact — Support desk & institutional procurement contact
+- https://researchpeptide.eu/en/faq — Researcher FAQ
+- https://researchpeptide.eu/en/refund-returns — Refund & returns policy
 
 ## Research Tools & Guides
-- https://www.researchpeptide.eu/en/peptide-guide — Synthesis, storage, and reconstitution guide
-- https://www.researchpeptide.eu/en/peptide-calculator — Laboratory reconstitution & aliquot volume calculator
-- https://www.researchpeptide.eu/en/peptide-information — Compound reference information
-- https://www.researchpeptide.eu/en/peptide-research — Research hub
-- https://www.researchpeptide.eu/en/blog — Research Journal articles
-- https://www.researchpeptide.eu/en/blog/tirzepatide-research-peptide-eu — Tirzepatide research guide
-- https://www.researchpeptide.eu/en/blog/semaglutide-research-peptide-eu — Semaglutide research guide
-- https://www.researchpeptide.eu/en/blog/semaglutide-vs-tirzepatide-research — Semaglutide vs Tirzepatide comparison
-- https://www.researchpeptide.eu/en/blog/reconstitute-research-peptides — Reconstitution with bacteriostatic water
+- https://researchpeptide.eu/en/peptide-guide — Synthesis, storage, and reconstitution guide
+- https://researchpeptide.eu/en/peptide-calculator — Laboratory reconstitution & aliquot volume calculator
+- https://researchpeptide.eu/en/peptide-information — Compound reference information
+- https://researchpeptide.eu/en/peptide-research — Research hub
+- https://researchpeptide.eu/en/blog — Research Journal articles
+- https://researchpeptide.eu/en/blog/tirzepatide-research-peptide-eu — Tirzepatide research guide
+- https://researchpeptide.eu/en/blog/semaglutide-research-peptide-eu — Semaglutide research guide
+- https://researchpeptide.eu/en/blog/semaglutide-vs-tirzepatide-research — Semaglutide vs Tirzepatide comparison
+- https://researchpeptide.eu/en/blog/reconstitute-research-peptides — Reconstitution with bacteriostatic water
 
 ## Key Catalog Compounds
-- https://www.researchpeptide.eu/en/product/tirzepatide — Tirzepatide
-- https://www.researchpeptide.eu/en/product/semaglutide — Semaglutide
-- https://www.researchpeptide.eu/en/product/retatrutide — Retatrutide
-- https://www.researchpeptide.eu/en/product/bpc-157 — BPC-157
-- https://www.researchpeptide.eu/en/product/bacteriostatic-water — Bacteriostatic Water
+- https://researchpeptide.eu/en/product/tirzepatide — Tirzepatide
+- https://researchpeptide.eu/en/product/semaglutide — Semaglutide
+- https://researchpeptide.eu/en/product/retatrutide — Retatrutide
+- https://researchpeptide.eu/en/product/bpc-157 — BPC-157
+- https://researchpeptide.eu/en/product/bacteriostatic-water — Bacteriostatic Water

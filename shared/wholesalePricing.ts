@@ -160,7 +160,7 @@ export const DEFAULT_WHOLESALE_INVOICE_SETTINGS: WholesaleInvoiceSettings = {
   address: 'Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands',
   email: 'info@researchpeptide.eu',
   phone: '',
-  website: 'https://www.researchpeptide.eu',
+  website: 'https://researchpeptide.eu',
   taxId: '',
   bankInstructions: '',
   numberPrefix: 'PI',
@@ -178,7 +178,7 @@ export const DEFAULT_WHOLESALE_INVOICE_SETTINGS: WholesaleInvoiceSettings = {
   termsText:
     'This document is a Proforma Invoice (price quotation and order summary), not a receipt or tax invoice. Prices remain indicative until payment is received and are subject to live stock verification and the EUR/GBP €100 / £100 minimum order requirement. Accepted payment methods: Cryptocurrency (-10% merchandise discount) or Bank Transfer. All products are strictly for in-vitro laboratory research use only.',
   footerText:
-    'Research Peptides EU · Vivaldistraat 19, 5283 KP Boxtel, Netherlands · info@researchpeptide.eu · https://www.researchpeptide.eu',
+    'Research Peptides EU · Vivaldistraat 19, 5283 KP Boxtel, Netherlands · info@researchpeptide.eu · https://researchpeptide.eu',
 };
 
 export const DEFAULT_WHOLESALE_CONFIG: WholesaleConfig = {

@@ -41,4 +41,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.researchpeptide.eu/sitemap.xml
+Sitemap: https://researchpeptide.eu/sitemap.xml

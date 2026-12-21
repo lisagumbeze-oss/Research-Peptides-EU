@@ -49,7 +49,7 @@ function sha256Short(input: string): string {
 function resolveSiteOrigin(req: any): string {
   const envUrl = process.env.VITE_SITE_URL || process.env.SITE_URL;
   if (envUrl) return envUrl.replace(/\/+$/, '');
-  const host = String(req?.headers?.host || 'www.researchpeptide.eu');
+  const host = String(req?.headers?.host || 'researchpeptide.eu');
   const proto = host.startsWith('localhost') ? 'http' : 'https';
   return `${proto}://${host}`;
 }
