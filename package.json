@@ -39,7 +39,11 @@
     "promo:creatives": "tsx scripts/generate-promo-creatives.ts",
     "test:promo": "tsx --test tests/seasonalPromo.test.ts",
     "test:min-order": "tsx --test tests/minimumOrder.test.ts",
-    "test:invoices": "tsx --test tests/wholesaleInvoices.test.ts"
+    "test:invoices": "tsx --test tests/wholesaleInvoices.test.ts",
+    "prices:preview": "tsx scripts/price-cut/preview.ts",
+    "prices:apply": "tsx scripts/price-cut/apply.ts",
+    "prices:rollback": "tsx scripts/price-cut/rollback.ts",
+    "test:price-cut": "tsx --test tests/priceCutEngine.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

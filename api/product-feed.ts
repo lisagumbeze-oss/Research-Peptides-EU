@@ -42,7 +42,34 @@ function siteOriginFromRequest(req: any): string {
   return 'https://researchpeptide.eu';
 }
 
+/** Supabase is the canonical catalog (same source as storefront + JSON-LD), so feed prices never drift. */
+async function fetchProductsFromSupabase(): Promise<ProductRow[] | null> {
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  const qs = new URLSearchParams({
+    select: 'id,slug,title,description,price,images,categories,inventory,created_at',
+    order: 'created_at.desc.nullslast',
+    limit: '1000',
+  });
+  const res = await fetch(`${url}/rest/v1/products?${qs.toString()}`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' },
+  });
+  if (!res.ok) return null;
+  const rows = (await res.json()) as ProductRow[];
+  return rows.map((r) => ({ ...r, id: String(r.id) }));
+}
+
 async function fetchProducts(): Promise<ProductRow[]> {
+  try {
+    const sb = await fetchProductsFromSupabase();
+    if (sb && sb.length > 0) return sb;
+  } catch (err) {
+    console.warn('product-feed: Supabase fetch failed, falling back to Neon:', err);
+  }
   const { getNeonSql } = await import('./_lib/neonSql.js');
   const sql = getNeonSql();
   const rows = await sql`

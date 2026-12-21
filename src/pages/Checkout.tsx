@@ -161,7 +161,7 @@ export default function Checkout() {
         compare_at_price: item.compare_at_price ?? cached?.compare_at_price ?? null,
         inventory: item.inventory ?? cached?.inventory ?? null,
         categories: item.categories ?? cached?.categories ?? null,
-        variants: item.variants ?? cached?.variants ?? null,
+        variants: cached?.variants ?? item.variants ?? null,
       };
     }
     return map;
@@ -188,6 +188,12 @@ export default function Checkout() {
     (method) => method.id === 'crypto' || (method.id === 'bank' && bankTransferAvailable),
   );
   const finalTotalValue = orderPricing.finalTotal;
+  const catalogPricesUpdated = orderPricing.cart.lines.some((line, idx) => {
+    const stored = items[idx];
+    if (!stored) return false;
+    const storedRetail = stored.retailPrice ?? (line.isBulkApplied ? null : stored.price);
+    return storedRetail != null && Math.abs(Number(storedRetail) - line.retailUnitPrice) >= 0.01;
+  });
   const minOrderMessage = `Minimum order amount is ${formatCurrency(MIN_ORDER_AMOUNT_EUR)} (€100 / £100). Add ${formatCurrency(amountToMinimumOrder)} more to your cart to complete checkout.`;
 
   // If bank drops below the threshold (e.g. shipping/promo change), fall back to crypto.
@@ -445,6 +451,14 @@ export default function Checkout() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-8">
+          {step < 4 && catalogPricesUpdated ? (
+            <div
+              role="status"
+              className="rounded-2xl border border-brand-200 bg-brand-50/80 px-4 py-3 text-sm font-semibold text-navy-950"
+            >
+              Prices were updated since you added items to your cart — your order summary reflects our current prices.
+            </div>
+          ) : null}
           {step < 4 && !meetsMinimumOrder ? (
             <div
               role="alert"
