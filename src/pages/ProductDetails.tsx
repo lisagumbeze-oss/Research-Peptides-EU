@@ -37,6 +37,7 @@ import {
   isProductWholesaleEligible,
 } from '../../shared/wholesalePricing';
 import { trackWholesaleEvent } from '../lib/analytics';
+import { getPrerenderHeadingFallback } from '../lib/prerenderHeading';
 
 export default function ProductDetails() {
   const { t, i18n } = useTranslation('product');
@@ -270,6 +271,9 @@ export default function ProductDetails() {
   if (loading) {
     return (
       <Container className="py-12">
+        <h1 className="text-h2 font-display font-bold text-navy-950 mb-6">
+          {getPrerenderHeadingFallback(slug || id)}
+        </h1>
         <DetailedProductSkeleton />
       </Container>
     );

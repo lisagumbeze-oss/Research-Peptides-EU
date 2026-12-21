@@ -6,8 +6,10 @@ import './index.css';
 
 import { HelmetProvider } from 'react-helmet-async';
 import { installStaleChunkRecovery } from './components/RouteChunkErrorBoundary';
+import { capturePrerenderHeading } from './lib/prerenderHeading';
 
 installStaleChunkRecovery();
+capturePrerenderHeading();
 
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';

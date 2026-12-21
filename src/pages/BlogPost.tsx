@@ -33,6 +33,7 @@ import { stripLocaleFromPath } from '../i18n/routing';
 import { BRAND_NAME } from '../config/brand';
 import logo from '../assets/brandLogo';
 import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../shared/seasonalPromo';
+import { getPrerenderHeadingFallback } from '../lib/prerenderHeading';
 
 const AUTHOR_NAME = `${BRAND_NAME} Editorial Board`;
 
@@ -165,7 +166,7 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 animate-pulse">
             <div className="space-y-6">
               <div className="h-4 w-40 bg-brand-100 rounded-full" />
-              <div className="h-16 bg-brand-100 rounded-2xl w-full" />
+              <h1 className="text-navy-950">{getPrerenderHeadingFallback(idOrSlug)}</h1>
               <div className="h-72 bg-brand-100 rounded-3xl w-full" />
               <div className="space-y-3">
                 <div className="h-4 bg-brand-100 rounded w-full" />
