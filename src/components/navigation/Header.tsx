@@ -14,7 +14,7 @@ import { cn } from '../../lib/utils';
 import { trackWholesaleEvent } from '../../lib/analytics';
 import { ACTIVE_SEASONAL_CAMPAIGN, isCampaignLive } from '../../../shared/seasonalPromo';
 import LanguageSwitcher from './LanguageSwitcher';
-import MegaMenu from './MegaMenu';
+import NavDropdown from './MegaMenu';
 import AccountMenu from './AccountMenu';
 import { HamburgerIcon } from './HamburgerIcon';
 
@@ -108,6 +108,7 @@ export default function Header({
                     key={item.labelKey}
                     className="relative"
                     onMouseEnter={() => setActiveMega(item.megaMenu)}
+                    onMouseLeave={() => setActiveMega(null)}
                   >
                     <button
                       type="button"
@@ -118,11 +119,16 @@ export default function Header({
                           : 'text-steel-600 hover:text-brand-600 hover:bg-brand-50/60',
                       )}
                       aria-expanded={open}
-                      aria-controls="mega-menu-panel"
+                      aria-controls={`nav-dropdown-${item.megaMenu}`}
                       onClick={() => setActiveMega(open ? null : item.megaMenu)}
                     >
                       {tNav(item.labelKey)}
                     </button>
+                    <NavDropdown
+                      menu={item.megaMenu}
+                      open={open}
+                      onClose={() => setActiveMega(null)}
+                    />
                   </div>
                 );
               }
@@ -239,7 +245,6 @@ export default function Header({
         </div>
       </div>
 
-      <MegaMenu activeMenu={activeMega} onClose={() => setActiveMega(null)} />
     </header>
   );
 }
