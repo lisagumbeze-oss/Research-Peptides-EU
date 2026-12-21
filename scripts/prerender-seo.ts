@@ -118,7 +118,7 @@ const PAGE_META: Record<
       es: 'Pedidos al por Mayor y Granel',
     },
     blurb: {
-      en: 'Peptide wholesale and bulk research peptides from Research Peptides EU. Save up to 15% on tested peptides starting at 10 units, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.',
+      en: 'Peptide wholesale and bulk research peptides from Research Peptides EU. Save up to 30% on tested peptides starting at 6 units, EUR pricing, Netherlands dispatch, and custom 500+ unit quotes.',
       nl: 'Bespaar tot 15% op bulk research peptiden bij Research Peptides EU. Transparante staffelprijzen vanaf 10 stuks, EUR-prijzen en verzending vanuit Nederland.',
       de: 'Sparen Sie bis zu 15% bei Großbestellungen von Forschungspeptiden. Transparente Mengenrabatte ab 10 Einheiten, EUR-Preise und Versand aus den Niederlanden.',
       fr: 'Économisez jusqu’à 15% sur vos commandes en gros de peptides de recherche. Paliers publics dès 10 unités, tarifs EUR et expédition depuis les Pays-Bas.',

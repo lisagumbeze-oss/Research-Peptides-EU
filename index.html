@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <script>
+      document.documentElement.classList.add('rp-js');
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -32,6 +33,23 @@
         background-color: #F8FAFC;
         color: #0A0F1E;
         margin: 0;
+      }
+      /* Prevent flash of unstyled prerendered SEO markup while JS boots; stays visible without JS and reveals after 4s on slow/failed JS */
+      html.rp-js [data-rp-prerender="1"] {
+        opacity: 0;
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        animation: rp-prerender-fallback 0s linear 4s forwards;
+      }
+      @keyframes rp-prerender-fallback {
+        to {
+          opacity: 1;
+          pointer-events: auto;
+          position: static;
+          overflow: visible;
+        }
       }
     </style>
 
