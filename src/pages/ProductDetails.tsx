@@ -13,6 +13,7 @@ import { productPath } from '../lib/productUrl';
 import { Container, Reveal } from '../design-system';
 import { ProductGallery } from '../components/product-detail/ProductGallery';
 import { ProductPurchasePanel } from '../components/product-detail/ProductPurchasePanel';
+import { ProductWholesaleTiers } from '../components/product-detail/ProductWholesaleTiers';
 import { ProductDescriptionCards } from '../components/product-detail/ProductDescriptionCards';
 import { ProductRecommendations } from '../components/product-detail/ProductRecommendations';
 import { ProductBuyerQuestions } from '../components/product-detail/ProductBuyerQuestions';
@@ -291,14 +292,26 @@ export default function ProductDetails() {
     <div className="bg-mist-50 min-h-screen">
       <Container className="py-10 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 mb-16">
-          <ProductGallery
-            productId={String(product.id)}
-            title={displayTitle}
-            images={images}
-            activeIndex={activeImage}
-            onSelectImage={setActiveImage}
-            lowStock={Number(product.inventory) < 50}
-          />
+          <div className="space-y-6">
+            <ProductGallery
+              productId={String(product.id)}
+              title={displayTitle}
+              images={images}
+              activeIndex={activeImage}
+              onSelectImage={setActiveImage}
+              lowStock={Number(product.inventory) < 50}
+            />
+            {wholesaleEligible && tiers.length > 0 ? (
+              <ProductWholesaleTiers
+                quantity={quantity}
+                onQuantityChange={setQuantity}
+                tiers={tiers}
+                linePricing={linePricing}
+                nextTier={nextTier}
+                basePrice={currentNum}
+              />
+            ) : null}
+          </div>
 
           <ProductPurchasePanel
             title={displayTitle}
@@ -319,9 +332,7 @@ export default function ProductDetails() {
             onToggleShare={() => setShowShare((s) => !s)}
             onCopyLink={copyLink}
             wholesaleEligible={wholesaleEligible}
-            tiers={tiers}
             linePricing={linePricing}
-            nextTier={nextTier}
           />
         </div>
 
