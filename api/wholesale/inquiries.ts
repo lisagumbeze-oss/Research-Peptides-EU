@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { requireAdmin } from '../_lib/auth.js';
 import { safeHtml } from '../_lib/safeHtml.js';
 import { sendTransactionalEmail } from '../_lib/resendSend.js';
+import { handleWholesaleInvoices } from '../_lib/wholesaleInvoicesHandler.js';
 import {
   countRecentInquiriesByIpHash,
   getWholesaleConfig,
@@ -31,6 +32,9 @@ function sanitizeText(val: unknown, maxLen: number): string {
 }
 
 export default async function handler(req: any, res: any) {
+  if (req.query?.scope === 'invoices') {
+    return handleWholesaleInvoices(req, res);
+  }
   if (req.method === 'GET') {
     try {
       await requireAdmin(req);

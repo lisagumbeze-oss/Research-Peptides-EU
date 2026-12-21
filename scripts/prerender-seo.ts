@@ -1059,7 +1059,15 @@ async function main() {
               name: 'How are European bulk peptide orders shipped and paid?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Orders dispatch from Boxtel, Netherlands across Europe with free EU shipping over €500, and support Cryptocurrency (-10% extra discount) or Bank Transfer (€100+).',
+                text: 'Orders dispatch from Boxtel, Netherlands across Europe with free EU/UK shipping on Bulk 3+ (25+ units) or qualifying orders, and support Cryptocurrency (-10% extra discount) or Bank Transfer (€100+).',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Can I get an invoice before I pay?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Select your products and quantities in the Bulk Order Builder, then click "Download your invoice" for a server-validated Proforma Invoice PDF or "Send invoice by email" to receive it with a Resume Order link.',
               },
             },
           ],
@@ -1104,10 +1112,12 @@ async function main() {
           <section>
             <h2>Public Quantity Tier Discounts</h2>
             <ul>
-              <li>Retail (1–9 units): Standard EUR catalog pricing</li>
-              <li>Bulk 1 (10–49 units): 5% automatic discount</li>
-              <li>Bulk 2 (50–99 units): 10% automatic discount</li>
-              <li>Bulk 3 (100+ units): 15% automatic discount</li>
+              <li>Retail (1–5 units): Standard EUR catalog pricing</li>
+              <li>Bulk 1 (6–11 units): 10% automatic discount</li>
+              <li>Bulk 2 (12–24 units): 15% automatic discount (Most popular)</li>
+              <li>Bulk 3 (25–49 units): 20% automatic discount + Free EU/UK shipping</li>
+              <li>Bulk 4 (50–99 units): 25% automatic discount + Free EU/UK shipping</li>
+              <li>Bulk 5 (100+ units): 30% automatic discount (Best value) + Free EU/UK shipping</li>
             </ul>
             <h2>European Laboratory Bulk Supply</h2>
             <p>${escapeHtml(BRAND)} supplies European laboratories, university departments, and analytical facilities with third-party tested peptides, SARMs, and reconstitution water in EUR from our Netherlands hub. Browse <a href="${escapeAttr(localePath(locale, '/shop'))}">the full catalog</a>, <a href="${escapeAttr(localePath(locale, '/coas'))}">COA library</a>, and <a href="${escapeAttr(localePath(locale, '/shipping'))}">EU shipping options</a>.</p>

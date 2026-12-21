@@ -145,11 +145,28 @@ export default function Cart() {
                   <>
                     Wholesale tiers active — you are saving{' '}
                     <strong className="text-success">€{summary.wholesaleSavings.toFixed(2)}</strong> on this order.
+                    {summary.nextCartTier ? (
+                      <>
+                        {' '}Add <strong>{summary.nextCartTier.unitsNeeded}</strong> more{' '}
+                        {summary.nextCartTier.unitsNeeded === 1 ? 'unit' : 'units'} to unlock{' '}
+                        <strong>{summary.nextCartTier.discountPercent}% off</strong> ({summary.nextCartTier.tierLabel}).
+                      </>
+                    ) : null}
                   </>
                 ) : (
                   <>
-                    Reach {wholesaleConfig.globalMoq}+ units per compound to unlock automatic bulk discounts up to{' '}
-                    {Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent))}%.
+                    {summary.nextCartTier ? (
+                      <>
+                        Add <strong>{summary.nextCartTier.unitsNeeded}</strong> more{' '}
+                        {summary.nextCartTier.unitsNeeded === 1 ? 'unit' : 'units'} to reach{' '}
+                        <strong>{summary.nextCartTier.tierLabel} ({summary.nextCartTier.discountPercent}% off)</strong>.
+                      </>
+                    ) : (
+                      <>
+                        Reach {wholesaleConfig.globalMoq}+ units to unlock automatic bulk discounts up to{' '}
+                        {Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent))}%.
+                      </>
+                    )}
                   </>
                 )}
               </span>

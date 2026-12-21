@@ -27,6 +27,7 @@ export async function sendTransactionalEmail(params: {
   html: string;
   text: string;
   replyTo?: string;
+  attachments?: Array<{ filename: string; content: string; contentType?: string }>;
 }): Promise<TransactionalSendResult> {
   const dryRun = String(process.env.EMAIL_DRY_RUN || 'false').toLowerCase() === 'true';
   const apiKey = process.env.RESEND_API_KEY;
@@ -58,6 +59,14 @@ export async function sendTransactionalEmail(params: {
 
   if (params.replyTo) {
     payload.reply_to = params.replyTo;
+  }
+
+  if (Array.isArray(params.attachments) && params.attachments.length > 0) {
+    payload.attachments = params.attachments.map((att) => ({
+      filename: att.filename,
+      content: att.content,
+      content_type: att.contentType || 'application/pdf',
+    }));
   }
 
   const response = await fetch(`${RESEND_BASE()}/emails`, {

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  AlertTriangle,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
@@ -26,7 +28,8 @@ import type { LocaleCode } from '../i18n/locales';
 import { useWholesaleStore } from '../store/useWholesaleStore';
 import { useToastStore } from '../store/useToastStore';
 import { trackWholesaleEvent } from '../lib/analytics';
-import { cn } from '../lib/utils';
+import { cn, formatCurrency } from '../lib/utils';
+import type { RestoredInvoiceItem } from '../components/wholesale/BulkOrderBuilder';
 
 const BulkOrderBuilder = lazy(() => import('../components/wholesale/BulkOrderBuilder'));
 
@@ -35,6 +38,16 @@ export default function Wholesale() {
   const locale = i18n.language as LocaleCode;
   const wholesaleConfig = useWholesaleStore((s) => s.config);
   const addToast = useToastStore((s) => s.addToast);
+  const [searchParams] = useSearchParams();
+  const invoiceToken = searchParams.get('invoice') || '';
+
+  const [restoredItems, setRestoredItems] = useState<RestoredInvoiceItem[] | null>(null);
+  const [resumeBanner, setResumeBanner] = useState<{
+    type: 'success' | 'warning' | 'error';
+    invoiceNumber?: string;
+    message: string;
+    notices?: string[];
+  } | null>(null);
 
   const cached = peekCatalog();
   const readyCatalog = cached?.complete ? cached : null;
@@ -60,6 +73,54 @@ export default function Wholesale() {
   useEffect(() => {
     trackWholesaleEvent('wholesale_page_view', { locale });
   }, [locale]);
+
+  // Restore saved proforma invoice selection from ?invoice={token}
+  useEffect(() => {
+    if (!invoiceToken) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/wholesale/invoices?action=resume&token=${encodeURIComponent(invoiceToken)}`,
+          { headers: { Accept: 'application/json' } },
+        );
+        const json = await res.json();
+        if (cancelled) return;
+        if (!res.ok || !json.success) {
+          setResumeBanner({
+            type: 'error',
+            message: json?.error || 'This invoice link is invalid or has expired.',
+          });
+          return;
+        }
+        setRestoredItems(json.items || []);
+        setResumeBanner({
+          type: json.priceChanged || (json.notices && json.notices.length > 0) ? 'warning' : 'success',
+          invoiceNumber: json.invoiceNumber,
+          message:
+            json.priceChanged || (json.notices && json.notices.length > 0)
+              ? `Restored proforma invoice ${json.invoiceNumber} — live prices or availability have updated since creation.`
+              : `Restored proforma invoice ${json.invoiceNumber} in the bulk order builder below.`,
+          notices: Array.isArray(json.notices) ? json.notices : [],
+        });
+        trackWholesaleEvent('invoice_resume', {
+          invoice_number: json.invoiceNumber,
+          line_count: Array.isArray(json.items) ? json.items.length : 0,
+          price_changed: Boolean(json.priceChanged),
+        });
+      } catch {
+        if (!cancelled) {
+          setResumeBanner({
+            type: 'error',
+            message: 'Unable to load that invoice link right now. Please try again.',
+          });
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [invoiceToken]);
 
   useEffect(() => {
     if (readyCatalog) return;
@@ -89,9 +150,19 @@ export default function Wholesale() {
   }, [readyCatalog]);
 
   const maxDiscount = useMemo(
-    () => Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent), 15),
+    () => Math.max(...wholesaleConfig.defaultTiers.map((t) => t.discountPercent), 30),
     [wholesaleConfig.defaultTiers],
   );
+
+  // Use real catalog median price for honest example unit price & money saved on tier cards
+  const medianCatalogPrice = useMemo(() => {
+    const prices = products
+      .map((p) => Number(p.price))
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => a - b);
+    if (prices.length === 0) return 0;
+    return prices[Math.floor(prices.length / 2)];
+  }, [products]);
 
   const faqs = useMemo(
     () => [
@@ -105,10 +176,16 @@ export default function Wholesale() {
           .filter((t) => t.discountPercent > 0)
           .map((t) => `${t.minQty}${t.maxQty ? `–${t.maxQty}` : '+'} units: ${t.discountPercent}% off`)
           .join(', ')}) automatically. ${
-          wholesaleConfig.countAcrossVariants
-            ? 'Quantities across variants of the same compound combine toward your tier threshold.'
-            : 'Each variant is priced according to its line quantity.'
+          wholesaleConfig.tierCountingMode === 'wholeCart'
+            ? 'Units across all wholesale-eligible products in your cart combine toward your tier threshold (mix-and-match).'
+            : wholesaleConfig.tierCountingMode === 'perCategory'
+              ? 'Units across wholesale-eligible products within the same category combine toward your tier.'
+              : 'Each product is priced according to its quantity (across variants when enabled).'
         }`,
+      },
+      {
+        q: 'Can I get an invoice before I pay?',
+        a: 'Yes. Select your products and quantities in the Bulk Order Builder, then click "Download your invoice" for a server-validated Proforma Invoice PDF or "Send invoice by email" to receive it with a Resume Order link.',
       },
       {
         q: 'How is shipping handled on large European wholesale orders?',
@@ -135,6 +212,7 @@ export default function Wholesale() {
       title: `Peptide Wholesale & Bulk Orders EU | ${BRAND_NAME}`,
       description: `Peptide wholesale and bulk research peptides from ${BRAND_NAME}. Save up to ${maxDiscount}% on high-purity tested peptides with public EUR tiers and Netherlands dispatch.`,
       canonicalPath: '/wholesale',
+      noindex: Boolean(invoiceToken),
       jsonLd: [
         breadcrumbJsonLd(
           [
@@ -157,7 +235,7 @@ export default function Wholesale() {
         },
       ],
     }),
-    [locale, maxDiscount, faqs],
+    [locale, maxDiscount, faqs, invoiceToken],
   );
 
   usePageSeo(seoConfig);
@@ -277,25 +355,41 @@ export default function Wholesale() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {wholesaleConfig.defaultTiers.map((tier) => {
               const rangeLabel =
                 tier.maxQty == null ? `${tier.minQty}+ units` : `${tier.minQty}–${tier.maxQty} units`;
-              const isHighlighted = tier.discountPercent >= maxDiscount && tier.discountPercent > 0;
+              const isBestValue = tier.discountPercent >= maxDiscount && tier.discountPercent > 0;
+              const isMostPopular = tier.id === 'bulk-2' || (!isBestValue && tier.minQty === 12);
+              const sampleUnitPrice =
+                medianCatalogPrice > 0
+                  ? Math.round(medianCatalogPrice * (100 - tier.discountPercent)) / 100
+                  : 0;
+              const sampleQty = tier.minQty;
+              const exampleSavings =
+                medianCatalogPrice > 0 && tier.discountPercent > 0
+                  ? Math.round((medianCatalogPrice - sampleUnitPrice) * sampleQty * 100) / 100
+                  : 0;
+              const freeShipUnlocked =
+                wholesaleConfig.bulkFreeShippingMinUnits > 0 &&
+                tier.minQty >= wholesaleConfig.bulkFreeShippingMinUnits;
               return (
                 <div
                   key={tier.id}
                   className={cn(
-                    'rounded-2xl border p-6 flex flex-col justify-between transition-shadow',
-                    isHighlighted
+                    'rounded-2xl border p-6 flex flex-col justify-between transition-shadow relative',
+                    isBestValue
                       ? 'border-brand-500 bg-gradient-to-br from-brand-50 to-white shadow-elevated'
-                      : 'border-brand-100 bg-mist-50/70 shadow-card',
+                      : isMostPopular
+                        ? 'border-navy-950/30 bg-white shadow-glow'
+                        : 'border-brand-100 bg-mist-50/70 shadow-card',
                   )}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="text-xs font-bold uppercase tracking-wider text-brand-700">
                         {tier.label}
+                        {isBestValue ? ' · Best value' : isMostPopular ? ' · Most popular' : ''}
                       </span>
                       {tier.discountPercent > 0 ? (
                         <span className="rounded-full bg-brand-500 text-white text-xs font-bold px-2.5 py-0.5">
@@ -310,10 +404,22 @@ export default function Wholesale() {
                     <p className="font-display font-bold text-2xl text-navy-950 tabular-nums">
                       {rangeLabel}
                     </p>
+                    {medianCatalogPrice > 0 ? (
+                      <p className="text-sm font-semibold text-navy-950 mt-2 tabular-nums">
+                        Avg. {formatCurrency(sampleUnitPrice)} / unit
+                        {exampleSavings > 0 ? (
+                          <span className="block text-xs font-bold text-success mt-0.5">
+                            Save ~{formatCurrency(exampleSavings)} at {sampleQty} units
+                          </span>
+                        ) : null}
+                      </p>
+                    ) : null}
                   </div>
                   <p className="text-xs text-steel-600 mt-4">
                     {tier.discountPercent > 0
-                      ? `Applied automatically on product pages, builder, and checkout.`
+                      ? `Applied automatically${
+                          freeShipUnlocked ? ` + Free EU/UK shipping (${wholesaleConfig.bulkFreeShippingMinUnits}+ units)` : ''
+                        }.`
                       : `Standard retail catalog pricing (no bulk unit MOQ; €100 minimum order total applies).`}
                   </p>
                 </div>
@@ -385,6 +491,36 @@ export default function Wholesale() {
             </LocaleLink>
           </div>
 
+          {resumeBanner ? (
+            <div
+              role={resumeBanner.type === 'error' ? 'alert' : 'status'}
+              className={cn(
+                'mb-6 rounded-2xl border p-4 text-sm space-y-1.5',
+                resumeBanner.type === 'error'
+                  ? 'bg-red-50 border-red-200 text-red-800'
+                  : resumeBanner.type === 'warning'
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-900',
+              )}
+            >
+              <p className="flex items-center gap-2 font-bold">
+                {resumeBanner.type === 'error' || resumeBanner.type === 'warning' ? (
+                  <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+                )}
+                {resumeBanner.message}
+              </p>
+              {resumeBanner.notices && resumeBanner.notices.length > 0 ? (
+                <ul className="list-disc pl-6 text-xs space-y-0.5">
+                  {resumeBanner.notices.map((n, i) => (
+                    <li key={i}>{n}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
+
           <Suspense
             fallback={
               <div className="h-64 rounded-2xl bg-mist-50 border border-brand-100 animate-pulse" />
@@ -395,6 +531,8 @@ export default function Wholesale() {
               categories={categories}
               loading={loading}
               locale={locale}
+              restoredItems={restoredItems}
+              resumedFromInvoiceNumber={resumeBanner?.invoiceNumber || null}
             />
           </Suspense>
         </Container>

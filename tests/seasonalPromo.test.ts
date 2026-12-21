@@ -102,7 +102,7 @@ test('Best-of non-stacking rules: WINTER26 (15%) beats PEPTIDE10 (10%); bulk ite
   assert.equal(bestOf.promoCodeApplied, 'WINTER26');
   assert.equal(bestOf.shippingCost, 0); // UK free shipping >= €250
 
-  // 10 units triggers Bulk 1 (-5%), so bulk line is excluded from seasonal spend tier
+  // 10 units triggers Bulk 1 (-10%), so bulk line is excluded from seasonal spend tier
   const bulkOrder = calculateOrderPricing({
     items: [{ productId: 'reg', quantity: 10 }],
     productsById: products,
@@ -112,11 +112,11 @@ test('Best-of non-stacking rules: WINTER26 (15%) beats PEPTIDE10 (10%); bulk ite
     paymentMethod: 'bank',
     now: ACTIVE_TIME,
   });
-  assert.equal(bulkOrder.cart.wholesaleSavings, 50);
+  assert.equal(bulkOrder.cart.wholesaleSavings, 100);
   assert.equal(bulkOrder.seasonalPromo.eligibleRetail, 0);
   assert.equal(bulkOrder.promoDiscount, 0);
   assert.equal(bulkOrder.promoBlockedByBulk, true);
-  assert.equal(bulkOrder.finalTotal, 950);
+  assert.equal(bulkOrder.finalTotal, 900);
 });
 
 test('Schedule lifecycle transitions and automatic threshold revert after Dec 31', () => {

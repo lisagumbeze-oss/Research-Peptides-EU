@@ -30,7 +30,7 @@ export async function fetchProductsByIds(
 
   const inList = `(${uniqueIds.map((id) => `"${id.replace(/"/g, '')}"`).join(',')})`;
   const qs = new URLSearchParams({
-    select: 'id,slug,title,price,compare_at_price,inventory,categories,variants',
+    select: 'id,slug,title,description,price,compare_at_price,images,inventory,categories,variants',
     id: `in.${inList}`,
   });
 

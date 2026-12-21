@@ -140,9 +140,15 @@ export function getFreeShippingThresholdForCountry(
 export function getAvailableShippingMethods(
   country: string,
   subtotal: number,
-  options?: { now?: Date; campaign?: SeasonalCampaignConfig },
+  options?: {
+    now?: Date;
+    campaign?: SeasonalCampaignConfig;
+    totalUnits?: number;
+    bulkFreeShippingMinUnits?: number;
+  },
 ): ShippingMethodOption[] {
   let baseMethods: readonly ShippingMethodOption[] = SHIPPING_METHODS.INTL;
+  const isEuOrUk = isEuropeanCountry(country) || country === 'United Kingdom';
   if (country === 'United Kingdom') {
     baseMethods = SHIPPING_METHODS.UK;
   } else if (isEuropeanCountry(country)) {
@@ -155,9 +161,21 @@ export function getAvailableShippingMethods(
     options?.campaign,
   );
 
-  if (subtotal >= threshold) {
+  const bulkMinUnits = Number(options?.bulkFreeShippingMinUnits ?? 0);
+  const unlocksBulkFreeShipping =
+    isEuOrUk && bulkMinUnits > 0 && Number(options?.totalUnits ?? 0) >= bulkMinUnits;
+
+  if (subtotal >= threshold || unlocksBulkFreeShipping) {
     return [
-      { id: 'free', name: 'Free Shipping', subtext: 'Complimentary Delivery', price: 0 },
+      {
+        id: 'free',
+        name: 'Free Shipping',
+        subtext:
+          subtotal >= threshold
+            ? 'Complimentary Delivery'
+            : `Complimentary Bulk Delivery (${bulkMinUnits}+ units)`,
+        price: 0,
+      },
       ...baseMethods,
     ];
   }
@@ -231,6 +249,8 @@ export function calculateOrderPricing(params: {
   const available = getAvailableShippingMethods(params.country, cart.subtotal, {
     now,
     campaign,
+    totalUnits: cart.totalUnits,
+    bulkFreeShippingMinUnits: config.bulkFreeShippingMinUnits,
   });
   const selectedMethod =
     available.find(

@@ -30,10 +30,41 @@ export type CategoryWholesaleRule = {
   tiers?: WholesaleTierRule[];
 };
 
+export type TierCountingMode = 'perProduct' | 'perCategory' | 'wholeCart';
+
+export type WholesaleInvoiceSettings = {
+  enabled: boolean;
+  legalName: string;
+  tradingName: string;
+  address: string;
+  email: string;
+  phone: string;
+  website: string;
+  taxId: string;
+  bankInstructions: string;
+  numberPrefix: string;
+  startingNumber: number;
+  validityDays: number;
+  paperSize: 'A4' | 'LETTER';
+  showImages: boolean;
+  showSku: boolean;
+  showDescription: boolean;
+  allowSpreadsheetExport: boolean;
+  copyStoreDefault: boolean;
+  leadNotificationEmail: string;
+  emailRateLimitPerHour: number;
+  retentionDays: number;
+  termsText: string;
+  footerText: string;
+};
+
 export type WholesaleConfig = {
   enabled: boolean;
   currency: string;
   globalMoq: number;
+  tierCountingMode: TierCountingMode;
+  bulkFreeShippingMinUnits: number;
+  marginFloorPercent: number;
   stackWithSale: boolean;
   stackPromoWithBulk: boolean;
   countAcrossVariants: boolean;
@@ -42,6 +73,7 @@ export type WholesaleConfig = {
   defaultTiers: WholesaleTierRule[];
   categoryRules: Record<string, CategoryWholesaleRule>;
   productOverrides: Record<string, ProductWholesaleOverride>;
+  invoice: WholesaleInvoiceSettings;
 };
 
 export type WholesaleProductLike = {
@@ -113,16 +145,49 @@ export type LineTotalResult = UnitPriceResult & {
 };
 
 export const DEFAULT_WHOLESALE_TIERS: WholesaleTierRule[] = [
-  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 9, discountPercent: 0 },
-  { id: 'bulk-1', label: 'Bulk 1', minQty: 10, maxQty: 49, discountPercent: 5 },
-  { id: 'bulk-2', label: 'Bulk 2', minQty: 50, maxQty: 99, discountPercent: 10 },
-  { id: 'bulk-3', label: 'Bulk 3', minQty: 100, maxQty: null, discountPercent: 15 },
+  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: 'bulk-1', label: 'Bulk 1', minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: 'bulk-2', label: 'Bulk 2', minQty: 12, maxQty: 24, discountPercent: 15 },
+  { id: 'bulk-3', label: 'Bulk 3', minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: 'bulk-4', label: 'Bulk 4', minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: 'bulk-5', label: 'Bulk 5', minQty: 100, maxQty: null, discountPercent: 30 },
 ];
+
+export const DEFAULT_WHOLESALE_INVOICE_SETTINGS: WholesaleInvoiceSettings = {
+  enabled: true,
+  legalName: 'Research Peptides EU B.V.',
+  tradingName: 'Research Peptides EU',
+  address: 'Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands',
+  email: 'info@researchpeptide.eu',
+  phone: '',
+  website: 'https://www.researchpeptide.eu',
+  taxId: '',
+  bankInstructions: '',
+  numberPrefix: 'PI',
+  startingNumber: 1001,
+  validityDays: 7,
+  paperSize: 'A4',
+  showImages: true,
+  showSku: true,
+  showDescription: false,
+  allowSpreadsheetExport: true,
+  copyStoreDefault: false,
+  leadNotificationEmail: 'info@researchpeptide.eu',
+  emailRateLimitPerHour: 3,
+  retentionDays: 90,
+  termsText:
+    'This document is a Proforma Invoice (price quotation and order summary), not a receipt or tax invoice. Prices remain indicative until payment is received and are subject to live stock verification and the EUR/GBP €100 / £100 minimum order requirement. Accepted payment methods: Cryptocurrency (-10% merchandise discount) or Bank Transfer. All products are strictly for in-vitro laboratory research use only.',
+  footerText:
+    'Research Peptides EU · Vivaldistraat 19, 5283 KP Boxtel, Netherlands · info@researchpeptide.eu · https://www.researchpeptide.eu',
+};
 
 export const DEFAULT_WHOLESALE_CONFIG: WholesaleConfig = {
   enabled: true,
   currency: 'EUR',
-  globalMoq: 10,
+  globalMoq: 6,
+  tierCountingMode: 'wholeCart',
+  bulkFreeShippingMinUnits: 25,
+  marginFloorPercent: 10,
   stackWithSale: false,
   stackPromoWithBulk: false,
   countAcrossVariants: true,
@@ -131,6 +196,7 @@ export const DEFAULT_WHOLESALE_CONFIG: WholesaleConfig = {
   defaultTiers: DEFAULT_WHOLESALE_TIERS,
   categoryRules: {},
   productOverrides: {},
+  invoice: DEFAULT_WHOLESALE_INVOICE_SETTINGS,
 };
 
 export function toCents(amount: number | string | null | undefined): number {
@@ -213,16 +279,89 @@ export function normalizeTierRules(tiers: WholesaleTierRule[] | null | undefined
   return cleaned;
 }
 
+function sanitizeInvoiceSettings(
+  raw: Partial<WholesaleInvoiceSettings> | null | undefined,
+): WholesaleInvoiceSettings {
+  const base = DEFAULT_WHOLESALE_INVOICE_SETTINGS;
+  if (!raw || typeof raw !== 'object') return { ...base };
+  const cleanStr = (v: unknown, fallback: string, maxLen = 600) =>
+    typeof v === 'string' ? v.trim().slice(0, maxLen) : fallback;
+  const cleanPrefix = cleanStr(raw.numberPrefix, base.numberPrefix, 12)
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, '');
+  return {
+    enabled: raw.enabled !== undefined ? Boolean(raw.enabled) : base.enabled,
+    legalName: cleanStr(raw.legalName, base.legalName, 160),
+    tradingName: cleanStr(raw.tradingName, base.tradingName, 160),
+    address: cleanStr(raw.address, base.address, 300),
+    email: cleanStr(raw.email, base.email, 160),
+    phone: cleanStr(raw.phone, base.phone, 60),
+    website: cleanStr(raw.website, base.website, 200),
+    taxId: cleanStr(raw.taxId, base.taxId, 80),
+    bankInstructions: cleanStr(raw.bankInstructions, base.bankInstructions, 800),
+    numberPrefix: cleanPrefix || base.numberPrefix,
+    startingNumber:
+      raw.startingNumber != null && Number.isFinite(Number(raw.startingNumber))
+        ? Math.max(1, Math.floor(Number(raw.startingNumber)))
+        : base.startingNumber,
+    validityDays:
+      raw.validityDays != null && Number.isFinite(Number(raw.validityDays))
+        ? Math.min(90, Math.max(1, Math.floor(Number(raw.validityDays))))
+        : base.validityDays,
+    paperSize: raw.paperSize === 'LETTER' ? 'LETTER' : 'A4',
+    showImages: raw.showImages !== undefined ? Boolean(raw.showImages) : base.showImages,
+    showSku: raw.showSku !== undefined ? Boolean(raw.showSku) : base.showSku,
+    showDescription:
+      raw.showDescription !== undefined ? Boolean(raw.showDescription) : base.showDescription,
+    allowSpreadsheetExport:
+      raw.allowSpreadsheetExport !== undefined
+        ? Boolean(raw.allowSpreadsheetExport)
+        : base.allowSpreadsheetExport,
+    copyStoreDefault:
+      raw.copyStoreDefault !== undefined ? Boolean(raw.copyStoreDefault) : base.copyStoreDefault,
+    leadNotificationEmail: cleanStr(raw.leadNotificationEmail, base.leadNotificationEmail, 160),
+    emailRateLimitPerHour:
+      raw.emailRateLimitPerHour != null && Number.isFinite(Number(raw.emailRateLimitPerHour))
+        ? Math.min(30, Math.max(1, Math.floor(Number(raw.emailRateLimitPerHour))))
+        : base.emailRateLimitPerHour,
+    retentionDays:
+      raw.retentionDays != null && Number.isFinite(Number(raw.retentionDays))
+        ? Math.min(3650, Math.max(7, Math.floor(Number(raw.retentionDays))))
+        : base.retentionDays,
+    termsText: cleanStr(raw.termsText, base.termsText, 1200),
+    footerText: cleanStr(raw.footerText, base.footerText, 400),
+  };
+}
+
 export function sanitizeWholesaleConfig(
   raw: Partial<WholesaleConfig> | null | undefined,
 ): WholesaleConfig {
   const base = DEFAULT_WHOLESALE_CONFIG;
-  if (!raw || typeof raw !== 'object') return { ...base };
+  if (!raw || typeof raw !== 'object') {
+    return { ...base, invoice: { ...base.invoice } };
+  }
 
   const globalMoq =
     raw.globalMoq != null && Number.isFinite(Number(raw.globalMoq))
       ? Math.max(2, Math.floor(Number(raw.globalMoq)))
       : base.globalMoq;
+
+  const tierCountingMode: TierCountingMode =
+    raw.tierCountingMode === 'perProduct' ||
+    raw.tierCountingMode === 'perCategory' ||
+    raw.tierCountingMode === 'wholeCart'
+      ? raw.tierCountingMode
+      : base.tierCountingMode;
+
+  const bulkFreeShippingMinUnits =
+    raw.bulkFreeShippingMinUnits != null && Number.isFinite(Number(raw.bulkFreeShippingMinUnits))
+      ? Math.max(0, Math.floor(Number(raw.bulkFreeShippingMinUnits)))
+      : base.bulkFreeShippingMinUnits;
+
+  const marginFloorPercent =
+    raw.marginFloorPercent != null && Number.isFinite(Number(raw.marginFloorPercent))
+      ? Math.min(80, Math.max(0, Number(raw.marginFloorPercent)))
+      : base.marginFloorPercent;
 
   const defaultTiers = normalizeTierRules(raw.defaultTiers);
 
@@ -260,6 +399,9 @@ export function sanitizeWholesaleConfig(
     enabled: raw.enabled !== undefined ? Boolean(raw.enabled) : base.enabled,
     currency: typeof raw.currency === 'string' && raw.currency.trim() ? raw.currency.trim().toUpperCase() : base.currency,
     globalMoq,
+    tierCountingMode,
+    bulkFreeShippingMinUnits,
+    marginFloorPercent,
     stackWithSale: raw.stackWithSale !== undefined ? Boolean(raw.stackWithSale) : base.stackWithSale,
     stackPromoWithBulk:
       raw.stackPromoWithBulk !== undefined ? Boolean(raw.stackPromoWithBulk) : base.stackPromoWithBulk,
@@ -278,6 +420,7 @@ export function sanitizeWholesaleConfig(
     defaultTiers,
     categoryRules,
     productOverrides,
+    invoice: sanitizeInvoiceSettings(raw.invoice),
   };
 }
 
@@ -726,21 +869,44 @@ export type CartWholesaleSummary = {
   retailEligibleSubtotal: number;
   hasBulkItems: boolean;
   totalUnits: number;
+  eligibleTotalUnits: number;
+  nextCartTier: {
+    tierLabel: string;
+    minQty: number;
+    unitsNeeded: number;
+    discountPercent: number;
+  } | null;
 };
 
 /**
  * Recompute every cart line using the centralized tier pricing engine,
- * optionally aggregating quantities across variants of the same product.
+ * honoring `tierCountingMode` (wholeCart | perCategory | perProduct) and
+ * `countAcrossVariants`.
  */
 export function priceCartLines(
   items: CartItemLike[],
   productsById: Record<string, WholesaleProductLike>,
   config: WholesaleConfig = DEFAULT_WHOLESALE_CONFIG,
 ): CartWholesaleSummary {
+  const mode: TierCountingMode = config.tierCountingMode ?? 'wholeCart';
   const qtyByProduct: Record<string, number> = {};
+  const qtyByCategory: Record<string, number> = {};
+  let eligibleTotalUnits = 0;
+
   for (const item of items) {
     const pid = String(item.productId);
-    qtyByProduct[pid] = (qtyByProduct[pid] || 0) + Math.max(1, Math.floor(Number(item.quantity) || 1));
+    const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+    const product: WholesaleProductLike = productsById[pid] ?? {
+      id: pid,
+      title: item.title,
+      price: item.price ?? 0,
+    };
+    qtyByProduct[pid] = (qtyByProduct[pid] || 0) + qty;
+    if (isProductWholesaleEligible(product, config)) {
+      eligibleTotalUnits += qty;
+      const primaryCat = String(product.categories?.[0] || '').trim().toLowerCase() || `__prod_${pid}`;
+      qtyByCategory[primaryCat] = (qtyByCategory[primaryCat] || 0) + qty;
+    }
   }
 
   let retailSubtotalCents = 0;
@@ -761,7 +927,19 @@ export function priceCartLines(
     };
 
     const variantPricing = resolveProductVariantPricing(product, item.specification);
-    const aggregateQty = config.countAcrossVariants ? qtyByProduct[pid] : qty;
+    const eligible = isProductWholesaleEligible(product, config);
+    const primaryCat = String(product.categories?.[0] || '').trim().toLowerCase() || `__prod_${pid}`;
+    let aggregateQty = qty;
+    if (eligible) {
+      if (mode === 'wholeCart') {
+        aggregateQty = Math.max(qty, eligibleTotalUnits);
+      } else if (mode === 'perCategory') {
+        aggregateQty = Math.max(qty, qtyByCategory[primaryCat] || qty);
+      } else {
+        aggregateQty = config.countAcrossVariants ? qtyByProduct[pid] : qty;
+      }
+    }
+
     const line = getLineTotal(product, qty, config, {
       unitPrice: variantPricing.unitPrice,
       compareAtPrice: variantPricing.compareAtPrice,
@@ -806,6 +984,22 @@ export function priceCartLines(
 
   const wholesaleSavingsCents = Math.max(0, retailSubtotalCents - subtotalCents);
 
+  let nextCartTier: CartWholesaleSummary['nextCartTier'] = null;
+  if (config.enabled && mode === 'wholeCart' && eligibleTotalUnits > 0) {
+    const sortedTiers = normalizeTierRules(config.defaultTiers);
+    const nextRule = sortedTiers.find(
+      (t) => t.minQty > eligibleTotalUnits && t.discountPercent > 0,
+    );
+    if (nextRule) {
+      nextCartTier = {
+        tierLabel: nextRule.label,
+        minQty: nextRule.minQty,
+        unitsNeeded: nextRule.minQty - eligibleTotalUnits,
+        discountPercent: nextRule.discountPercent,
+      };
+    }
+  }
+
   return {
     lines,
     retailSubtotalCents,
@@ -818,5 +1012,7 @@ export function priceCartLines(
     retailEligibleSubtotal: fromCents(retailEligibleSubtotalCents),
     hasBulkItems,
     totalUnits,
+    eligibleTotalUnits,
+    nextCartTier,
   };
 }

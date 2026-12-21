@@ -38,7 +38,8 @@
     "test:auto-blog": "tsx --test tests/autoBlogEngine.test.ts",
     "promo:creatives": "tsx scripts/generate-promo-creatives.ts",
     "test:promo": "tsx --test tests/seasonalPromo.test.ts",
-    "test:min-order": "tsx --test tests/minimumOrder.test.ts"
+    "test:min-order": "tsx --test tests/minimumOrder.test.ts",
+    "test:invoices": "tsx --test tests/wholesaleInvoices.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
@@ -57,6 +58,8 @@
     "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-helmet-async": "^3.0.0",
@@ -70,6 +73,7 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
+    "@types/qrcode": "^1.5.6",
     "@vercel/node": "^5.7.15",
     "autoprefixer": "^10.4.21",
     "playwright": "^1.60.0",
