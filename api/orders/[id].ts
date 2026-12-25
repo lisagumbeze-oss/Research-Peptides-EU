@@ -1,5 +1,6 @@
 import { deleteOrderById, fetchOrderById, patchOrderFields } from '../_lib/neonOrders.js';
 import { getUserFromRequest, isAdminUser, requireAdmin } from '../_lib/auth.js';
+import { handleOrderUpdates } from '../_lib/orderUpdatesHandler.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -10,6 +11,9 @@ function httpError(error: unknown) {
 }
 
 export default async function handler(req: any, res: any) {
+  if (req.query?.scope === 'updates') {
+    return handleOrderUpdates(req, res);
+  }
   const id = String(req.query?.id || req.params?.id || '');
   if (!UUID_RE.test(id)) {
     return res.status(400).json({ success: false, error: 'Invalid order id' });

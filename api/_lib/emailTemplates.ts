@@ -87,7 +87,7 @@ function renderBtcPaymentInstructions(payload: {
     </div>`;
 }
 
-function renderBrandLayout(params: { title: string; preheader: string; bodyHtml: string }) {
+export function renderBrandLayout(params: { title: string; preheader: string; bodyHtml: string }) {
   const brandName = process.env.EMAIL_BRAND_NAME || 'Research Peptides EU';
   const supportAddress = process.env.EMAIL_SUPPORT_ADDRESS || 'info@researchpeptide.eu';
   const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(

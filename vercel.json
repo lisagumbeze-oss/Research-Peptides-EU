@@ -29,6 +29,10 @@
       "destination": "/api/wholesale/inquiries?scope=invoices"
     },
     {
+      "source": "/api/email/resend-webhook",
+      "destination": "/api/email/order-status?scope=webhook"
+    },
+    {
       "source": "/((?!api/|assets/|favicon|src/|sitemap\\.xml|sitemaps\\.xml|rss\\.xml|sitemap-routes\\.json|robots\\.txt|prerender-manifest\\.json|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|gif|webmanifest|js|css|map)$).*)",
       "destination": "/index"
     }

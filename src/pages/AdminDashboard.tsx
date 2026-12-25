@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabase';
 import { useAuthStore, isConfiguredAdminEmail } from '../store/useAuthStore';
 import { formatCurrency } from '../lib/utils';
-import { Plus, Trash2, LayoutDashboard, ShoppingBag, Package, Settings, TrendingUp, AlertTriangle, CheckCircle2, Clock, Pencil, X, Layers, BookOpen } from 'lucide-react';
+import { Plus, Trash2, LayoutDashboard, ShoppingBag, Package, Settings, TrendingUp, AlertTriangle, CheckCircle2, Clock, Pencil, X, Layers, BookOpen, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DashboardSkeleton, StatSkeleton } from '../components/DashboardSkeleton';
 import { WholesaleAdminTab } from '../components/admin/WholesaleAdminTab';
 import { AutoBlogAdminTab } from '../components/admin/AutoBlogAdminTab';
+import { OrderCommunicationsPanel } from '../components/admin/OrderCommunicationsPanel';
+import { OrderUpdateComposerModal } from '../components/admin/OrderUpdateComposerModal';
+import { isAdminOrderUpdatesEnabled } from '../../shared/orderUpdates';
 import {
   mapSeedProductToRow,
   referenceSeedCategories,
@@ -52,6 +55,10 @@ export default function AdminDashboard() {
     postalCode: '',
   });
   const [isSavingOrderDetail, setIsSavingOrderDetail] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [commRefreshKey, setCommRefreshKey] = useState(0);
+  const [lastPaymentBaseline, setLastPaymentBaseline] = useState<Record<string, any> | null>(null);
+  const orderUpdatesEnabled = isAdminOrderUpdatesEnabled();
 
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [productDraft, setProductDraft] = useState({
@@ -698,6 +705,20 @@ export default function AdminDashboard() {
                                >
                                  View / edit
                                </button>
+                               {orderUpdatesEnabled ? (
+                                 <button
+                                   type="button"
+                                   onClick={() => {
+                                     openOrderDetail(order);
+                                     setComposerOpen(true);
+                                   }}
+                                   className="p-2 text-brand-600 hover:text-brand-700 hover:bg-brand-50 rounded-xl transition-colors"
+                                   title="Send update to customer"
+                                   aria-label={`Send update email for order ${order.id.substring(0, 8)}`}
+                                 >
+                                   <Mail className="h-4 w-4" />
+                                 </button>
+                               ) : null}
                                <button
                                  type="button"
                                  onClick={() => removeOrder(order.id)}
@@ -843,9 +864,21 @@ export default function AdminDashboard() {
                   })()}
                 </p>
               </div>
-              <button type="button" onClick={() => setOrderDetail(null)} className="p-2 rounded-xl hover:bg-brand-50 text-steel-600" aria-label="Close">
-                <X className="h-6 w-6" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {orderUpdatesEnabled ? (
+                  <button
+                    type="button"
+                    onClick={() => setComposerOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-500 text-white text-[10px] font-black uppercase tracking-wider hover:bg-brand-600 transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden />
+                    Send update to customer
+                  </button>
+                ) : null}
+                <button type="button" onClick={() => setOrderDetail(null)} className="p-2 rounded-xl hover:bg-brand-50 text-steel-600" aria-label="Close">
+                  <X className="h-6 w-6" />
+                </button>
+              </div>
             </div>
             <div className="overflow-y-auto p-6 space-y-6">
               <div>
@@ -910,6 +943,14 @@ export default function AdminDashboard() {
                   <textarea value={orderDraft.address} onChange={e => setOrderDraft(d => ({ ...d, address: e.target.value }))} placeholder="Address" rows={2} className="sm:col-span-2 p-3 bg-mist-50 border border-brand-100 rounded-xl text-sm" />
                 </div>
               </div>
+              {orderUpdatesEnabled ? (
+                <OrderCommunicationsPanel
+                  orderId={orderDetail.id}
+                  refreshKey={commRefreshKey}
+                  onOpenComposer={() => setComposerOpen(true)}
+                  onLoadedMeta={(meta) => setLastPaymentBaseline(meta.lastPaymentBaseline)}
+                />
+              ) : null}
             </div>
             <div className="p-6 border-t border-brand-100 flex flex-col sm:flex-row gap-3">
               <button
@@ -934,6 +975,22 @@ export default function AdminDashboard() {
           </div>
         </div>
       )}
+      {orderDetail && orderUpdatesEnabled ? (
+        <OrderUpdateComposerModal
+          isOpen={composerOpen}
+          onClose={() => setComposerOpen(false)}
+          order={orderDetail}
+          lastPaymentBaseline={lastPaymentBaseline}
+          onSent={({ statusChangedTo }) => {
+            setCommRefreshKey((k) => k + 1);
+            if (statusChangedTo) {
+              setOrderDetail((prev: any) => (prev ? { ...prev, status: statusChangedTo } : prev));
+              setOrderDraft((d) => ({ ...d, status: statusChangedTo }));
+              fetchData();
+            }
+          }}
+        />
+      ) : null}
     </div>
   );
 }

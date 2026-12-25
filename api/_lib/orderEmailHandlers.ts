@@ -1,4 +1,6 @@
-import { fetchOrderById, patchOrderShippingAddress } from './supabaseOrders.js';
+import { fetchOrderById, patchOrderFields, patchOrderShippingAddress } from './supabaseOrders.js';
+import { hasEmailLogEventKey, insertEmailLog } from './orderUpdatesRepo.js';
+import { canTransitionOrderStatus } from '../../shared/orderUpdates.js';
 import {
   renderOrderCreatedAdminEmail,
   renderOrderCreatedCustomerEmail,
@@ -135,7 +137,62 @@ export async function handleOrderCreated(orderId: string) {
   }
 
   await markOrderEvent(orderId, shipping, 'order_created');
+  await insertEmailLog({
+    orderId,
+    eventKey: `${orderId}:order_created:customer`,
+    source: 'automatic',
+    emailType: 'order_created',
+    subject: customerTemplate.subject,
+    recipient: payload.customerEmail,
+    sentBy: 'automatic',
+    status: 'sent',
+    resendEmailId: successes[1]?.value?.resendId || null,
+  });
   return { sent: true as const, recipients: ['admin', 'customer'] as const };
+}
+
+/**
+ * Single order-status transition choke point used by linked manual updates.
+ * When `emailMode === 'linked-update'`, marks `status_${nextStatus}` as handled
+ * so automatic status emails are suppressed (zero double emails).
+ */
+export async function transitionOrderStatusChokePoint(params: {
+  orderId: string;
+  nextStatus: string;
+  emailMode: 'automatic' | 'linked-update' | 'silent';
+  updateId?: string;
+  adminEmail?: string | null;
+}): Promise<{ previousStatus: string; nextStatus: string; changed: boolean }> {
+  const row = await fetchOrderById(params.orderId);
+  if (!row) throw new Error('Order not found');
+  const prev = String(row.status || 'pending').toLowerCase();
+  const next = String(params.nextStatus || '').trim().toLowerCase();
+  if (!next || prev === next) {
+    return { previousStatus: prev, nextStatus: prev, changed: false };
+  }
+  if (!canTransitionOrderStatus(prev, next)) {
+    throw new Error(`Invalid status transition from "${prev}" to "${next}".`);
+  }
+
+  const shipping = { ...(row.shipping_address || {}) };
+  if (params.emailMode === 'linked-update') {
+    shipping.sent_email_events = {
+      ...(shipping.sent_email_events || {}),
+      [`status_${next}`]: new Date().toISOString(),
+    };
+  }
+  const history = Array.isArray(shipping.status_history) ? [...shipping.status_history] : [];
+  history.push({
+    from: prev,
+    to: next,
+    at: new Date().toISOString(),
+    by: params.adminEmail || 'admin',
+    linkedUpdateId: params.updateId || null,
+  });
+  shipping.status_history = history.slice(-30);
+
+  await patchOrderFields(params.orderId, { status: next, shipping_address: shipping });
+  return { previousStatus: prev, nextStatus: next, changed: true };
 }
 
 export async function handleOrderStatus(orderId: string, status: string) {
@@ -144,7 +201,8 @@ export async function handleOrderStatus(orderId: string, status: string) {
 
   const shipping = row.shipping_address || {};
   const eventKey = `status_${status}`;
-  if (hasOrderEvent(shipping, eventKey)) {
+  const canonicalLogKey = `${orderId}:${status}:customer`;
+  if (hasOrderEvent(shipping, eventKey) || (await hasEmailLogEventKey(canonicalLogKey))) {
     return { skipped: true, reason: 'already-sent' as const };
   }
 
@@ -189,5 +247,16 @@ export async function handleOrderStatus(orderId: string, status: string) {
   }
 
   await markOrderEvent(orderId, shipping, eventKey);
+  await insertEmailLog({
+    orderId,
+    eventKey: canonicalLogKey,
+    source: 'automatic',
+    emailType: `status_${status}`,
+    subject: customerTemplate.subject,
+    recipient: payload.customerEmail,
+    sentBy: 'automatic',
+    status: 'sent',
+    resendEmailId: successes[0]?.value?.resendId || null,
+  });
   return { sent: true as const, recipients: ['customer', 'admin'] as const };
 }

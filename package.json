@@ -43,7 +43,8 @@
     "prices:preview": "tsx scripts/price-cut/preview.ts",
     "prices:apply": "tsx scripts/price-cut/apply.ts",
     "prices:rollback": "tsx scripts/price-cut/rollback.ts",
-    "test:price-cut": "tsx --test tests/priceCutEngine.test.ts"
+    "test:price-cut": "tsx --test tests/priceCutEngine.test.ts",
+    "test:order-updates": "tsx --test tests/orderUpdates.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

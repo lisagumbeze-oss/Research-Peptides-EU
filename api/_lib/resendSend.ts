@@ -6,7 +6,9 @@ function getFrom() {
 
 const RESEND_BASE = () => process.env.RESEND_BASE_URL || 'https://api.resend.com';
 
-export type TransactionalSendResult = { sent: true } | { sent: false; dryRun: true };
+export type TransactionalSendResult =
+  | { sent: true; resendId?: string; redirectedTo?: string }
+  | { sent: false; dryRun: true };
 
 type ResendErrorBody = {
   message?: string;
@@ -33,10 +35,16 @@ export async function sendTransactionalEmail(params: {
   const apiKey = process.env.RESEND_API_KEY;
   const from = getFrom();
 
+  const isProd = String(process.env.VERCEL_ENV || process.env.NODE_ENV || '').toLowerCase() === 'production';
+  const stagingOverride = String(process.env.EMAIL_TEST_RECIPIENT || '').trim();
+  const redirectedTo = !isProd && stagingOverride ? stagingOverride : undefined;
+  const effectiveTo = redirectedTo || params.to;
+  const effectiveSubject = redirectedTo ? `[STAGING → ${params.to}] ${params.subject}` : params.subject;
+
   if (dryRun) {
     console.log('[resend dry-run]', {
-      to: params.to,
-      subject: params.subject,
+      to: effectiveTo,
+      subject: effectiveSubject,
       from,
       hasApiKey: !!apiKey
     });
@@ -51,8 +59,8 @@ export async function sendTransactionalEmail(params: {
 
   const payload: Record<string, unknown> = {
     from,
-    to: params.to,
-    subject: params.subject,
+    to: effectiveTo,
+    subject: effectiveSubject,
     html: params.html,
     text: params.text
   };
@@ -90,5 +98,6 @@ export async function sendTransactionalEmail(params: {
     throw new Error(`Resend ${formatResendFailure(response.status, parsed, rawText)}`);
   }
 
-  return { sent: true as const };
+  const resendId = typeof (parsed as any)?.id === 'string' ? (parsed as any).id : undefined;
+  return { sent: true as const, resendId, redirectedTo };
 }
