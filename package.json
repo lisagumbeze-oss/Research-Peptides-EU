@@ -33,6 +33,7 @@
     "blog:plan": "tsx scripts/auto-blog/planner.ts",
     "blog:generate": "tsx scripts/auto-blog/generate.ts",
     "blog:publish": "tsx scripts/auto-blog/publish.ts",
+    "blog:run-due": "tsx scripts/auto-blog/run-due.ts",
     "blog:check": "tsx scripts/auto-blog/check.ts",
     "blog:unpublish": "tsx scripts/auto-blog/unpublish.ts",
     "test:auto-blog": "tsx --test tests/autoBlogEngine.test.ts",

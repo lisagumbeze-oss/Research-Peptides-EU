@@ -225,7 +225,7 @@ function buildGroundedMockDraft(
       },
       {
         question: `Are bulk institutional tiers available for ${variantB} in EUR?`,
-        answer: `Yes. Qualifying catalog reagents automatically apply 5% Bulk 1 (10–49 units), 10% Bulk 2 (50–99 units), and 15% Bulk 3 (100+ units) reductions in EUR with no artificial maximum order cap.`,
+        answer: `Yes. Qualifying catalog reagents automatically apply 10% Bulk 1 (6–11 units), 15% Bulk 2 (12–24 units), 20% Bulk 3 (25–49 units), 25% Bulk 4 (50–99 units), and 30% Bulk 5 (100+ units) reductions in EUR with free EU/UK shipping from 25+ units and no artificial maximum order cap.`,
       },
       {
         question: `What storage practices protect lyophilized stability for ${variantA}?`,
@@ -251,7 +251,7 @@ function buildGroundedMockDraft(
       },
       {
         question: `Does the EUR wholesale scale apply when stocking multiple vials for stability studies?`,
-        answer: `Yes. Orders reaching 10, 50, and 100 units unlock automatic 5%, 10%, and 15% EUR tier reductions directly at checkout with zero artificial quantity ceilings.`,
+        answer: `Yes. Orders reaching 6, 12, 25, 50, and 100 units unlock automatic 10%, 15%, 20%, 25%, and 30% EUR tier reductions directly at checkout with free EU/UK shipping from 25+ units and zero artificial quantity ceilings.`,
       },
     ],
     comparison: [
@@ -260,8 +260,8 @@ function buildGroundedMockDraft(
         answer: `Freeze-dried lyophilized powders optimize multi-month freezer shelf life prior to hydration, whereas pre-mixed cartridge or encapsulated formats reduce bench preparation variance during short analytical campaigns.`,
       },
       {
-        question: `When should research groups switch from Bulk 1 to Bulk 3 tiers for ${variantB}?`,
-        answer: `High-throughput screening departments planning 50 to 100+ units per quarter capture 10% to 15% EUR savings automatically while securing uniform lot traceability.`,
+        question: `When should research groups switch from Bulk 1 to Bulk 5 tiers for ${variantB}?`,
+        answer: `High-throughput screening departments planning 6 to 100+ units per quarter capture automatic 10% to 30% EUR savings (with free EU/UK shipping at 25+ units) while securing uniform lot traceability.`,
       },
       {
         question: `Are net peptide weight and counterion salt content identical across formats?`,
@@ -283,15 +283,15 @@ function buildGroundedMockDraft(
     `| Purity Profiling | Reversed-Phase HPLC area percentage | [COA Library](/coas) |`,
     `| Identity Confirmation | ESI-MS monoisotopic mass match | Batch analytical certificate |`,
     `| Commercial Currency | EUR (Netherlands EU dispatch) | [EU Research Catalog](/shop) |`,
-    `| Institutional Tiers | 5% (10+), 10% (50+), 15% (100+ units) | [Wholesale Portal](/wholesale) |`,
+    `| Institutional Tiers | 10% (6+), 15% (12+), 20% (25+), 25% (50+), 30% (100+ units) | [Wholesale Portal](/wholesale) |`,
   ].join('\n');
 
   let specializedSections = '';
 
   if (topic.contentType === 'how-to-guide') {
-    specializedSections = `## Stepwise Laboratory Workflow for ${variantA}
+    specializedSections = `## ${topic.workingTitle}: Stepwise Workflow for ${variantA}
 
-Analytical chemists handling **${topic.keyword}** in quantitative biochemical protocols follow a reproducible validation sequence that begins well before micropipette calibration. Within the European Union and UK academic research corridor, reproducibility frequently hinges on verifying purity traces, solvent polarity, counterion equilibrium, and cold-chain history inside one unified bench record. Every reagent referenced on [the main catalog route](${topic.targetPage}) and across [our broader European reagent index](/shop) ships from Research Peptides EU B.V. in Boxtel, North Brabant, Netherlands exclusively for controlled laboratory and in-vitro analytical research.
+Analytical chemists handling **${topic.keyword}** in quantitative biochemical protocols follow a reproducible validation sequence that begins well before micropipette calibration. Focusing on **${topic.angle}**, reproducibility within the European Union and UK academic research corridor frequently hinges on verifying purity traces, solvent polarity, counterion equilibrium, and cold-chain history inside one unified bench record. Every reagent referenced on [the main catalog route](${topic.targetPage}) and across [our broader European reagent index](/shop) ships from Research Peptides EU B.V. in Boxtel, North Brabant, Netherlands exclusively for controlled laboratory and in-vitro analytical research.
 
 ### Step 1: Equilibrate Vials Prior to Weighing
 
@@ -324,11 +324,11 @@ Peptide sequences rich in glutamine, asparagine, tryptophan, cysteine, or methio
 
 ${specRows}
 
-When designing multi-week stability protocols around **${variantA}**, chemical classification records maintained by ${src2.name} support accurate European hazard labeling, cold-cabinet segregation, and waste-stream manifests. Department purchasers scaling validation campaigns across replicate instruments avoid artificial unit caps using [transparent EUR bulk tiers](/wholesale) (5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units), supported by facility provenance in [About Research Peptides EU](/about-us), [storage standards](/peptide-information), [peptide ordering basics](/peptide-guide), and [our EU support desk](/contact).`;
+When designing multi-week stability protocols around **${variantA}**, chemical classification records maintained by ${src2.name} support accurate European hazard labeling, cold-cabinet segregation, and waste-stream manifests. Department purchasers scaling validation campaigns across replicate instruments avoid artificial unit caps using [transparent EUR bulk tiers](/wholesale) (10% off at 6–11 units, 15% at 12–24, 20% at 25–49, 25% at 50–99, and 30% off at 100+ units, free EU/UK shipping from 25+ units), supported by facility provenance in [About Research Peptides EU](/about-us), [storage standards](/peptide-information), [peptide ordering basics](/peptide-guide), and [our EU support desk](/contact).`;
   } else if (topic.contentType === 'comparison') {
-    specializedSections = `## Comparing Formats & Supply Tiers for ${variantA}
+    specializedSections = `## ${topic.workingTitle}: Comparing Formats & Supply Tiers for ${variantA}
 
-Grant coordinators, principal investigators, and senior procurement specialists evaluating **${topic.keyword}** routinely weigh two distinct dimensions at the outset of an experimental quarter: physical formulation presentation (lyophilized vials versus pre-mixed cartridges versus encapsulated analytical standards) and total batch allocation billed in EUR. Fulfilled out of Boxtel, Netherlands across continental Europe while accommodating UK English search and compliance expectations under unified EUR pricing, Research Peptides EU B.V. presents direct specification visibility on [its primary target catalog](${topic.targetPage}) and [all laboratory reagents](/shop). Supplied exclusively for controlled laboratory and in-vitro study—never human, diagnostic, or clinical application—every format addresses a clear technical tradeoff.
+Grant coordinators, principal investigators, and senior procurement specialists evaluating **${topic.keyword}** around **${topic.angle}** routinely weigh two distinct dimensions at the outset of an experimental quarter: physical formulation presentation (lyophilized vials versus pre-mixed cartridges versus encapsulated analytical standards) and total batch allocation billed in EUR. Fulfilled out of Boxtel, Netherlands across continental Europe while accommodating UK English search and compliance expectations under unified EUR pricing, Research Peptides EU B.V. presents direct specification visibility on [its primary target catalog](${topic.targetPage}) and [all laboratory reagents](/shop). Supplied exclusively for controlled laboratory and in-vitro study—never human, diagnostic, or clinical application—every format addresses a clear technical tradeoff.
 
 ### Lyophilized Powder Vials vs. Pre-Mixed & Encapsulated Formats
 
@@ -339,7 +339,7 @@ Freeze-dried solid matrices deliver superior multi-month cold-cabinet endurance 
 | Thermal Headroom | Highest when stored desiccated at -20 °C | Requires disciplined 2–8 °C dark refrigeration | Drives multi-month grant planning |
 | Bench Preparation | Gravimetric check + quantitative solvent addition | Minimal prep variance across aliquots | Reduces inter-operator timing drift |
 | Purity Verification | Audited via [COA portal](/coas) | Audited via lot-matched HPLC/MS records | Uniform QA trail |
-| Unit Cost Scaling | Uncapped EUR retail to 15% Bulk 3 tier | Same [tiered wholesale model](/wholesale) applies | Zero arbitrary quantity caps |
+| Unit Cost Scaling | Uncapped EUR retail to 30% Bulk 5 tier | Same [tiered wholesale model](/wholesale) applies | Zero arbitrary quantity caps |
 
 ### Counterion Selection, Peptide Content & Gross Mass Pitfalls
 
@@ -367,11 +367,11 @@ In addition to core chromatographic certificates, European quality officers rout
 
 Comparing different salt forms—such as lyophilized acetate salts versus trifluoroacetate intermediates—requires explicit molarity adjustment tables rather than naive gravimetric substitution. Subtle pH shifts in poorly buffered in-vitro media can alter apparent binding kinetics or precipitate hydrophobic peptide backbones near neutral isoelectric points. Documenting buffer ionic strength, co-solvent DMSO tolerances, and filtration pore sizes (0.22 micron PTFE or PVDF low-binding membranes) guarantees reproducible side-by-side performance when transitioning assay scales between initial pilot studies and automated liquid-handling platforms.
 
-### Quantifying Bulk EUR Discounts (10, 50, and 100+ Units)
+### Quantifying Bulk EUR Discounts (6, 12, 25, 50, and 100+ Units)
 
-Unlike intermediaries capping cart quantities artificially at twenty or fifty vials, Research Peptides EU applies tier discounts without upper unit limits: 1–9 units transact at baseline EUR pricing; 10–49 units trigger 5% Bulk 1 savings; 50–99 units apply 10% Bulk 2 pricing; and 100+ units unlock 15% Bulk 3 reductions automatically. Review [company provenance](/about-us), [storage standards](/peptide-information), [our peptide handling guide](/peptide-guide), or contact [European lab support](/contact) for custom batch documentation.`;
+Unlike intermediaries capping cart quantities artificially at twenty or fifty vials, Research Peptides EU applies automatic mix-and-match tier discounts without upper unit limits (€100 / £100 minimum order): 1–5 units transact at baseline EUR pricing; 6–11 units trigger 10% Bulk 1 savings; 12–24 units apply 15% Bulk 2 pricing; 25–49 units unlock 20% Bulk 3 + free EU/UK shipping; 50–99 units apply 25% Bulk 4 + free EU/UK shipping; and 100+ units unlock 30% Bulk 5 reductions + free EU/UK shipping. Review [company provenance](/about-us), [storage standards](/peptide-information), [our peptide handling guide](/peptide-guide), or contact [European lab support](/contact) for custom batch documentation.`;
   } else {
-    specializedSections = `## Analytical Procurement Criteria for European Labs
+    specializedSections = `## ${topic.workingTitle}: Analytical Procurement Criteria
 
 Analytical procurement teams benchmarking **${topic.keyword}** specifications across European suppliers prioritize verifiable physical constants, solvent compatibility documentation, and transparent cold-chain custody over marketing adjectives. Focusing closely on **${topic.angle}**, this technical guide outlines practical laboratory selection standards tailored to **${variantA}** and **${variantB}** throughout the European Union and UK research corridor. Every compound cataloged on [the main research storefront](${topic.targetPage}) and across [the full peptide catalog](/shop) is fulfilled by Research Peptides EU B.V. from Vivaldistraat 19, Boxtel, North Brabant, Netherlands strictly for controlled in-vitro and analytical research.
 
@@ -398,7 +398,7 @@ Cross-checking molecular weight tables compiled by ${src0.name} against ESI-MS s
 
 ## Scaling Institutional Requisitions in EUR
 
-Academic core facilities and contract analytical laboratories planning longitudinal workflows often encounter artificial ceiling limits on bulk carts. Research Peptides EU removes arbitrary maximum order caps while applying linear EUR discounts: 5% off at 10–49 units (Bulk 1), 10% off at 50–99 units (Bulk 2), and 15% off at 100+ units (Bulk 3) via [the EUR wholesale matrix](/wholesale). Additional cold-chain handling references appear inside [the peptide storage information portal](/peptide-information), introductory [European peptide research guide](/peptide-guide), [Boxtel facility overview](/about-us), and [European customer support desk](/contact).
+Academic core facilities and contract analytical laboratories planning longitudinal workflows often encounter artificial ceiling limits on bulk carts. Research Peptides EU removes arbitrary maximum order caps while applying linear EUR discounts: 10% off at 6–11 units (Bulk 1), 15% off at 12–24 units (Bulk 2), 20% off at 25–49 units (Bulk 3), 25% off at 50–99 units (Bulk 4), and 30% off at 100+ units (Bulk 5) with free EU/UK shipping from 25+ units via [the EUR wholesale matrix](/wholesale). Additional cold-chain handling references appear inside [the peptide storage information portal](/peptide-information), introductory [European peptide research guide](/peptide-guide), [Boxtel facility overview](/about-us), and [European customer support desk](/contact).
 
 Consolidating multi-plate quarterly inventory under a single synthesized lot additionally ensures consistent analytical baselines across collaborative investigators while keeping receiving inspection documentation, HPLC chromatogram archives, and cold-storage mapping standardized across every participating institutional research wing.
 
@@ -478,6 +478,20 @@ ${faq.map((item) => `### ${item.question}\n\n${item.answer}`).join('\n\n')}
   };
 }
 
+export function resolveAvailableLlmProvider(config: BlogConfig): BlogConfig['llmProvider'] | null {
+  const hasKey = (provider: BlogConfig['llmProvider']): boolean => {
+    if (provider === 'gemini') return Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
+    if (provider === 'openai') return Boolean(process.env.OPENAI_API_KEY);
+    if (provider === 'anthropic') return Boolean(process.env.ANTHROPIC_API_KEY);
+    return false;
+  };
+  if (hasKey(config.llmProvider)) return config.llmProvider;
+  for (const fallback of ['gemini', 'openai', 'anthropic'] as const) {
+    if (hasKey(fallback)) return fallback;
+  }
+  return null;
+}
+
 export async function generateStructuredDraft(params: {
   topic: TopicItem;
   research: ResearchResult;
@@ -491,6 +505,19 @@ export async function generateStructuredDraft(params: {
     return buildGroundedMockDraft(topic, research);
   }
 
+  const activeProvider = resolveAvailableLlmProvider(config);
+  if (!activeProvider) {
+    if (process.env.BLOG_STRICT_LLM === 'true') {
+      throw new Error(
+        'No LLM API key configured (GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY) and BLOG_STRICT_LLM=true.',
+      );
+    }
+    console.warn(
+      '[blog:generate] No LLM API key set; falling back to grounded structured draft generator so scheduled post publishes on time.',
+    );
+    return buildGroundedMockDraft(topic, research);
+  }
+
   const systemPromptPath = path.join(SEO_DIR, 'prompts', 'blog-writer.md');
   const systemPrompt = fs.existsSync(systemPromptPath)
     ? fs.readFileSync(systemPromptPath, 'utf8')
@@ -499,7 +526,7 @@ export async function generateStructuredDraft(params: {
   const questionsJson = readJsonOrNull(path.join(SEO_DIR, 'questions.json')) ?? {};
   const userPrompt = buildUserPrompt({ topic, research, factsJson, questionsJson, feedback, config });
 
-  if (config.llmProvider === 'gemini') {
+  if (activeProvider === 'gemini') {
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     if (!apiKey) {
       throw new Error('GEMINI_API_KEY is not configured. Set GEMINI_API_KEY or pass --mock for dry-run.');
@@ -519,7 +546,7 @@ export async function generateStructuredDraft(params: {
     return normalizeParsedDraft(parsed, topic, tokens, 0.02);
   }
 
-  if (config.llmProvider === 'openai') {
+  if (activeProvider === 'openai') {
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) throw new Error('OPENAI_API_KEY is not configured.');
     const res = await fetch('https://api.openai.com/v1/chat/completions', {
@@ -548,7 +575,7 @@ export async function generateStructuredDraft(params: {
     return normalizeParsedDraft(parsed, topic, tokens, 0.04);
   }
 
-  if (config.llmProvider === 'anthropic') {
+  if (activeProvider === 'anthropic') {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) throw new Error('ANTHROPIC_API_KEY is not configured.');
     const res = await fetch('https://api.anthropic.com/v1/messages', {

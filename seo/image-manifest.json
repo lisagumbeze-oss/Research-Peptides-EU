@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-11T03:01:49.732Z",
+  "updatedAt": "2026-12-25T18:40:47.638Z",
   "images": [
     {
       "id": "buy-research-peptides-european-laboratory-procurement-guide:buy-research-peptides-european-laboratory-procurement-guide-featured",
@@ -12,12 +12,12 @@
       "width": 1200,
       "height": 630,
       "bytes": 10984,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Clean minimalist European biochemistry laboratory bench with sterile unlabeled borosilicate reagent vials, cool daylight reflections, clinical white and mist blue backdrop for buy research peptides. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Sterile unlabeled laboratory glass vials arranged for buy research peptides analytical testing",
       "dominantColor": "#d8e8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:38.168Z"
+      "createdAt": "2026-12-25T18:40:42.423Z"
     },
     {
       "id": "buy-research-peptides-european-laboratory-procurement-guide:buy-research-peptides-european-laboratory-procurement-guide-figure-1",
@@ -29,12 +29,12 @@
       "width": 960,
       "height": 540,
       "bytes": 8658,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Precision analytical RP-HPLC chromatography workstation with calibrated micropipettes and glass solvent flasks in bright laboratory daylight. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Analytical HPLC laboratory bench setup used for verifying research peptides for sale purity",
       "dominantColor": "#e8f8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:40.143Z"
+      "createdAt": "2026-12-25T18:40:43.274Z"
     },
     {
       "id": "peptide-wholesale-european-laboratory-procurement-guide:peptide-wholesale-european-laboratory-procurement-guide-featured",
@@ -386,12 +386,12 @@
       "width": 1200,
       "height": 630,
       "bytes": 10984,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Clean minimalist European biochemistry laboratory bench with sterile unlabeled borosilicate reagent vials, cool daylight reflections, clinical white and mist blue backdrop for peptide wholesale. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Sterile unlabeled laboratory glass vials arranged for peptide wholesale analytical testing",
       "dominantColor": "#d8e8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:06.363Z"
+      "createdAt": "2026-12-25T18:40:46.680Z"
     },
     {
       "id": "peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs:peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs-figure-1",
@@ -403,12 +403,12 @@
       "width": 960,
       "height": 540,
       "bytes": 8658,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Precision analytical RP-HPLC chromatography workstation with calibrated micropipettes and glass solvent flasks in bright laboratory daylight. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Analytical HPLC laboratory bench setup used for verifying bulk research peptides europe purity",
       "dominantColor": "#e8f8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:07.800Z"
+      "createdAt": "2026-12-25T18:40:47.635Z"
     },
     {
       "id": "peptide-suppliers-uk-european-laboratory-procurement-guide:peptide-suppliers-uk-european-laboratory-procurement-guide-featured",
@@ -1837,6 +1837,40 @@
       "dominantColor": "#e8f8f8",
       "aiGenerated": false,
       "createdAt": "2026-12-11T02:52:36.354Z"
+    },
+    {
+      "id": "winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs:winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-featured",
+      "slug": "winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs",
+      "role": "featured",
+      "publicUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-featured.webp",
+      "avifUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-featured.avif",
+      "fallbackPngUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-featured.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 10984,
+      "provider": "sharp-branded-fallback",
+      "prompt": "Clean minimalist European biochemistry laboratory bench with sterile unlabeled borosilicate reagent vials, cool daylight reflections, clinical white and mist blue backdrop for peptide storage stability. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
+      "alt": "Sterile unlabeled laboratory glass vials arranged for peptide storage stability analytical testing",
+      "dominantColor": "#d8e8f8",
+      "aiGenerated": false,
+      "createdAt": "2026-12-25T18:40:44.260Z"
+    },
+    {
+      "id": "winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs:winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-figure-1",
+      "slug": "winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs",
+      "role": "in-post",
+      "publicUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-figure-1.webp",
+      "avifUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-figure-1.avif",
+      "fallbackPngUrl": "/blog-images/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs-figure-1.png",
+      "width": 960,
+      "height": 540,
+      "bytes": 8658,
+      "provider": "sharp-branded-fallback",
+      "prompt": "Precision analytical RP-HPLC chromatography workstation with calibrated micropipettes and glass solvent flasks in bright laboratory daylight. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
+      "alt": "Analytical HPLC laboratory bench setup used for verifying winter lyophilized peptide shipping purity",
+      "dominantColor": "#e8f8f8",
+      "aiGenerated": false,
+      "createdAt": "2026-12-25T18:40:45.281Z"
     }
   ]
 }

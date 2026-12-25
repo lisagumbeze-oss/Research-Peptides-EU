@@ -2,19 +2,21 @@ name: Auto Blog Engine
 
 on:
   schedule:
-    # Weekly planner run: Sunday 18:00 UTC (confirms upcoming week & 12-week horizon)
+    # Weekly planner run: Sunday 18:00 UTC (pins overdue/drafting dates, refreshes future horizon)
     - cron: '0 18 * * 0'
-    # Generate-and-publish run: Monday, Wednesday, Friday 08:00 UTC (09:00 CET)
-    - cron: '0 8 * * 1,3,5'
+    # Daily exact-date publish run: 08:00 UTC (09:00 CET / 10:00 CEST)
+    - cron: '0 8 * * *'
+    # Daily safety catch-up run: 12:00 UTC (idempotent no-op if already published)
+    - cron: '0 12 * * *'
   workflow_dispatch:
     inputs:
       action:
         description: 'Pipeline action to run'
         required: true
-        default: 'generate-and-publish'
+        default: 'run-due'
         type: choice
         options:
-          - generate-and-publish
+          - run-due
           - plan
           - generate
           - publish
@@ -75,7 +77,7 @@ jobs:
           BLOG_SEARCH_PROVIDER: ${{ vars.BLOG_SEARCH_PROVIDER || 'tavily' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.researchpeptide.eu' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://researchpeptide.eu' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -97,22 +99,22 @@ jobs:
             npm run blog:generate -- --count 3 --dry-run $TOPIC_FLAG
           elif [ "$ACTION" = "generate" ]; then
             if [ -z "$GEMINI_API_KEY$OPENAI_API_KEY$ANTHROPIC_API_KEY" ]; then
-              echo "::error::Missing LLM API key. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in GitHub Repository Secrets."
-              exit 1
+              echo "::warning::No LLM API key configured; using grounded structured draft fallback."
             fi
-            npm run blog:generate -- --count 1 $TOPIC_FLAG
+            if [ -n "$TOPIC_FLAG" ]; then
+              npm run blog:generate -- --count 1 $TOPIC_FLAG
+            else
+              npm run blog:generate -- --due
+            fi
           elif [ "$ACTION" = "publish" ]; then
-            npm run blog:publish
+            npm run blog:publish -- --all-due
           elif [ "$ACTION" = "check" ]; then
             npm run blog:check
           else
-            npm run blog:plan
             if [ -z "$GEMINI_API_KEY$OPENAI_API_KEY$ANTHROPIC_API_KEY" ]; then
-              echo "::error::Missing LLM API key. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in GitHub Repository Secrets to enable automated generation and publishing."
-              exit 1
+              echo "::warning::No LLM API key configured; using grounded structured draft fallback so scheduled posts publish on their exact dates."
             fi
-            npm run blog:generate -- --count 1 $TOPIC_FLAG
-            npm run blog:publish
+            npm run blog:run-due
           fi
 
       - name: Commit updated calendar, queue, drafts, and images

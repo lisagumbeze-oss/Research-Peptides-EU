@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
-import { SEO_DIR, loadBlogConfig, loadRunState, saveRunState } from './config';
+import { SEO_DIR, getDateInTimezone, isDueOnOrBefore, loadBlogConfig, loadRunState, saveRunState } from './config';
 import { appendLogLine, readJsonFile, readJsonOrNull, sha256, slugify, writeJsonFile } from './io';
 import type {
   BlogConfig,
@@ -10,6 +10,7 @@ import type {
   ContentType,
   KeywordRecord,
   KeywordRegistryFile,
+  StagedPostArtifact,
   TopicItem,
   TopicQueueFile,
 } from './types';
@@ -116,6 +117,7 @@ export function runPlanner(options?: {
   calendarJsonPath?: string;
   calendarMdPath?: string;
   logPath?: string;
+  draftsDir?: string;
   config?: BlogConfig;
   now?: Date;
 }): {
@@ -129,8 +131,25 @@ export function runPlanner(options?: {
   const calendarJsonPath = options?.calendarJsonPath ?? CALENDAR_JSON_PATH;
   const calendarMdPath = options?.calendarMdPath ?? CALENDAR_MD_PATH;
   const logPath = options?.logPath ?? KEYWORD_CHANGES_LOG_PATH;
+  const draftsDir = options?.draftsDir ?? (options ? path.join(path.dirname(queuePath), 'drafts') : path.join(SEO_DIR, 'drafts'));
   const now = options?.now ?? new Date();
   const nowIso = now.toISOString();
+  const todayYmd = getDateInTimezone(config.timezone, now);
+
+  // Scan staged passing drafts so planner never resets a ready draft back to scheduled/planned
+  const passingDraftByTopicId = new Map<string, StagedPostArtifact>();
+  if (fs.existsSync(draftsDir)) {
+    for (const file of fs.readdirSync(draftsDir)) {
+      if (!file.endsWith('.json')) continue;
+      const art = readJsonOrNull<StagedPostArtifact>(path.join(draftsDir, file));
+      if (art?.topic?.id && art.gateReport?.passed) {
+        const prev = passingDraftByTopicId.get(art.topic.id);
+        if (!prev || String(art.generatedAt || '') >= String(prev.generatedAt || '')) {
+          passingDraftByTopicId.set(art.topic.id, art);
+        }
+      }
+    }
+  }
 
   const registry = readJsonFile<KeywordRegistryFile>(keywordsPath);
   const keywordsHash = sha256(JSON.stringify(registry.keywords));
@@ -209,21 +228,92 @@ export function runPlanner(options?: {
     }
   }
 
-  // 4. Deduplicate & sort schedulable candidates by highest priority first, rotating weekly mix
+  // Keep already published / quarantined / needs-refresh entries AND pin overdue (date < today), drafting, or staged-draft entries
+  const preservedEntries: CalendarEntry[] = [];
+  for (const entry of existingCalendar?.entries ?? []) {
+    const topic = existingTopicById.get(entry.topicId);
+    const hasPassingDraft = Boolean(passingDraftByTopicId.get(entry.topicId));
+    const isStrictlyOverdue =
+      Boolean(entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) && entry.date < todayYmd);
+    const isFixedStatus =
+      entry.status === 'published' || entry.status === 'quarantined' || entry.status === 'needs-refresh';
+    const isActivePinned =
+      Boolean(topic && topic.status !== 'archived') &&
+      (isStrictlyOverdue || entry.status === 'drafting' || (isDueOnOrBefore(entry.date, todayYmd) && hasPassingDraft));
+
+    if (!isFixedStatus && !isActivePinned) continue;
+
+    if (isFixedStatus) {
+      preservedEntries.push(entry);
+      continue;
+    }
+
+    const staged = passingDraftByTopicId.get(entry.topicId);
+    const nextEntry: CalendarEntry = staged
+      ? {
+          ...entry,
+          status: 'drafting',
+          title: staged.draft.title,
+          slug: staged.draft.slug,
+          url: `/blog/${staged.draft.slug}`,
+          excerpt: staged.draft.excerpt,
+          wordCount: staged.gateReport.wordCount,
+          featuredImage: staged.images[0]?.publicUrl || entry.featuredImage || null,
+          imageLinks: staged.images.map((i) => i.publicUrl),
+          gateResults: {
+            passed: true,
+            failedGates: [],
+            checkedAt: staged.gateReport.checkedAt,
+          },
+          quarantineReason: null,
+          updatedAt: nowIso,
+        }
+      : { ...entry };
+
+    if (topic) {
+      topic.publishAt = nextEntry.date;
+      if (staged && topic.status !== 'published' && topic.status !== 'quarantined') {
+        topic.status = 'drafting';
+        topic.url = nextEntry.url;
+      }
+      topic.updatedAt = nowIso;
+    }
+    preservedEntries.push(nextEntry);
+  }
+
+  const preservedIds = new Set(preservedEntries.map((e) => e.topicId));
+  const occupiedDates = new Set(
+    preservedEntries
+      .filter((e) => e.status !== 'published' && e.status !== 'quarantined')
+      .map((e) => e.date),
+  );
+  const hasTodayPinned = preservedEntries.some((e) => e.date === todayYmd);
+
+  // 4. Deduplicate & sort remaining future schedulable candidates by highest priority first, rotating weekly mix
   const schedulable = Array.from(existingTopicById.values())
-    .filter((t) => t.status === 'queued' || t.status === 'scheduled' || t.status === 'drafting')
+    .filter(
+      (t) =>
+        !preservedIds.has(t.id) &&
+        (t.status === 'queued' || t.status === 'scheduled' || t.status === 'drafting'),
+    )
     .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
 
   const totalWeeks = 12;
   const totalSlots = totalWeeks * config.postsPerWeek;
-  const dates = nextPublishDates(config, totalSlots, now);
+  const candidateDates = nextPublishDates(config, totalSlots + occupiedDates.size + 14, now);
+  const dates = candidateDates.filter((d) => {
+    if (d < todayYmd) return false;
+    if (hasTodayPinned && d === todayYmd) return false;
+    if (occupiedDates.has(d)) return false;
+    return true;
+  });
 
   // Weekly mix order: slot 0 commercial/transactional, slot 1 how-to/informational, slot 2 comparison/guide/faq
   const chosenForCalendar: TopicItem[] = [];
   const usedIds = new Set<string>();
   const usedKeywordsPerWeek = new Map<number, Set<string>>();
 
-  for (let slot = 0; slot < totalSlots; slot += 1) {
+  for (let slot = 0; slot < Math.min(totalSlots, dates.length); slot += 1) {
     const weekIdx = Math.floor(slot / config.postsPerWeek);
     if (!usedKeywordsPerWeek.has(weekIdx)) usedKeywordsPerWeek.set(weekIdx, new Set());
     const weekKeywords = usedKeywordsPerWeek.get(weekIdx)!;
@@ -243,53 +333,73 @@ export function runPlanner(options?: {
     if (!pick) break;
     usedIds.add(pick.id);
     weekKeywords.add(pick.keyword);
-    if (pick.status === 'queued') pick.status = 'scheduled';
+    const staged = passingDraftByTopicId.get(pick.id);
+    if (staged) {
+      pick.status = 'drafting';
+      pick.url = `/blog/${staged.draft.slug}`;
+    } else if (pick.status === 'queued') {
+      pick.status = 'scheduled';
+    }
     pick.publishAt = dates[slot];
     pick.updatedAt = nowIso;
     chosenForCalendar.push(pick);
   }
 
-  // Keep already published / quarantined / needs-refresh entries + 12-week planned entries
-  const preservedEntries = (existingCalendar?.entries ?? []).filter(
-    (e) => e.status === 'published' || e.status === 'quarantined' || e.status === 'needs-refresh',
-  );
-  const preservedIds = new Set(preservedEntries.map((e) => e.topicId));
+  const plannedEntries: CalendarEntry[] = chosenForCalendar.map((topic, index) => {
+    const existing = existingCalByTopicId.get(topic.id);
+    const staged = passingDraftByTopicId.get(topic.id);
+    const week = Math.floor(index / config.postsPerWeek) + 1;
+    return {
+      week,
+      date: topic.publishAt || dates[index],
+      topicId: topic.id,
+      topic: topic.angle,
+      workingTitle: topic.workingTitle,
+      title: staged?.draft.title ?? existing?.title ?? topic.workingTitle,
+      primaryKeyword: topic.keyword,
+      contentType: topic.contentType,
+      intent: topic.intent,
+      targetPage: topic.targetPage,
+      status: staged || existing?.status === 'drafting' ? 'drafting' : 'planned',
+      url: staged ? `/blog/${staged.draft.slug}` : existing?.url ?? null,
+      slug: staged?.draft.slug ?? existing?.slug ?? null,
+      excerpt: staged?.draft.excerpt ?? existing?.excerpt ?? null,
+      wordCount: staged?.gateReport.wordCount ?? existing?.wordCount ?? null,
+      gateResults: staged
+        ? {
+            passed: true,
+            failedGates: [],
+            checkedAt: staged.gateReport.checkedAt,
+          }
+        : existing?.gateResults ?? null,
+      quarantineReason: staged ? null : existing?.quarantineReason ?? null,
+      featuredImage: staged?.images[0]?.publicUrl ?? existing?.featuredImage ?? null,
+      imageLinks: staged ? staged.images.map((i) => i.publicUrl) : existing?.imageLinks ?? [],
+      publishedAt: existing?.publishedAt ?? null,
+      updatedAt: nowIso,
+      promotionChecklist: existing?.promotionChecklist ?? {
+        socialLinkedInX: false,
+        emailDigest: false,
+        whatsappBroadcast: false,
+        note: `Share ${topic.workingTitle} with EUR laboratory buyers; highlight ${topic.targetPage} & COA proof.`,
+      },
+    };
+  });
 
-  const plannedEntries: CalendarEntry[] = chosenForCalendar
-    .filter((t) => !preservedIds.has(t.id))
-    .map((topic, index) => {
-      const existing = existingCalByTopicId.get(topic.id);
-      const week = Math.floor(index / config.postsPerWeek) + 1;
-      return {
-        week,
-        date: topic.publishAt || dates[index],
-        topicId: topic.id,
-        topic: topic.angle,
-        workingTitle: topic.workingTitle,
-        title: existing?.title ?? topic.workingTitle,
-        primaryKeyword: topic.keyword,
-        contentType: topic.contentType,
-        intent: topic.intent,
-        targetPage: topic.targetPage,
-        status: existing?.status === 'drafting' ? 'drafting' : 'planned',
-        url: existing?.url ?? null,
-        slug: existing?.slug ?? null,
-        excerpt: existing?.excerpt ?? null,
-        wordCount: existing?.wordCount ?? null,
-        gateResults: existing?.gateResults ?? null,
-        quarantineReason: existing?.quarantineReason ?? null,
-        featuredImage: existing?.featuredImage ?? null,
-        imageLinks: existing?.imageLinks ?? [],
-        publishedAt: existing?.publishedAt ?? null,
-        updatedAt: nowIso,
-        promotionChecklist: existing?.promotionChecklist ?? {
-          socialLinkedInX: false,
-          emailDigest: false,
-          whatsappBroadcast: false,
-          note: `Share ${topic.workingTitle} with EUR laboratory buyers; highlight ${topic.targetPage} & COA proof.`,
-        },
-      };
-    });
+  // Sort entries chronologically and assign clean 1-based week numbers for active/future entries
+  const mergedEntries = [...preservedEntries, ...plannedEntries].sort((a, b) => {
+    if (a.date !== b.date) return a.date.localeCompare(b.date);
+    return a.topicId.localeCompare(b.topicId);
+  });
+  const firstUnpublished = mergedEntries.find((e) => e.status !== 'published');
+  const baseDateMs = firstUnpublished ? Date.parse(`${firstUnpublished.date}T00:00:00Z`) : NaN;
+  const finalEntries = mergedEntries.map((entry) => {
+    if (entry.status === 'published' || !Number.isFinite(baseDateMs)) return entry;
+    const entryMs = Date.parse(`${entry.date}T00:00:00Z`);
+    if (!Number.isFinite(entryMs)) return entry;
+    const diffDays = Math.max(0, Math.floor((entryMs - baseDateMs) / 86400000));
+    return { ...entry, week: Math.floor(diffDays / 7) + 1 };
+  });
 
   const allTopics = Array.from(existingTopicById.values()).sort(
     (a, b) => b.priority - a.priority || a.id.localeCompare(b.id),
@@ -308,7 +418,7 @@ export function runPlanner(options?: {
     timezone: config.timezone,
     postsPerWeek: config.postsPerWeek,
     totalWeeks,
-    entries: [...preservedEntries, ...plannedEntries],
+    entries: finalEntries,
   };
   writeJsonFile(calendarJsonPath, calendarFile);
   writeReadableCalendarMarkdown(calendarFile, calendarMdPath);

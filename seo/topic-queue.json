@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "keywordsHash": "f75083b2d889015818484a94126146f71fc634f2973253e00d0d7306276f723f",
-  "updatedAt": "2026-12-20T21:01:47.590Z",
+  "updatedAt": "2026-12-25T18:41:12.374Z",
   "topics": [
     {
       "id": "buy-research-peptides-buying-guide",
@@ -24,10 +24,11 @@
       ],
       "targetPage": "/shop",
       "priority": 100,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-21",
-      "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "url": "/blog/buy-research-peptides-european-laboratory-procurement-guide",
+      "updatedAt": "2026-12-25T18:41:07.139Z",
+      "lastError": null
     },
     {
       "id": "peptide-wholesale-buying-guide",
@@ -71,10 +72,11 @@
       ],
       "targetPage": "/deals",
       "priority": 97,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-23",
-      "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "url": "/blog/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs",
+      "updatedAt": "2026-12-25T18:41:10.150Z",
+      "lastError": null
     },
     {
       "id": "buy-research-peptides-how-to-guide",
@@ -343,10 +345,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 90,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-25",
-      "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "url": "/blog/peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs",
+      "updatedAt": "2026-12-25T18:41:11.271Z",
+      "lastError": null
     },
     {
       "id": "peptide-suppliers-uk-buying-guide",

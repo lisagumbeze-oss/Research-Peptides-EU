@@ -19,6 +19,82 @@ export function isoMonthKey(date = new Date()): string {
   return date.toISOString().slice(0, 7);
 }
 
+/**
+ * Formats a Date as YYYY-MM-DD inside the requested IANA timezone (e.g. Europe/Amsterdam).
+ */
+export function getDateInTimezone(timezone = 'Europe/Amsterdam', now = new Date()): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(now);
+    const year = parts.find((p) => p.type === 'year')?.value;
+    const month = parts.find((p) => p.type === 'month')?.value;
+    const day = parts.find((p) => p.type === 'day')?.value;
+    if (year && month && day) return `${year}-${month}-${day}`;
+  } catch {
+    // Fallback to UTC date if runtime lacks timezone data or timezone string is invalid
+  }
+  return now.toISOString().slice(0, 10);
+}
+
+/**
+ * Returns true iff scheduledDate is a valid YYYY-MM-DD date on or before todayYmd.
+ */
+export function isDueOnOrBefore(scheduledDate: string | null | undefined, todayYmd: string): boolean {
+  if (!scheduledDate || !/^\d{4}-\d{2}-\d{2}$/.test(scheduledDate)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayYmd)) return false;
+  return scheduledDate <= todayYmd;
+}
+
+/**
+ * Converts a local scheduled calendar date (YYYY-MM-DD) + HH:MM time in an IANA timezone
+ * into the exact UTC ISO timestamp (handles CET +01:00 and CEST +02:00 accurately).
+ */
+export function scheduledPublishTimestampIso(
+  scheduledDate: string,
+  publishTime = '09:00',
+  timezone = 'Europe/Amsterdam',
+): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(scheduledDate)) {
+    return new Date().toISOString();
+  }
+  const [y, m, d] = scheduledDate.split('-').map(Number);
+  const timeMatch = /^(\d{1,2}):(\d{2})$/.exec(String(publishTime || '').trim());
+  const hh = timeMatch ? Math.min(23, Math.max(0, Number(timeMatch[1]))) : 9;
+  const mm = timeMatch ? Math.min(59, Math.max(0, Number(timeMatch[2]))) : 0;
+
+  const naiveUtcMs = Date.UTC(y, m - 1, d, hh, mm, 0);
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    const parts = formatter.formatToParts(new Date(naiveUtcMs));
+    const py = Number(parts.find((p) => p.type === 'year')?.value);
+    const pm = Number(parts.find((p) => p.type === 'month')?.value);
+    const pd = Number(parts.find((p) => p.type === 'day')?.value);
+    const rawHour = Number(parts.find((p) => p.type === 'hour')?.value);
+    const ph = rawHour === 24 ? 0 : rawHour;
+    const pmin = Number(parts.find((p) => p.type === 'minute')?.value);
+    const psec = Number(parts.find((p) => p.type === 'second')?.value);
+
+    const tzAsUtcMs = Date.UTC(py, pm - 1, pd, ph, pmin, psec);
+    const offsetMs = tzAsUtcMs - naiveUtcMs;
+    return new Date(naiveUtcMs - offsetMs).toISOString();
+  } catch {
+    return new Date(naiveUtcMs).toISOString();
+  }
+}
+
 function parseBoolEnv(raw: string | undefined): boolean | undefined {
   if (raw == null || raw === '') return undefined;
   const v = raw.trim().toLowerCase();

@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
-import { SEO_DIR, checkWeeklyCaps, loadBlogConfig, loadRunState } from './config';
+import { SEO_DIR, checkWeeklyCaps, getDateInTimezone, isDueOnOrBefore, loadBlogConfig, loadRunState } from './config';
 import { readJsonOrNull } from './io';
 import { CALENDAR_JSON_PATH, KEYWORDS_PATH, TOPIC_QUEUE_PATH } from './planner';
 import type { ContentCalendarFile, KeywordRegistryFile, TopicQueueFile } from './types';
@@ -31,9 +31,28 @@ export function runHealthCheck() {
     }
   }
 
+  const todayInTimezone = getDateInTimezone(config.timezone);
+  const overdueEntries = (calendar?.entries ?? [])
+    .filter(
+      (e) =>
+        isDueOnOrBefore(e.date, todayInTimezone) &&
+        e.status !== 'published' &&
+        e.status !== 'archived',
+    )
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((e) => ({
+      date: e.date,
+      topicId: e.topicId,
+      title: e.title || e.workingTitle,
+      status: e.status,
+    }));
+
   return {
     enabled: config.enabled,
     requireApproval: config.requireApproval,
+    todayInTimezone,
+    dueUnpublishedCount: overdueEntries.length,
+    overdueEntries,
     cadence: `${config.postsPerWeek}/week (${config.publishDays.join(', ')} @ ${config.publishTime} ${config.timezone})`,
     keywordMode: registry?.mode ?? 'missing',
     keywordCount: registry?.keywords.length ?? 0,

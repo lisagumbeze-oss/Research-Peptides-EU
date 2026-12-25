@@ -3,18 +3,22 @@ import fs from 'fs';
 import path from 'path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
+  RUN_STATE_PATH,
   SEO_DIR,
   assertKillSwitchActive,
+  getDateInTimezone,
+  isDueOnOrBefore,
   loadBlogConfig,
   loadRunState,
   recordUsage,
   saveRunState,
+  scheduledPublishTimestampIso,
 } from './config';
 import { runQualityGates } from './gates';
 import { readJsonFile, readJsonOrNull, withFileLock, writeJsonFile } from './io';
 import { CALENDAR_JSON_PATH, CALENDAR_MD_PATH, TOPIC_QUEUE_PATH, writeReadableCalendarMarkdown } from './planner';
 import { DRAFTS_DIR } from './generate';
-import type { ContentCalendarFile, StagedPostArtifact, TopicQueueFile } from './types';
+import type { BlogConfig, ContentCalendarFile, StagedPostArtifact, TopicQueueFile } from './types';
 
 const LOCK_PATH = path.join(SEO_DIR, '.publish.lock');
 const RECIPROCAL_START = '<!-- auto-blog:reciprocal:start -->';
@@ -103,8 +107,19 @@ export async function runPublish(options?: {
   slug?: string;
   forceApprovalOverride?: boolean;
   dryRun?: boolean;
+  today?: string;
+  allDue?: boolean;
+  forceFuture?: boolean;
+  maxPosts?: number;
+  config?: BlogConfig;
+  queuePath?: string;
+  calendarJsonPath?: string;
+  calendarMdPath?: string;
+  draftsDir?: string;
+  runStatePath?: string;
+  lockPath?: string;
 }): Promise<{ publishedSlugs: string[]; skippedReasons: string[] }> {
-  const config = loadBlogConfig();
+  const config = options?.config ?? loadBlogConfig();
   assertKillSwitchActive(config);
 
   if (config.requireApproval && !options?.forceApprovalOverride) {
@@ -114,26 +129,94 @@ export async function runPublish(options?: {
     };
   }
 
-  return withFileLock(LOCK_PATH, async () => {
-    const runState = loadRunState();
-    const queue = readJsonOrNull<TopicQueueFile>(TOPIC_QUEUE_PATH);
-    const calendar = readJsonFile<ContentCalendarFile>(CALENDAR_JSON_PATH);
-    if (!queue || !fs.existsSync(DRAFTS_DIR)) {
-      return { publishedSlugs: [], skippedReasons: ['No topic queue or staged drafts directory found.'] };
+  const queuePath = options?.queuePath ?? TOPIC_QUEUE_PATH;
+  const calendarJsonPath = options?.calendarJsonPath ?? CALENDAR_JSON_PATH;
+  const calendarMdPath = options?.calendarMdPath ?? CALENDAR_MD_PATH;
+  const draftsDir = options?.draftsDir ?? DRAFTS_DIR;
+  const runStatePath = options?.runStatePath ?? RUN_STATE_PATH;
+  const lockPath = options?.lockPath ?? LOCK_PATH;
+  const todayYmd = options?.today || getDateInTimezone(config.timezone);
+  const allDue = options?.allDue ?? true;
+  const forceFuture = options?.forceFuture ?? false;
+
+  return withFileLock(lockPath, async () => {
+    const runState = fs.existsSync(runStatePath)
+      ? loadRunState(runStatePath)
+      : {
+          lastPlanAt: null,
+          lastGenerateAt: null,
+          lastPublishAt: null,
+          lastRunStatus: 'idle' as const,
+          lastError: null,
+          weeklyUsage: { weekKey: '', tokensUsed: 0, imagesGenerated: 0, estimatedCostEur: 0, postsPublishedThisWeek: 0 },
+          monthlyUsage: { monthKey: '', tokensUsed: 0, imagesGenerated: 0, estimatedCostEur: 0, postsPublished: 0 },
+        };
+    const queue = readJsonOrNull<TopicQueueFile>(queuePath);
+    const calendar = readJsonOrNull<ContentCalendarFile>(calendarJsonPath);
+    if (!queue || !calendar || !fs.existsSync(draftsDir)) {
+      return { publishedSlugs: [], skippedReasons: ['No topic queue, calendar, or staged drafts directory found.'] };
     }
 
-    const draftFiles = fs
-      .readdirSync(DRAFTS_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => readJsonFile<StagedPostArtifact>(path.join(DRAFTS_DIR, f)))
-      .filter((art) => {
-        if (options?.slug && art.draft.slug !== options.slug) return false;
-        const t = queue.topics.find((x) => x.id === art.topic.id);
-        return t?.status === 'drafting' || t?.status === 'needs-refresh';
-      });
+    const byTopicId = new Map<string, StagedPostArtifact>();
+    const bySlug = new Map<string, StagedPostArtifact>();
+    for (const file of fs.readdirSync(draftsDir)) {
+      if (!file.endsWith('.json')) continue;
+      const art = readJsonOrNull<StagedPostArtifact>(path.join(draftsDir, file));
+      if (!art?.draft?.slug || !art?.topic?.id) continue;
+      const prev = byTopicId.get(art.topic.id);
+      if (!prev || String(art.generatedAt || '') >= String(prev.generatedAt || '')) {
+        byTopicId.set(art.topic.id, art);
+      }
+      bySlug.set(art.draft.slug, art);
+    }
 
-    if (draftFiles.length === 0) {
-      return { publishedSlugs: [], skippedReasons: ['No drafting artifacts ready to publish.'] };
+    const skippedReasons: string[] = [];
+    const dueCandidates: Array<{ calEntry: ContentCalendarFile['entries'][number]; artifact: StagedPostArtifact }> = [];
+
+    const orderedEntries = [...calendar.entries].sort((a, b) => {
+      if (a.date !== b.date) return a.date.localeCompare(b.date);
+      return a.topicId.localeCompare(b.topicId);
+    });
+
+    for (const calEntry of orderedEntries) {
+      if (calEntry.status === 'published') {
+        if (options?.slug && calEntry.slug === options.slug) {
+          skippedReasons.push(`${options.slug} already published (idempotent skip).`);
+        }
+        continue;
+      }
+      if (calEntry.status === 'quarantined' || calEntry.status === 'archived') continue;
+
+      const artifact = byTopicId.get(calEntry.topicId) ?? (calEntry.slug ? bySlug.get(calEntry.slug) : undefined);
+      if (options?.slug && artifact?.draft.slug !== options.slug) continue;
+
+      if (!forceFuture && !isDueOnOrBefore(calEntry.date, todayYmd)) {
+        if (artifact || options?.slug) {
+          skippedReasons.push(
+            `${artifact?.draft.slug || calEntry.topicId} scheduled for ${calEntry.date} > ${todayYmd} (${config.timezone}) — waiting for exact scheduled date.`,
+          );
+        }
+        continue;
+      }
+
+      if (!artifact) {
+        skippedReasons.push(
+          `${calEntry.topicId} is due (${calEntry.date}) but has no staged draft yet — run blog:generate --due first.`,
+        );
+        continue;
+      }
+
+      dueCandidates.push({ calEntry, artifact });
+    }
+
+    if (dueCandidates.length === 0) {
+      return {
+        publishedSlugs: [],
+        skippedReasons:
+          skippedReasons.length > 0
+            ? skippedReasons
+            : [`No posts due on or before ${todayYmd} (${config.timezone}).`],
+      };
     }
 
     const supabase = options?.dryRun ? null : getSupabaseAdmin();
@@ -143,19 +226,19 @@ export async function runPublish(options?: {
       );
     }
 
+    const publishSlice =
+      typeof options?.maxPosts === 'number' && options.maxPosts > 0
+        ? dueCandidates.slice(0, options.maxPosts)
+        : allDue
+          ? dueCandidates
+          : dueCandidates.slice(0, config.maxPostsPerRun || 1);
+
     const publishedSlugs: string[] = [];
-    const skippedReasons: string[] = [];
     const indexNowUrls: string[] = [];
     const siteOrigin = (process.env.VITE_SITE_URL || 'https://researchpeptide.eu').replace(/\/+$/, '');
 
-    for (const artifact of draftFiles.slice(0, config.maxPostsPerRun || 1)) {
+    for (const { calEntry, artifact } of publishSlice) {
       const { slug } = artifact.draft;
-      // Idempotency guard: never re-publish an already-published calendar entry unless explicitly needs-refresh
-      const calEntry = calendar.entries.find((e) => e.topicId === artifact.topic.id);
-      if (calEntry?.status === 'published') {
-        skippedReasons.push(`${slug} already published (idempotent skip).`);
-        continue;
-      }
 
       // Mandatory final quality-gate verification right before publishing (never bypass quarantine)
       const recheck = await runQualityGates({
@@ -169,15 +252,19 @@ export async function runPublish(options?: {
       if (!recheck.passed) {
         const reason = recheck.failures.join(' | ');
         skippedReasons.push(`${slug} blocked at publish gate: ${reason}`);
-        if (calEntry) {
-          calEntry.status = 'quarantined';
-          calEntry.quarantineReason = reason;
+        calEntry.status = 'quarantined';
+        calEntry.quarantineReason = reason;
+        const qTopic = queue.topics.find((t) => t.id === artifact.topic.id);
+        if (qTopic) {
+          qTopic.status = 'quarantined';
+          qTopic.lastError = reason;
         }
         continue;
       }
 
       const finalMarkdown = assemblePublishMarkdown(artifact, config.aiDisclosure);
       const nowIso = new Date().toISOString();
+      const publishIso = scheduledPublishTimestampIso(calEntry.date, config.publishTime, config.timezone);
       const publicPath = `/blog/${slug}`;
 
       if (!options?.dryRun && supabase) {
@@ -187,6 +274,7 @@ export async function runPublish(options?: {
             title: artifact.draft.title,
             content: finalMarkdown,
             image_url: artifact.images[0]?.publicUrl || null,
+            created_at: publishIso,
             updated_at: nowIso,
           },
           { onConflict: 'id' },
@@ -221,17 +309,21 @@ export async function runPublish(options?: {
       if (qTopic) {
         qTopic.status = 'published';
         qTopic.url = publicPath;
-        qTopic.publishAt = nowIso.slice(0, 10);
+        qTopic.publishAt = calEntry.date;
         qTopic.updatedAt = nowIso;
       }
-      if (calEntry) {
-        calEntry.status = 'published';
-        calEntry.title = artifact.draft.title;
-        calEntry.slug = slug;
-        calEntry.url = publicPath;
-        calEntry.publishedAt = nowIso;
-        calEntry.updatedAt = nowIso;
-      }
+      calEntry.status = 'published';
+      calEntry.title = artifact.draft.title;
+      calEntry.slug = slug;
+      calEntry.url = publicPath;
+      calEntry.excerpt = artifact.draft.excerpt;
+      calEntry.wordCount = recheck.wordCount;
+      calEntry.featuredImage = artifact.images[0]?.publicUrl || calEntry.featuredImage || null;
+      calEntry.imageLinks = artifact.images.map((i) => i.publicUrl);
+      calEntry.gateResults = { passed: true, failedGates: [], checkedAt: recheck.checkedAt };
+      calEntry.quarantineReason = null;
+      calEntry.publishedAt = publishIso;
+      calEntry.updatedAt = nowIso;
 
       publishedSlugs.push(slug);
       indexNowUrls.push(`${siteOrigin}/en${publicPath}`);
@@ -243,13 +335,13 @@ export async function runPublish(options?: {
       await triggerVercelDeployHook();
     }
 
-    writeJsonFile(TOPIC_QUEUE_PATH, { ...queue, updatedAt: new Date().toISOString() });
-    writeJsonFile(CALENDAR_JSON_PATH, { ...calendar, generatedAt: new Date().toISOString() });
-    writeReadableCalendarMarkdown(calendar, CALENDAR_MD_PATH);
+    writeJsonFile(queuePath, { ...queue, updatedAt: new Date().toISOString() });
+    writeJsonFile(calendarJsonPath, { ...calendar, generatedAt: new Date().toISOString() });
+    writeReadableCalendarMarkdown(calendar, calendarMdPath);
 
     runState.lastPublishAt = publishedSlugs.length > 0 ? new Date().toISOString() : runState.lastPublishAt;
     runState.lastRunStatus = 'ok';
-    saveRunState(runState);
+    saveRunState(runState, runStatePath);
 
     return { publishedSlugs, skippedReasons };
   });
@@ -260,10 +352,14 @@ if (isMain) {
   const argv = process.argv.slice(2);
   const dryRun = argv.includes('--dry-run');
   const forceApprovalOverride = argv.includes('--force-approval-override');
+  const forceFuture = argv.includes('--force-future');
+  const allDue = argv.includes('--all-due') || !argv.includes('--single');
   const slugIdx = argv.indexOf('--slug');
   const slug = slugIdx !== -1 ? argv[slugIdx + 1] : undefined;
+  const todayIdx = argv.indexOf('--today');
+  const today = todayIdx !== -1 ? argv[todayIdx + 1] : undefined;
 
-  runPublish({ slug, dryRun, forceApprovalOverride })
+  runPublish({ slug, dryRun, forceApprovalOverride, allDue, forceFuture, today })
     .then((res) => {
       console.log(
         `[blog:publish] Published=${res.publishedSlugs.length} (${res.publishedSlugs.join(', ') || 'none'}) | Skipped=${res.skippedReasons.length}`,

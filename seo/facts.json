@@ -20,15 +20,20 @@
     "shippingOrigin": "Netherlands (EU)",
     "wholesale": {
       "enabled": true,
-      "moqUnits": 10,
+      "moqUnits": 6,
+      "minimumOrderEur": 100,
+      "minimumOrderGbp": 100,
+      "freeShippingMinUnits": 25,
       "tiers": [
-        { "id": "retail", "label": "Retail", "minQty": 1, "maxQty": 9, "discountPercent": 0 },
-        { "id": "bulk-1", "label": "Bulk 1", "minQty": 10, "maxQty": 49, "discountPercent": 5 },
-        { "id": "bulk-2", "label": "Bulk 2", "minQty": 50, "maxQty": 99, "discountPercent": 10 },
-        { "id": "bulk-3", "label": "Bulk 3", "minQty": 100, "maxQty": null, "discountPercent": 15 }
+        { "id": "retail", "label": "Retail", "minQty": 1, "maxQty": 5, "discountPercent": 0 },
+        { "id": "bulk-1", "label": "Bulk 1", "minQty": 6, "maxQty": 11, "discountPercent": 10 },
+        { "id": "bulk-2", "label": "Bulk 2", "minQty": 12, "maxQty": 24, "discountPercent": 15 },
+        { "id": "bulk-3", "label": "Bulk 3", "minQty": 25, "maxQty": 49, "discountPercent": 20, "freeShipping": true },
+        { "id": "bulk-4", "label": "Bulk 4", "minQty": 50, "maxQty": 99, "discountPercent": 25, "freeShipping": true },
+        { "id": "bulk-5", "label": "Bulk 5", "minQty": 100, "maxQty": null, "discountPercent": 30, "freeShipping": true }
       ],
       "maxOrderCap": null,
-      "notes": "No artificial maximum quantity limits on bulk catalog orders; 5%, 10%, and 15% tier discounts apply automatically across variants."
+      "notes": "No artificial maximum quantity limits on bulk catalog orders; 10% to 30% automatic mix-and-match tier discounts apply starting at 6 units, with free EU/UK shipping from 25+ units and a €100 / £100 minimum order."
     }
   },
   "qualityTesting": {
@@ -59,7 +64,7 @@
   "verifiedFacts": [
     "Research Peptides EU B.V. operates from Vivaldistraat 19, 5283 KP Boxtel, North Brabant, Netherlands.",
     "All storefront and wholesale prices are denominated in EUR.",
-    "Standard bulk volume tiers offer 5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units with no maximum order quantity limit.",
+    "Standard bulk volume tiers offer 10% off at 6–11 units, 15% off at 12–24 units, 20% off at 25–49 units, 25% off at 50–99 units, and 30% off at 100+ units with free EU/UK shipping from 25+ units, €100 / £100 minimum order, and no maximum order quantity limit.",
     "Third-party analytical documentation includes RP-HPLC purity chromatograms and mass spectrometry molecular weight confirmation via the /coas library.",
     "The Research Peptides EU Reconstitution Calculator (/peptide-calculator) assists laboratory researchers with concentration and diluent math.",
     "Pre-filled research pens, lyophilized sterile vials, bacteriostatic water, and encapsulated compounds are organized across dedicated EU catalog categories.",

@@ -1,6 +1,6 @@
 # Research Peptides EU — Auto Blog Content Calendar
 
-- **Generated:** 2026-12-20T21:01:47.590Z
+- **Generated:** 2026-12-25T18:40:47.798Z
 - **Cadence:** 3 posts/week (Europe/Amsterdam)
 - **Horizon:** 12 weeks (36 entries)
 
@@ -8,9 +8,9 @@
 
 | Week | Date | Status | Primary Keyword | Content Type | Title / Topic | Target | URL |
 |---:|---|---|---|---|---|---|---|
-| 1 | 2026-12-21 | `planned` | buy research peptides | buying-guide | Buy Research Peptides: European Laboratory Procurement Guide | `/shop` | [view](/blog/buy-research-peptides-european-laboratory-procurement-guide) |
-| 1 | 2026-12-23 | `planned` | peptide storage stability | how-to-guide | Winter Cold-Chain Dispatch: Year-End Peptide Stability in EU Labs | `/deals` | — |
-| 1 | 2026-12-25 | `planned` | peptide wholesale | comparison | Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs | `/wholesale` | — |
+| 1 | 2026-12-21 | `published` | buy research peptides | buying-guide | Buy Research Peptides: European Laboratory Procurement Guide | `/shop` | [view](/blog/buy-research-peptides-european-laboratory-procurement-guide) |
+| 1 | 2026-12-23 | `published` | peptide storage stability | how-to-guide | Winter Cold-Chain Dispatch: Year-End Peptide Stability in E... | `/deals` | [view](/blog/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs) |
+| 1 | 2026-12-25 | `published` | peptide wholesale | comparison | Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs | `/wholesale` | [view](/blog/peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs) |
 | 2 | 2026-12-28 | `planned` | peptide wholesale | buying-guide | Peptide Wholesale: European Laboratory Procurement Guide | `/wholesale` | — |
 | 2 | 2026-12-30 | `planned` | buy research peptides | how-to-guide | How Labs Verify Buy Research Peptides Stability, COAs & Dilution | `/shop` | — |
 | 2 | 2027-01-01 | `planned` | peptide testing uk | comparison | Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs | `/coas` | [view](/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs) |
@@ -47,27 +47,6 @@
 
 ## Weekly PM Promotion Checklists (Next 6 Planned)
 
-### Week 1 · 2026-12-21 — Buy Research Peptides: European Laboratory Procurement Guide
-- Target page: `/shop` | Keyword: `buy research peptides`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share Buy Research Peptides: European Laboratory Procurement Guide with EUR laboratory buyers; highlight /shop & COA proof.
-
-### Week 1 · 2026-12-23 — Winter Cold-Chain Dispatch: Year-End Peptide Stability in EU Labs
-- Target page: `/deals` | Keyword: `peptide storage stability`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share Winter Cold-Chain Dispatch: Year-End Peptide Stability in EU Labs with EUR laboratory buyers; highlight /deals & COA proof.
-
-### Week 1 · 2026-12-25 — Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs
-- Target page: `/wholesale` | Keyword: `peptide wholesale`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs with EUR laboratory buyers; highlight /wholesale & COA proof.
-
 ### Week 2 · 2026-12-28 — Peptide Wholesale: European Laboratory Procurement Guide
 - Target page: `/wholesale` | Keyword: `peptide wholesale`
 - [ ] Social post (LinkedIn / X)
@@ -88,4 +67,25 @@
 - [ ] Customer laboratory email digest
 - [ ] B2B wholesale WhatsApp update
 - Note: Share Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs with EUR laboratory buyers; highlight /coas & COA proof.
+
+### Week 3 · 2027-01-04 — Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist
+- Target page: `/deals` | Keyword: `buy research peptides`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist with EUR laboratory buyers; highlight /deals & COA proof.
+
+### Week 3 · 2027-01-06 — How Labs Verify Peptide Wholesale Stability, COAs & Dilution
+- Target page: `/wholesale` | Keyword: `peptide wholesale`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share How Labs Verify Peptide Wholesale Stability, COAs & Dilution with EUR laboratory buyers; highlight /wholesale & COA proof.
+
+### Week 3 · 2027-01-08 — Bacteriostatic Water Formats & Bulk Tiers Compared for EU Labs
+- Target page: `/product/bacteriostatic-water` | Keyword: `bacteriostatic water`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share Bacteriostatic Water Formats & Bulk Tiers Compared for EU Labs with EUR laboratory buyers; highlight /product/bacteriostatic-water & COA proof.
 

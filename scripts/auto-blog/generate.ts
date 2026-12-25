@@ -1,9 +1,12 @@
 import 'dotenv/config';
+import fs from 'fs';
 import path from 'path';
 import {
   SEO_DIR,
   assertKillSwitchActive,
   checkWeeklyCaps,
+  getDateInTimezone,
+  isDueOnOrBefore,
   loadBlogConfig,
   loadRunState,
   recordUsage,
@@ -27,19 +30,41 @@ function parseArgs(argv: string[]) {
   let count = 1;
   let dryRun = false;
   let mock = false;
+  let dueOnly = false;
+  let regenerate = false;
   let topicId: string | undefined;
+  let today: string | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--dry-run') dryRun = true;
     else if (arg === '--mock') mock = true;
+    else if (arg === '--due') dueOnly = true;
+    else if (arg === '--regenerate') regenerate = true;
     else if (arg === '--count' && argv[i + 1]) {
       count = Math.max(1, Math.min(10, Number(argv[++i]) || 1));
     } else if (arg === '--topic' && argv[i + 1]) {
       topicId = argv[++i];
+    } else if (arg === '--today' && argv[i + 1]) {
+      today = argv[++i];
     }
   }
-  return { count, dryRun, mock, topicId };
+  return { count, dryRun, mock, dueOnly, regenerate, topicId, today };
+}
+
+function findPassingDraftByTopicId(draftsDir: string, topicId: string): { path: string; artifact: StagedPostArtifact } | null {
+  if (!fs.existsSync(draftsDir)) return null;
+  let latest: { path: string; artifact: StagedPostArtifact } | null = null;
+  for (const file of fs.readdirSync(draftsDir)) {
+    if (!file.endsWith('.json')) continue;
+    const fullPath = path.join(draftsDir, file);
+    const artifact = readJsonOrNull<StagedPostArtifact>(fullPath);
+    if (!artifact || artifact.topic?.id !== topicId || !artifact.gateReport?.passed) continue;
+    if (!latest || String(artifact.generatedAt || '') >= String(latest.artifact.generatedAt || '')) {
+      latest = { path: fullPath, artifact };
+    }
+  }
+  return latest;
 }
 
 function loadExistingCorpus(): Array<{ slug: string; title: string; content: string; primaryKeyword?: string; intent?: string }> {
@@ -63,7 +88,10 @@ export async function runGenerator(options?: {
   count?: number;
   dryRun?: boolean;
   mock?: boolean;
+  dueOnly?: boolean;
+  regenerate?: boolean;
   topicId?: string;
+  today?: string;
 }): Promise<{
   staged: StagedPostArtifact[];
   quarantined: Array<{ topicId: string; failures: string[] }>;
@@ -79,7 +107,9 @@ export async function runGenerator(options?: {
 
   const dryRun = options?.dryRun ?? false;
   const mock = options?.mock ?? false;
-  const targetCount = options?.count ?? config.maxPostsPerRun ?? 1;
+  const dueOnly = options?.dueOnly ?? false;
+  const regenerate = options?.regenerate ?? false;
+  const todayYmd = options?.today || getDateInTimezone(config.timezone);
 
   // Ensure queue & calendar exist
   let queue = readJsonOrNull<TopicQueueFile>(TOPIC_QUEUE_PATH);
@@ -90,19 +120,50 @@ export async function runGenerator(options?: {
   const calendar = readJsonFile<ContentCalendarFile>(CALENDAR_JSON_PATH);
   const existingCorpus = loadExistingCorpus();
 
-  const candidates: TopicItem[] = (options?.topicId
-    ? queue.topics.filter((t) => t.id === options.topicId)
-    : queue.topics.filter((t) => t.status === 'scheduled' || t.status === 'queued' || t.status === 'needs-refresh')
-  ).sort((a, b) => {
-    const aScheduled = a.publishAt ? Date.parse(a.publishAt) : Number.MAX_SAFE_INTEGER;
-    const bScheduled = b.publishAt ? Date.parse(b.publishAt) : Number.MAX_SAFE_INTEGER;
-    if (aScheduled !== bScheduled) return aScheduled - bScheduled;
-    return b.priority - a.priority;
-  });
+  let candidates: TopicItem[] = [];
+  if (options?.topicId) {
+    candidates = queue.topics.filter((t) => t.id === options.topicId);
+  } else if (dueOnly) {
+    const dueEntries = calendar.entries
+      .filter(
+        (e) =>
+          isDueOnOrBefore(e.date, todayYmd) &&
+          e.status !== 'published' &&
+          e.status !== 'quarantined' &&
+          e.status !== 'archived',
+      )
+      .sort((a, b) => a.date.localeCompare(b.date) || a.topicId.localeCompare(b.topicId));
+
+    if (dueEntries.length === 0) {
+      return { staged: [], quarantined: [] };
+    }
+
+    const topicById = new Map(queue.topics.map((t) => [t.id, t]));
+    candidates = dueEntries
+      .map((e) => {
+        const t = topicById.get(e.topicId);
+        if (!t) return null;
+        return { ...t, publishAt: e.date };
+      })
+      .filter((t): t is TopicItem => Boolean(t));
+  } else {
+    candidates = queue.topics
+      .filter((t) => t.status === 'scheduled' || t.status === 'queued' || t.status === 'needs-refresh')
+      .sort((a, b) => {
+        const aScheduled = a.publishAt ? Date.parse(a.publishAt) : Number.MAX_SAFE_INTEGER;
+        const bScheduled = b.publishAt ? Date.parse(b.publishAt) : Number.MAX_SAFE_INTEGER;
+        if (aScheduled !== bScheduled) return aScheduled - bScheduled;
+        return b.priority - a.priority;
+      });
+  }
 
   if (candidates.length === 0) {
+    if (dueOnly) return { staged: [], quarantined: [] };
     throw new Error('No scheduled or queued topics found in seo/topic-queue.json.');
   }
+
+  const rawTargetCount = options?.count ?? (dueOnly ? Math.max(candidates.length, config.maxPostsPerRun ?? 1) : config.maxPostsPerRun ?? 1);
+  const targetCount = dueOnly ? Math.min(10, Math.max(candidates.length, rawTargetCount)) : rawTargetCount;
 
   const staged: StagedPostArtifact[] = [];
   const quarantined: Array<{ topicId: string; failures: string[] }> = [];
@@ -112,8 +173,58 @@ export async function runGenerator(options?: {
 
   // Try candidates until targetCount passing drafts are staged (quarantining failures and advancing)
   while (staged.length < targetCount && cursor < maxIterations) {
-    const topic = candidates[cursor];
+    const candidate = candidates[cursor];
     cursor += 1;
+
+    const topic = queue.topics.find((t) => t.id === candidate.id) ?? candidate;
+    const calEntry = calendar.entries.find((e) => e.topicId === topic.id);
+
+    // When dueOnly is active and not regenerating, reuse valid passing staged drafts on disk
+    if (dueOnly && !regenerate) {
+      const existingDraft = findPassingDraftByTopicId(DRAFTS_DIR, topic.id);
+      if (existingDraft) {
+        const recheck = await runQualityGates({
+          draft: existingDraft.artifact.draft,
+          topic: existingDraft.artifact.topic,
+          images: existingDraft.artifact.images,
+          config,
+          existingPosts: existingCorpus,
+          verifyHttp: false,
+        });
+        if (recheck.passed) {
+          const syncIso = new Date().toISOString();
+          if (!dryRun) {
+            topic.status = 'drafting';
+            topic.url = `/blog/${existingDraft.artifact.draft.slug}`;
+            if (calEntry?.date) topic.publishAt = calEntry.date;
+            topic.updatedAt = syncIso;
+            if (calEntry) {
+              calEntry.status = 'drafting';
+              calEntry.title = existingDraft.artifact.draft.title;
+              calEntry.slug = existingDraft.artifact.draft.slug;
+              calEntry.url = `/blog/${existingDraft.artifact.draft.slug}`;
+              calEntry.excerpt = existingDraft.artifact.draft.excerpt;
+              calEntry.wordCount = recheck.wordCount;
+              calEntry.featuredImage = existingDraft.artifact.images[0]?.publicUrl || null;
+              calEntry.imageLinks = existingDraft.artifact.images.map((i) => i.publicUrl);
+              calEntry.gateResults = { passed: true, failedGates: [], checkedAt: recheck.checkedAt };
+              calEntry.quarantineReason = null;
+              calEntry.updatedAt = syncIso;
+            }
+          }
+          existingCorpus.push({
+            slug: existingDraft.artifact.draft.slug,
+            title: existingDraft.artifact.draft.title,
+            content: existingDraft.artifact.draft.bodyMarkdown,
+            primaryKeyword: topic.keyword,
+            intent: topic.intent,
+          });
+          staged.push(existingDraft.artifact);
+          console.log(`[blog:generate] Reusing passing staged draft for due topic "${topic.id}" (${existingDraft.artifact.draft.slug})`);
+          continue;
+        }
+      }
+    }
 
     const nowIso = new Date().toISOString();
     const research = await researchTopic(topic, config, mock);
@@ -154,7 +265,7 @@ export async function runGenerator(options?: {
 
       if (gateReport.passed) {
         passedArtifact = {
-          topic,
+          topic: { ...topic, publishAt: calEntry?.date ?? topic.publishAt },
           draft,
           images: imgResult.assets,
           gateReport,
@@ -172,8 +283,6 @@ export async function runGenerator(options?: {
         `[blog:generate] Attempt ${attempt}/${maxAttempts} failed gates for "${topic.id}": ${lastFailures.join(' | ')}`,
       );
     }
-
-    const calEntry = calendar.entries.find((e) => e.topicId === topic.id);
 
     if (passedArtifact) {
       const outPath = path.join(DRAFTS_DIR, `${passedArtifact.draft.slug}.json`);
