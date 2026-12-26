@@ -23,14 +23,66 @@ export default function Login() {
     setSuccess(null);
 
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       if (isSignUp) {
-        const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
-        if (signUpError) throw signUpError;
-        if (data.user) {
-          setSuccess('Account created. Check your email to confirm your address.');
+        if (password.length < 6) {
+          throw new Error('Password must be at least 6 characters long.');
         }
+
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: normalizedEmail, password }),
+        });
+
+        let payload: { success?: boolean; error?: string; fallbackToClient?: boolean; code?: string } = {};
+        try {
+          payload = (await res.json()) as typeof payload;
+        } catch {
+          payload = {};
+        }
+
+        if (res.ok && payload.success) {
+          const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+            email: normalizedEmail,
+            password,
+          });
+          if (!signInError && signInData.user) {
+            navigate('/profile');
+            return;
+          }
+          setIsSignUp(false);
+          setSuccess('Account created. You can now sign in with your email and password.');
+          return;
+        }
+
+        if (res.status === 503 && payload.fallbackToClient) {
+          const { data, error: signUpError } = await supabase.auth.signUp({
+            email: normalizedEmail,
+            password,
+          });
+          if (signUpError) {
+            if (/rate limit/i.test(signUpError.message)) {
+              throw new Error('Account signup is temporarily rate-limited. Please try again shortly or sign in with Google.');
+            }
+            throw signUpError;
+          }
+          if (data.session && data.user) {
+            navigate('/profile');
+            return;
+          }
+          if (data.user) {
+            setSuccess('Account created. Check your email to confirm your address.');
+            return;
+          }
+        }
+
+        throw new Error(payload.error || 'Sign up failed');
       } else {
-        const { data, error: loginError } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error: loginError } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
         if (loginError) throw loginError;
         if (data.user) navigate('/profile');
       }
@@ -129,12 +181,16 @@ export default function Login() {
                   id="login-password"
                   type="password"
                   autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                  minLength={isSignUp ? 6 : undefined}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-brand-400"
                 />
               </div>
+              {isSignUp ? (
+                <p className="mt-1.5 text-xs text-silver-400">Minimum 6 characters</p>
+              ) : null}
             </div>
 
             <Button type="submit" fullWidth size="lg" disabled={loading} className="gap-2">
@@ -152,7 +208,11 @@ export default function Login() {
           <p className="text-center mt-6">
             <button
               type="button"
-              onClick={() => setIsSignUp(!isSignUp)}
+              onClick={() => {
+                setIsSignUp((prev) => !prev);
+                setError(null);
+                setSuccess(null);
+              }}
               className="text-sm font-semibold text-brand-300 hover:text-white transition-colors"
             >
               {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}

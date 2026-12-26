@@ -2,6 +2,7 @@ import {
   renderNewsletterSubscribeAdminEmail,
   renderNewsletterSubscribeCustomerEmail
 } from '../_lib/emailTemplates.js';
+import { handleAuthSignup } from '../_lib/authSignupHandler.js';
 import { sendTransactionalEmail } from '../_lib/resendSend.js';
 
 function getAdminRecipient() {
@@ -13,6 +14,10 @@ function isValidEmail(email: string) {
 }
 
 export default async function handler(req: any, res: any) {
+  if (String(req.query?.scope || '') === 'auth-signup') {
+    return handleAuthSignup(req, res);
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
