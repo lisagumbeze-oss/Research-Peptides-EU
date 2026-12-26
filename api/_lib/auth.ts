@@ -88,3 +88,62 @@ export async function requireAdmin(req: any): Promise<AuthUser> {
   }
   return user;
 }
+
+/**
+ * Look up an existing Supabase user ID by exact email (case-insensitive).
+ * Checks public.users first, then falls back to Supabase Admin Auth API.
+ */
+export async function findUserIdByEmail(
+  email: string | null | undefined,
+  deps?: { fetchImpl?: typeof fetch; supabaseUrl?: string; serviceRoleKey?: string },
+): Promise<string | null> {
+  const normalized = typeof email === 'string' ? email.trim().toLowerCase() : '';
+  if (!normalized || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) return null;
+
+  const url = (deps?.supabaseUrl ?? supabaseUrl()).replace(/\/+$/, '');
+  const key = deps?.serviceRoleKey ?? supabaseServiceKey();
+  if (!url || !key) return null;
+
+  const fetchImpl = deps?.fetchImpl ?? fetch;
+
+  try {
+    const profileRes = await fetchImpl(
+      `${url}/rest/v1/users?email=ilike.${encodeURIComponent(normalized)}&select=id,email&limit=5`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+        },
+      },
+    );
+    if (profileRes.ok) {
+      const rows = (await profileRes.json()) as Array<{ id?: string; email?: string }>;
+      const match = rows.find((r) => typeof r?.email === 'string' && r.email.trim().toLowerCase() === normalized);
+      if (match?.id) return match.id;
+    }
+  } catch {
+    // Fall through to Admin Auth lookup
+  }
+
+  try {
+    const adminRes = await fetchImpl(
+      `${url}/auth/v1/admin/users?page=1&per_page=50&filter=${encodeURIComponent(normalized)}`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+        },
+      },
+    );
+    if (adminRes.ok) {
+      const data = (await adminRes.json()) as { users?: Array<{ id?: string; email?: string }> };
+      const users = Array.isArray(data?.users) ? data.users : [];
+      const match = users.find((u) => typeof u?.email === 'string' && u.email.trim().toLowerCase() === normalized);
+      if (match?.id) return match.id;
+    }
+  } catch {
+    // Non-blocking lookup
+  }
+
+  return null;
+}

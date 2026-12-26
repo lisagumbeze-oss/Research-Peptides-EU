@@ -1,4 +1,10 @@
-import { deleteOrderById, fetchOrderById, patchOrderFields } from '../_lib/neonOrders.js';
+import {
+  attachOrdersByEmailToUser,
+  deleteOrderById,
+  fetchOrderById,
+  normalizeEmail,
+  patchOrderFields,
+} from '../_lib/neonOrders.js';
 import { getUserFromRequest, isAdminUser, requireAdmin } from '../_lib/auth.js';
 import { handleOrderUpdates } from '../_lib/orderUpdatesHandler.js';
 
@@ -27,7 +33,18 @@ export default async function handler(req: any, res: any) {
       if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
       const admin = await isAdminUser(user);
       if (!admin && order.user_id !== user.id) {
-        return res.status(403).json({ success: false, error: 'Forbidden' });
+        const userEmail = normalizeEmail(user.email);
+        const orderEmail = normalizeEmail(order.shipping_address?.email);
+        if (!order.user_id && userEmail && orderEmail && userEmail === orderEmail) {
+          try {
+            await attachOrdersByEmailToUser(user.id, userEmail);
+            order.user_id = user.id;
+          } catch (linkErr) {
+            console.warn('orders/:id auto-attach skipped:', linkErr instanceof Error ? linkErr.message : String(linkErr));
+          }
+        } else {
+          return res.status(403).json({ success: false, error: 'Forbidden' });
+        }
       }
       return res.status(200).json({ success: true, order });
     } catch (error: unknown) {

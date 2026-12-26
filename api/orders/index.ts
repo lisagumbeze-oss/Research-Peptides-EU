@@ -1,5 +1,10 @@
-import { insertOrder, listOrders } from '../_lib/neonOrders.js';
-import { getUserFromRequest, isAdminUser } from '../_lib/auth.js';
+import {
+  attachOrdersByEmailToUser,
+  insertOrder,
+  listOrders,
+  normalizeEmail,
+} from '../_lib/neonOrders.js';
+import { findUserIdByEmail, getUserFromRequest, isAdminUser } from '../_lib/auth.js';
 import { recomputeOrderOnServer, OrderValidationError } from '../_lib/orderPricing.js';
 import { ensureWholesaleTables } from '../_lib/wholesaleRepo.js';
 
@@ -13,9 +18,16 @@ export default async function handler(req: any, res: any) {
         return res.status(401).json({ success: false, error: 'Unauthorized' });
       }
       const admin = await isAdminUser(user);
+      if (!admin && user.email) {
+        try {
+          await attachOrdersByEmailToUser(user.id, user.email);
+        } catch (linkErr) {
+          console.warn('orders GET auto-attach skipped:', linkErr instanceof Error ? linkErr.message : String(linkErr));
+        }
+      }
       const orders = admin
         ? await listOrders({ limit: 300 })
-        : await listOrders({ userId: user.id, limit: 100 });
+        : await listOrders({ userId: user.id, email: user.email, limit: 100 });
       return res.status(200).json({ success: true, orders });
     } catch (error: unknown) {
       console.error('orders GET:', error);
@@ -32,32 +44,45 @@ export default async function handler(req: any, res: any) {
         return res.status(400).json({ success: false, error: 'Invalid order id' });
       }
 
-      // Prefer authenticated user id when present; allow guest (null).
+      // Prefer authenticated user id when present; otherwise attach to an existing account matching the order email.
       const authUser = await getUserFromRequest(req);
-      const userId =
+      const shippingInput =
+        body.shipping_address && typeof body.shipping_address === 'object'
+          ? (body.shipping_address as Record<string, unknown>)
+          : {};
+
+      const authEmail = normalizeEmail(authUser?.email);
+      const submittedEmail = normalizeEmail(shippingInput.email);
+      const canonicalEmail = authEmail || submittedEmail;
+
+      let userId: string | null =
         authUser?.id ||
         (typeof body.user_id === 'string' && UUID_RE.test(body.user_id) ? body.user_id : null);
+
+      if (!userId && canonicalEmail) {
+        userId = await findUserIdByEmail(canonicalEmail);
+      }
 
       if (!Array.isArray(body.items) || body.items.length === 0) {
         return res.status(400).json({ success: false, error: 'items must be a non-empty array' });
       }
 
       await ensureWholesaleTables();
-      const shippingInput =
-        body.shipping_address && typeof body.shipping_address === 'object'
-          ? (body.shipping_address as Record<string, unknown>)
-          : {};
 
       const currency = typeof body.currency === 'string' ? body.currency : 'EUR';
       const recomputed = await recomputeOrderOnServer({
         rawItems: body.items,
-        shippingAddress: shippingInput,
+        shippingAddress: {
+          ...shippingInput,
+          ...(canonicalEmail ? { email: canonicalEmail } : {}),
+        },
         promoCode: typeof body.promo_code === 'string' ? body.promo_code : null,
         currency,
       });
 
       const canonicalShippingAddress = {
         ...shippingInput,
+        ...(canonicalEmail ? { email: canonicalEmail } : {}),
         shipping_method: recomputed.shippingMethodName,
         shipping_cost: recomputed.shippingCost,
         crypto_discount_percent: recomputed.cryptoDiscountPercent,

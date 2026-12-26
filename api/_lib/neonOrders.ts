@@ -12,6 +12,10 @@ const ALLOWED_PATCH_KEYS = new Set([
   'payment_status',
 ]);
 
+export function normalizeEmail(value: unknown): string {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
 function normalizeRow(row: Record<string, any> | null | undefined): Record<string, any> | null {
   if (!row) return null;
   return {
@@ -36,20 +40,51 @@ export async function fetchOrderById(orderId: string): Promise<Record<string, an
   return normalizeRow((rows[0] as Record<string, any>) || null);
 }
 
+export async function attachOrdersByEmailToUser(
+  userId: string,
+  email: string | null | undefined,
+): Promise<number> {
+  const normalized = normalizeEmail(email);
+  if (!userId || !normalized) return 0;
+  const sql = getNeonSql();
+  const rows = await sql`
+    UPDATE orders
+    SET user_id = ${userId}::uuid, updated_at = NOW()
+    WHERE user_id IS NULL
+      AND LOWER(TRIM(COALESCE(shipping_address->>'email', ''))) = ${normalized}
+    RETURNING id
+  `;
+  return rows.length;
+}
+
 export async function listOrders(opts?: {
   userId?: string | null;
+  email?: string | null;
   limit?: number;
 }): Promise<Record<string, any>[]> {
   const sql = getNeonSql();
   const limit = Math.min(Math.max(opts?.limit ?? 200, 1), 500);
   if (opts?.userId) {
-    const rows = await sql`
-      SELECT *
-      FROM orders
-      WHERE user_id = ${opts.userId}::uuid
-      ORDER BY created_at DESC
-      LIMIT ${limit}
-    `;
+    const normalizedEmail = normalizeEmail(opts.email);
+    const rows = normalizedEmail
+      ? await sql`
+          SELECT *
+          FROM orders
+          WHERE user_id = ${opts.userId}::uuid
+             OR (
+               user_id IS NULL
+               AND LOWER(TRIM(COALESCE(shipping_address->>'email', ''))) = ${normalizedEmail}
+             )
+          ORDER BY created_at DESC
+          LIMIT ${limit}
+        `
+      : await sql`
+          SELECT *
+          FROM orders
+          WHERE user_id = ${opts.userId}::uuid
+          ORDER BY created_at DESC
+          LIMIT ${limit}
+        `;
     return (rows as Record<string, any>[]).map((r) => normalizeRow(r)!);
   }
   const rows = await sql`

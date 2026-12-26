@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
+import { findUserIdByEmail } from '../api/_lib/auth';
 import { handleAuthSignup, resetSignupRateLimiter } from '../api/_lib/authSignupHandler';
+import { normalizeEmail } from '../api/_lib/neonOrders';
 
 function makeMockRes() {
   let statusCode = 200;
@@ -61,9 +63,10 @@ test('Rejects invalid email and short password with 400', async () => {
   assert.match(resShortPw.body.error, /at least 6 characters/i);
 });
 
-test('Creates confirmed user via Supabase Admin API, seeds profile, and sends welcome email', async () => {
+test('Creates confirmed user via Supabase Admin API, attaches email orders, seeds profile, and sends welcome email', async () => {
   const calls: Array<{ url: string; body: any }> = [];
   const emailsSent: Array<{ to: string; subject: string }> = [];
+  const attachedCalls: Array<{ userId: string; email: string }> = [];
 
   const mockFetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input);
@@ -79,6 +82,10 @@ test('Creates confirmed user via Supabase Admin API, seeds profile, and sends we
     supabaseUrl: 'https://example.supabase.co',
     serviceRoleKey: 'service-key',
     fetchImpl: mockFetch,
+    attachOrdersByEmail: async (userId, email) => {
+      attachedCalls.push({ userId, email });
+      return 2;
+    },
     sendEmail: async (params) => {
       emailsSent.push({ to: params.to, subject: params.subject });
       return { sent: true, resendId: 'email-1' };
@@ -88,7 +95,9 @@ test('Creates confirmed user via Supabase Admin API, seeds profile, and sends we
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.success, true);
   assert.equal(res.body.emailSent, true);
+  assert.equal(res.body.linkedOrdersCount, 2);
   assert.deepEqual(res.body.user, { id: 'user-123', email: 'lab@example.eu' });
+  assert.deepEqual(attachedCalls, [{ userId: 'user-123', email: 'lab@example.eu' }]);
 
   const adminCall = calls.find((c) => c.url.endsWith('/auth/v1/admin/users'));
   assert.ok(adminCall, 'Should call Supabase Admin users endpoint');
@@ -119,7 +128,7 @@ test('Returns 409 already_registered when Supabase reports duplicate email', asy
   assert.match(res.body.error, /already exists/i);
 });
 
-test('Welcome email failure is non-blocking and still returns 200', async () => {
+test('Welcome email and order-attach failures are non-blocking and still return 200', async () => {
   const mockFetch = (async (input: string | URL | Request) => {
     const url = String(input);
     if (url.endsWith('/auth/v1/admin/users')) {
@@ -133,6 +142,9 @@ test('Welcome email failure is non-blocking and still returns 200', async () => 
     supabaseUrl: 'https://example.supabase.co',
     serviceRoleKey: 'service-key',
     fetchImpl: mockFetch,
+    attachOrdersByEmail: async () => {
+      throw new Error('Neon temporarily unreachable');
+    },
     sendEmail: async () => {
       throw new Error('Resend outage');
     },
@@ -141,6 +153,7 @@ test('Welcome email failure is non-blocking and still returns 200', async () => 
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.success, true);
   assert.equal(res.body.emailSent, false);
+  assert.equal(res.body.linkedOrdersCount, 0);
 });
 
 test('Rate limiter blocks the 11th signup attempt from the same IP within 15 minutes', async () => {
@@ -159,6 +172,7 @@ test('Rate limiter blocks the 11th signup attempt from the same IP within 15 min
       supabaseUrl: 'https://example.supabase.co',
       serviceRoleKey: 'service-key',
       fetchImpl: mockFetch,
+      attachOrdersByEmail: async () => 0,
       sendEmail: async () => ({ sent: true }),
       nowMs: now + i * 1000,
     });
@@ -175,4 +189,46 @@ test('Rate limiter blocks the 11th signup attempt from the same IP within 15 min
   });
   assert.equal(blocked.statusCode, 429);
   assert.match(blocked.body.error, /too many signup attempts/i);
+});
+
+test('normalizeEmail trims and lowercases emails safely', () => {
+  assert.equal(normalizeEmail('  Alice@Lab.EU '), 'alice@lab.eu');
+  assert.equal(normalizeEmail(null), '');
+  assert.equal(normalizeEmail(undefined), '');
+});
+
+test('findUserIdByEmail matches existing account via public.users or Supabase Admin Auth fallback', async () => {
+  const fromProfile = await findUserIdByEmail('  Existing@Lab.EU ', {
+    supabaseUrl: 'https://example.supabase.co',
+    serviceRoleKey: 'service-key',
+    fetchImpl: (async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('/rest/v1/users')) {
+        return new Response(JSON.stringify([{ id: 'uid-profile-1', email: 'existing@lab.eu' }]), { status: 200 });
+      }
+      return new Response(JSON.stringify({ users: [] }), { status: 200 });
+    }) as typeof fetch,
+  });
+  assert.equal(fromProfile, 'uid-profile-1');
+
+  const fromAdminAuth = await findUserIdByEmail('AuthOnly@Lab.EU', {
+    supabaseUrl: 'https://example.supabase.co',
+    serviceRoleKey: 'service-key',
+    fetchImpl: (async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('/rest/v1/users')) {
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
+      return new Response(
+        JSON.stringify({
+          users: [
+            { id: 'uid-other', email: 'other@lab.eu' },
+            { id: 'uid-auth-2', email: 'authonly@lab.eu' },
+          ],
+        }),
+        { status: 200 },
+      );
+    }) as typeof fetch,
+  });
+  assert.equal(fromAdminAuth, 'uid-auth-2');
 });

@@ -1,4 +1,5 @@
 import { safeHtml } from './safeHtml.js';
+import { attachOrdersByEmailToUser } from './neonOrders.js';
 import { sendTransactionalEmail, type TransactionalSendResult } from './resendSend.js';
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -125,6 +126,7 @@ export interface AuthSignupDeps {
   nowMs?: number;
   supabaseUrl?: string;
   serviceRoleKey?: string;
+  attachOrdersByEmail?: (userId: string, email: string) => Promise<number>;
 }
 
 export async function handleAuthSignup(req: any, res: any, deps?: AuthSignupDeps) {
@@ -170,6 +172,7 @@ export async function handleAuthSignup(req: any, res: any, deps?: AuthSignupDeps
 
   const fetchImpl = deps?.fetchImpl ?? fetch;
   const sendEmail = deps?.sendEmail ?? sendTransactionalEmail;
+  const attachOrders = deps?.attachOrdersByEmail ?? attachOrdersByEmailToUser;
 
   try {
     const createRes = await fetchImpl(`${supabaseUrl}/auth/v1/admin/users`, {
@@ -246,6 +249,14 @@ export async function handleAuthSignup(req: any, res: any, deps?: AuthSignupDeps
       console.warn('auth-signup profile seed skipped:', profileErr instanceof Error ? profileErr.message : String(profileErr));
     }
 
+    // Non-blocking attachment of any existing guest orders placed with this email
+    let linkedOrdersCount = 0;
+    try {
+      linkedOrdersCount = await attachOrders(userId, email);
+    } catch (linkErr) {
+      console.warn('auth-signup order attachment skipped:', linkErr instanceof Error ? linkErr.message : String(linkErr));
+    }
+
     // Non-blocking Resend welcome email
     let emailSent = false;
     try {
@@ -265,6 +276,7 @@ export async function handleAuthSignup(req: any, res: any, deps?: AuthSignupDeps
       success: true,
       user: { id: userId, email },
       emailSent,
+      linkedOrdersCount,
     });
   } catch (err: unknown) {
     console.error('auth-signup handler error:', err);

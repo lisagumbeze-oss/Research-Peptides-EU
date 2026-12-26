@@ -17,6 +17,7 @@
     "qa:phase-f": "tsx scripts/phase-f-validate.ts",
     "db:test": "tsx server/scripts/test-db.ts",
     "db:migrate": "tsx server/scripts/migrate.ts",
+    "db:backfill:order-owners": "tsx scripts/backfill-order-owners.ts",
     "db:import:powder": "tsx server/scripts/import-peptide-powder-catalog.ts",
     "db:seed:supabase": "tsx scripts/supabase-seed-catalog.ts",
     "db:seed:supabase:wipe": "tsx scripts/supabase-seed-catalog.ts --wipe",

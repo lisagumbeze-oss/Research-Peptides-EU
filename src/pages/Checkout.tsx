@@ -343,6 +343,7 @@ export default function Checkout() {
         promo_code: orderPricing.promoCodeApplied || appliedPromoCode,
         shipping_address: {
           ...shipping,
+          email: (user?.email || shipping.email).trim().toLowerCase(),
           payment_method: paymentMethod,
           shipping_method_id: selectedMethod.id,
           shipping_method: selectedMethod.name,
