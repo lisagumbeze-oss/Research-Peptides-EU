@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "keywordsHash": "f75083b2d889015818484a94126146f71fc634f2973253e00d0d7306276f723f",
-  "updatedAt": "2026-12-25T18:41:12.374Z",
+  "updatedAt": "2026-12-27T21:50:21.317Z",
   "topics": [
     {
       "id": "buy-research-peptides-buying-guide",
@@ -52,7 +52,7 @@
       "status": "scheduled",
       "publishAt": "2026-12-28",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "winter-cold-chain-peptide-dispatch-eu-2026",
@@ -102,7 +102,7 @@
       "status": "scheduled",
       "publishAt": "2026-12-30",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-testing-uk-buying-guide",
@@ -127,7 +127,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-08",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "q1-2027-european-peptide-procurement-checklist",
@@ -150,7 +150,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-04",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bacteriostatic-water-buying-guide",
@@ -174,7 +174,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-15",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-wholesale-how-to-guide",
@@ -195,10 +195,10 @@
       ],
       "targetPage": "/wholesale",
       "priority": 94,
-      "status": "scheduled",
+      "status": "drafting",
       "publishAt": "2027-01-06",
-      "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "url": "/blog/how-labs-verify-peptide-wholesale-stability-coas-dilution",
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "buy-research-peptides-comparison",
@@ -224,7 +224,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-15",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-testing-uk-how-to-guide",
@@ -249,7 +249,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-13",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "retatrutide-research-peptide-buying-guide",
@@ -275,7 +275,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-11",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bacteriostatic-water-how-to-guide",
@@ -299,7 +299,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-20",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-pens-buying-guide",
@@ -324,7 +324,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-22",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-wholesale-comparison",
@@ -374,7 +374,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-18",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-testing-uk-comparison",
@@ -396,10 +396,10 @@
       ],
       "targetPage": "/coas",
       "priority": 88,
-      "status": "scheduled",
+      "status": "drafting",
       "publishAt": "2027-01-01",
-      "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "url": "/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "retatrutide-research-peptide-how-to-guide",
@@ -425,7 +425,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-27",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bacteriostatic-water-comparison",
@@ -449,7 +449,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-08",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "cjc-1295-ipamorelin-buying-guide",
@@ -473,7 +473,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-01",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-pens-how-to-guide",
@@ -498,7 +498,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-03",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bpc-157-research-peptide-buying-guide",
@@ -522,7 +522,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-08",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-suppliers-uk-how-to-guide",
@@ -547,7 +547,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-10",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "retatrutide-research-peptide-comparison",
@@ -573,7 +573,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-22",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "cjc-1295-ipamorelin-how-to-guide",
@@ -597,7 +597,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-17",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "oral-peptides-buying-guide",
@@ -618,9 +618,9 @@
       "targetPage": "/category/peptide-capsules",
       "priority": 82,
       "status": "scheduled",
-      "publishAt": "2027-03-01",
+      "publishAt": "2027-03-15",
       "url": null,
-      "updatedAt": "2026-12-14T07:21:31.872Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-pens-comparison",
@@ -645,7 +645,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-29",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bpc-157-research-peptide-how-to-guide",
@@ -669,7 +669,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-24",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-suppliers-uk-comparison",
@@ -694,7 +694,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-05",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "tirzepatide-research-peptide-buying-guide",
@@ -717,7 +717,7 @@
       "status": "scheduled",
       "publishAt": "2027-01-25",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "cjc-1295-ipamorelin-comparison",
@@ -741,7 +741,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-12",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "kpv-peptide-buying-guide",
@@ -787,7 +787,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-03",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "bpc-157-research-peptide-comparison",
@@ -811,7 +811,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-19",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "mots-c-peptide-research-buying-guide",
@@ -857,7 +857,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-10",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "cagrilintide-research-peptide-buying-guide",
@@ -901,9 +901,9 @@
       "targetPage": "/product/kpv",
       "priority": 74,
       "status": "scheduled",
-      "publishAt": "2027-03-03",
+      "publishAt": "2027-03-17",
       "url": null,
-      "updatedAt": "2026-12-14T07:21:31.872Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "oral-peptides-comparison",
@@ -926,7 +926,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-26",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "mots-c-peptide-research-how-to-guide",
@@ -995,7 +995,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-05",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "cagrilintide-research-peptide-how-to-guide",
@@ -1041,7 +1041,7 @@
       "status": "scheduled",
       "publishAt": "2027-02-01",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "kpv-peptide-comparison",
@@ -1064,7 +1064,7 @@
       "status": "scheduled",
       "publishAt": "2027-03-12",
       "url": null,
-      "updatedAt": "2026-12-20T21:01:47.590Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "mots-c-peptide-research-comparison",
@@ -1084,10 +1084,10 @@
       ],
       "targetPage": "/shop",
       "priority": 68,
-      "status": "queued",
-      "publishAt": null,
+      "status": "scheduled",
+      "publishAt": "2027-03-19",
       "url": null,
-      "updatedAt": "2026-12-11T03:01:32.034Z"
+      "updatedAt": "2026-12-27T21:50:21.317Z"
     },
     {
       "id": "peptide-reconstitution-calculator-buying-guide",
