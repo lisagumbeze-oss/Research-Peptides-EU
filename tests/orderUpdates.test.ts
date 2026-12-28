@@ -158,6 +158,36 @@ test('all 4 update types render branded HTML, plain text, deterministic hash, an
     structuredFields: { requestCategory: 'Address confirmation', question: 'Confirm apartment number?' },
   });
   assert.ok(req.html.includes('never ask for your password'));
+
+  // Preview-to-send hash stability: reusing stored signedOrderUrl yields identical hash,
+  // while changing order data changes the hash.
+  const stableUrl = 'https://researchpeptide.eu/en/orders?order=12345678&exp=1999999999&sig=abc123';
+  const previewRender = renderOrderUpdateEmail({
+    order: mockOrder,
+    type: 'tracking',
+    subtype: 'shipped',
+    structuredFields: { carrierCode: 'postnl', carrierLabel: 'PostNL', trackingNumber: '3S123' },
+    siteOrigin: 'https://researchpeptide.eu',
+    signedOrderUrl: stableUrl,
+  });
+  const sendRenderSameOrder = renderOrderUpdateEmail({
+    order: mockOrder,
+    type: 'tracking',
+    subtype: 'shipped',
+    structuredFields: { carrierCode: 'postnl', carrierLabel: 'PostNL', trackingNumber: '3S123' },
+    siteOrigin: 'https://researchpeptide.eu',
+    signedOrderUrl: stableUrl,
+  });
+  const sendRenderChangedOrder = renderOrderUpdateEmail({
+    order: { ...mockOrder, total_amount: 199.0 },
+    type: 'tracking',
+    subtype: 'shipped',
+    structuredFields: { carrierCode: 'postnl', carrierLabel: 'PostNL', trackingNumber: '3S123' },
+    siteOrigin: 'https://researchpeptide.eu',
+    signedOrderUrl: stableUrl,
+  });
+  assert.equal(sendRenderSameOrder.htmlHash, previewRender.htmlHash);
+  assert.notEqual(sendRenderChangedOrder.htmlHash, previewRender.htmlHash);
   assert.throws(() => validateSafeHttpsUrl('http://insecure.example.com'));
 });
 

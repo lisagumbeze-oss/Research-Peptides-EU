@@ -294,6 +294,7 @@ export async function handleOrderUpdates(req: any, res: any) {
       });
 
       const siteOrigin = getSiteOrigin(req);
+      const signedOrderUrl = buildSignedOrderUrl(siteOrigin, order.id);
       const rendered = renderOrderUpdateEmail({
         order: {
           id: order.id,
@@ -311,7 +312,7 @@ export async function handleOrderUpdates(req: any, res: any) {
         structuredFields: rawFields,
         attachmentNames: prepared.metadata.map((m) => m.name),
         siteOrigin,
-        signedOrderUrl: buildSignedOrderUrl(siteOrigin, order.id),
+        signedOrderUrl,
       });
 
       const [bounce, recentSameTypeAt] = await Promise.all([
@@ -334,6 +335,8 @@ export async function handleOrderUpdates(req: any, res: any) {
         note,
         structuredFields: rawFields,
         recipient: customerEmail,
+        siteOrigin,
+        signedOrderUrl,
         linkedStatusChange:
           typeof body.linkedStatusChange === 'string' && body.linkedStatusChange.trim()
             ? body.linkedStatusChange.trim().toLowerCase()
@@ -482,8 +485,13 @@ export async function handleOrderUpdates(req: any, res: any) {
         });
       }
 
-      // Re-render and verify preview-to-send content hash integrity
-      const siteOrigin = getSiteOrigin(req);
+      // Re-render using the preview's stored siteOrigin & signedOrderUrl so timestamped link signatures
+      // do not cause false-positive hash mismatches, while real order changes are still caught.
+      const siteOrigin = typeof p.siteOrigin === 'string' && p.siteOrigin ? p.siteOrigin : getSiteOrigin(req);
+      const signedOrderUrl =
+        typeof p.signedOrderUrl === 'string' && p.signedOrderUrl
+          ? p.signedOrderUrl
+          : buildSignedOrderUrl(siteOrigin, order.id);
       const rerendered = renderOrderUpdateEmail({
         order: {
           id: order.id,
@@ -501,7 +509,7 @@ export async function handleOrderUpdates(req: any, res: any) {
         structuredFields: p.structuredFields || {},
         attachmentNames: Array.isArray(p.attachmentsMeta) ? p.attachmentsMeta.map((m: any) => m.name) : [],
         siteOrigin,
-        signedOrderUrl: buildSignedOrderUrl(siteOrigin, order.id),
+        signedOrderUrl,
       });
       if (rerendered.htmlHash !== preview.rendered_html_hash) {
         return res.status(409).json({
