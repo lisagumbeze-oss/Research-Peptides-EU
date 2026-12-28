@@ -1,19 +1,19 @@
 {
   "lastPlanAt": "2026-12-27T21:50:21.317Z",
-  "lastGenerateAt": "2026-12-25T18:40:47.725Z",
+  "lastGenerateAt": "2026-12-28T18:19:59.267Z",
   "lastPublishAt": "2026-12-25T18:41:12.390Z",
-  "lastRunStatus": "ok",
+  "lastRunStatus": "quarantined",
   "lastError": null,
   "weeklyUsage": {
-    "weekKey": "2026-W52",
+    "weekKey": "2026-W53",
     "tokensUsed": 5550,
     "imagesGenerated": 0,
     "estimatedCostEur": 0,
-    "postsPublishedThisWeek": 3
+    "postsPublishedThisWeek": 0
   },
   "monthlyUsage": {
     "monthKey": "2026-12",
-    "tokensUsed": 5550,
+    "tokensUsed": 11100,
     "imagesGenerated": 0,
     "estimatedCostEur": 0,
     "postsPublished": 3

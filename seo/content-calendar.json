@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-27T21:50:21.317Z",
+  "generatedAt": "2026-12-28T18:19:59.267Z",
   "timezone": "Europe/Amsterdam",
   "postsPerWeek": 3,
   "totalWeeks": 12,
@@ -124,17 +124,23 @@
       "contentType": "buying-guide",
       "intent": "transactional",
       "targetPage": "/wholesale",
-      "status": "planned",
+      "status": "quarantined",
       "url": null,
       "slug": null,
       "excerpt": null,
       "wordCount": null,
-      "gateResults": null,
-      "quarantineReason": null,
+      "gateResults": {
+        "passed": false,
+        "failedGates": [
+          "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45)."
+        ],
+        "checkedAt": "2026-12-28T18:19:56.106Z"
+      },
+      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45).",
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-27T21:50:21.317Z",
+      "updatedAt": "2026-12-28T18:19:56.106Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,

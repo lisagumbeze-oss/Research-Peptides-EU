@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "keywordsHash": "f75083b2d889015818484a94126146f71fc634f2973253e00d0d7306276f723f",
-  "updatedAt": "2026-12-27T21:50:21.317Z",
+  "updatedAt": "2026-12-28T18:19:59.267Z",
   "topics": [
     {
       "id": "buy-research-peptides-buying-guide",
@@ -49,10 +49,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 98,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-28",
       "url": null,
-      "updatedAt": "2026-12-27T21:50:21.317Z"
+      "updatedAt": "2026-12-28T18:19:56.106Z",
+      "lastError": "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45)."
     },
     {
       "id": "winter-cold-chain-peptide-dispatch-eu-2026",

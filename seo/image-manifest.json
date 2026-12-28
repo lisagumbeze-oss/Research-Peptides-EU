@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-25T18:40:47.638Z",
+  "updatedAt": "2026-12-28T18:19:59.262Z",
   "images": [
     {
       "id": "buy-research-peptides-european-laboratory-procurement-guide:buy-research-peptides-european-laboratory-procurement-guide-featured",
@@ -46,12 +46,12 @@
       "width": 1200,
       "height": 630,
       "bytes": 10984,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Clean minimalist European biochemistry laboratory bench with sterile unlabeled borosilicate reagent vials, cool daylight reflections, clinical white and mist blue backdrop for peptide wholesale. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Sterile unlabeled laboratory glass vials arranged for peptide wholesale analytical testing",
       "dominantColor": "#d8e8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:00:34.059Z"
+      "createdAt": "2026-12-28T18:19:58.808Z"
     },
     {
       "id": "peptide-wholesale-european-laboratory-procurement-guide:peptide-wholesale-european-laboratory-procurement-guide-figure-1",
@@ -63,12 +63,12 @@
       "width": 960,
       "height": 540,
       "bytes": 8658,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Precision analytical RP-HPLC chromatography workstation with calibrated micropipettes and glass solvent flasks in bright laboratory daylight. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Analytical HPLC laboratory bench setup used for verifying bulk research peptides europe purity",
       "dominantColor": "#e8f8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:00:35.429Z"
+      "createdAt": "2026-12-28T18:19:59.261Z"
     },
     {
       "id": "how-labs-verify-buy-research-peptides-stability-coas-dilution:how-labs-verify-buy-research-peptides-stability-coas-dilution-featured",

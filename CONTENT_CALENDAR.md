@@ -11,7 +11,7 @@
 | 1 | 2026-12-21 | `published` | buy research peptides | buying-guide | Buy Research Peptides: European Laboratory Procurement Guide | `/shop` | [view](/blog/buy-research-peptides-european-laboratory-procurement-guide) |
 | 1 | 2026-12-23 | `published` | peptide storage stability | how-to-guide | Winter Cold-Chain Dispatch: Year-End Peptide Stability in E... | `/deals` | [view](/blog/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs) |
 | 1 | 2026-12-25 | `published` | peptide wholesale | comparison | Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs | `/wholesale` | [view](/blog/peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs) |
-| 1 | 2026-12-28 | `planned` | peptide wholesale | buying-guide | Peptide Wholesale: European Laboratory Procurement Guide | `/wholesale` | — |
+| 1 | 2026-12-28 | `quarantined` | peptide wholesale | buying-guide | Peptide Wholesale: European Laboratory Procurement Guide | `/wholesale` | — |
 | 1 | 2026-12-30 | `planned` | buy research peptides | how-to-guide | How Labs Verify Buy Research Peptides Stability, COAs & Dilution | `/shop` | — |
 | 1 | 2027-01-01 | `drafting` | peptide testing uk | comparison | Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs | `/coas` | [view](/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs) |
 | 2 | 2027-01-04 | `planned` | buy research peptides | buying-guide | Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist | `/deals` | — |
@@ -50,13 +50,6 @@
 
 ## Weekly PM Promotion Checklists (Next 6 Planned)
 
-### Week 1 · 2026-12-28 — Peptide Wholesale: European Laboratory Procurement Guide
-- Target page: `/wholesale` | Keyword: `peptide wholesale`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share Peptide Wholesale: European Laboratory Procurement Guide with EUR laboratory buyers; highlight /wholesale & COA proof.
-
 ### Week 1 · 2026-12-30 — How Labs Verify Buy Research Peptides Stability, COAs & Dilution
 - Target page: `/shop` | Keyword: `buy research peptides`
 - [ ] Social post (LinkedIn / X)
@@ -91,4 +84,11 @@
 - [ ] Customer laboratory email digest
 - [ ] B2B wholesale WhatsApp update
 - Note: Share Bacteriostatic Water Formats & Bulk Tiers Compared for EU Labs with EUR laboratory buyers; highlight /product/bacteriostatic-water & COA proof.
+
+### Week 3 · 2027-01-11 — Retatrutide Research Peptide: European Laboratory Procurement Guide
+- Target page: `/product/retatrutide` | Keyword: `retatrutide research peptide`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share Retatrutide Research Peptide: European Laboratory Procurement Guide with EUR laboratory buyers; highlight /product/retatrutide & COA proof.
 
