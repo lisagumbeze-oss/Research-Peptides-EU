@@ -1,10 +1,47 @@
-import { BookOpen, FlaskConical, ShieldCheck, Beaker } from 'lucide-react';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { BookOpen, FlaskConical, ShieldCheck, Beaker, ArrowRight } from 'lucide-react';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { Reveal } from '../design-system';
 import { staggerDelay } from '../design-system/motion';
 import { AnswerCapsule } from '../components/seo/AnswerCapsule';
 import { usePageSeo } from '../seo/SeoProvider';
+import { breadcrumbJsonLd, faqPageJsonLd } from '../seo/structuredData';
+import type { LocaleCode } from '../i18n/locales';
 import { HQ_LOCATION } from '../config/brand';
+
+const guideFaqs = [
+  {
+    question: 'How should lyophilized research peptides be stored in European laboratories?',
+    answer:
+      'Keep sealed lyophilized vials desiccated at -20 °C away from UV light for multi-month stability. After reconstitution with bacteriostatic water or sterile analytical buffer, partition into single-run aliquots to avoid repeated freeze-thaw cycles.',
+  },
+  {
+    question: 'How do researchers verify peptide purity before running an assay?',
+    answer:
+      'Match the vial lot code against the third-party Certificate of Analysis (COA) in our COA Library to confirm RP-HPLC chromatographic purity and ESI-MS monoisotopic mass verification.',
+  },
+  {
+    question: 'Which bulk discounts apply to laboratory orders across Europe and the UK?',
+    answer:
+      'Qualifying catalog compounds unlock automatic mix-and-match EUR wholesale tiers from 6 units (10% off) up to 100+ units (30% off) with free EU/UK shipping from 25+ units and no maximum quantity cap.',
+  },
+];
+
+const featuredCompounds = [
+  { label: 'Tirzepatide (incl. 100mg Vial)', to: '/product/tirzepatide' },
+  { label: 'Retatrutide (GLP-3)', to: '/product/retatrutide' },
+  { label: 'Tesamorelin', to: '/product/tesamorelin' },
+  { label: 'MOTS-c', to: '/product/mots-c' },
+  { label: 'GHK-Cu & GLOW Blend', to: '/product/ghk-cu' },
+  { label: 'IGF-1 LR3', to: '/product/igf-1-lr3' },
+  { label: 'Semax & Selank', to: '/product/semax' },
+  { label: 'Epithalon', to: '/product/epithalon' },
+  { label: '5-Amino-1MQ', to: '/product/5-amino-1mq' },
+  { label: 'Thymosin Alpha-1', to: '/product/thymosin-alpha-1' },
+  { label: 'DSIP & PT-141', to: '/product/dsip' },
+  { label: 'Bacteriostatic Water 10ml', to: '/product/bacteriostatic-water' },
+];
 
 const guideTopics = [
   {
@@ -30,12 +67,28 @@ const guideTopics = [
 ];
 
 export default function PeptideGuide() {
-  usePageSeo({
-    title: 'Peptide Guide | Research Peptides EU',
-    description:
-      'Practical guide to research peptides: fundamentals, storage, reconstitution, and quality verification for laboratory workflows.',
-    canonicalPath: '/peptide-guide',
-  });
+  const { i18n } = useTranslation();
+  const locale = i18n.language as LocaleCode;
+  const seoConfig = React.useMemo(
+    () => ({
+      title: 'Peptide Guide: Purity, Reconstitution & Lab Handling | Research Peptides EU',
+      description:
+        'Practical laboratory peptide guide: HPLC COA verification, lyophilized storage, bacteriostatic water reconstitution, and EU/UK research supply.',
+      canonicalPath: '/peptide-guide',
+      jsonLd: [
+        breadcrumbJsonLd(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'Peptide Guide', path: '/peptide-guide' },
+          ],
+          locale,
+        ),
+        faqPageJsonLd(guideFaqs),
+      ],
+    }),
+    [locale],
+  );
+  usePageSeo(seoConfig);
 
   return (
     <div className="bg-white min-h-screen pt-12 pb-24">
@@ -84,6 +137,41 @@ export default function PeptideGuide() {
             </Reveal>
           ))}
         </section>
+
+        <Reveal as="section" className="mb-14">
+          <h2 className="text-2xl font-black tracking-tight text-navy-950 mb-2">
+            Key Laboratory Reference Compounds
+          </h2>
+          <p className="text-sm text-gray-600 mb-6">
+            Direct catalog references for frequently researched lyophilized standards and reconstitution solvents:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {featuredCompounds.map((item) => (
+              <LocaleLink
+                key={item.to}
+                to={item.to}
+                className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm font-semibold text-navy-950 hover:border-brand-300 hover:text-brand-700 transition-colors"
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="h-4 w-4 text-brand-500 shrink-0" aria-hidden />
+              </LocaleLink>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="mb-14 space-y-4">
+          <h2 className="text-2xl font-black tracking-tight text-navy-950">
+            Laboratory Peptide FAQ
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {guideFaqs.map((item) => (
+              <article key={item.question} className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                <h3 className="text-sm font-bold text-navy-950 mb-2">{item.question}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal as="section" className="bg-slate-950 text-white rounded-[2.5rem] p-8 md:p-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

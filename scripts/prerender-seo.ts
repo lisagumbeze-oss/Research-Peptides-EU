@@ -81,7 +81,7 @@ const PAGE_META: Record<
   },
   '/shop': {
     titles: {
-      en: 'Buy Peptides Online UK & Europe | Research Catalog',
+      en: 'Buy Research Peptides UK & Europe | Tested Lab Catalog',
       nl: 'Research Chemicals Peptides Kopen | EU-Catalogus',
       de: 'Forschungspeptide kaufen | Peptide for Research Katalog',
       fr: 'Boutique European Peptide | Catalogue de recherche',
@@ -95,7 +95,7 @@ const PAGE_META: Record<
       es: 'Catálogo de péptidos de investigación',
     },
     blurb: {
-      en: 'Browse verified research compounds with COA documentation, EUR pricing, and EU-wide dispatch.',
+      en: 'Buy third-party HPLC-tested research peptides online in EUR — Tirzepatide, Retatrutide, Tesamorelin, GHK-Cu, MOTS-c, IGF-1 LR3, Semax & bacteriostatic water with Netherlands EU/UK dispatch.',
       nl: 'Bekijk geverifieerde research compounds met COA, EUR-prijzen en EU-verzending.',
       de: 'Geprüfte Forschungssubstanzen mit COA, EUR-Preisen und EU-Versand.',
       fr: 'Composés de recherche vérifiés avec COA, tarifs EUR et livraison UE.',
@@ -184,7 +184,7 @@ const PAGE_META: Record<
   },
   '/peptide-guide': {
     titles: {
-      en: 'Peptide Guide | Research Peptides EU',
+      en: 'Peptide Guide: Purity, Reconstitution & Lab Handling | Research Peptides EU',
       nl: 'Peptide-gids | Research Peptides EU',
       de: 'Peptid-Leitfaden | Research Peptides EU',
       fr: 'Guide des peptides | Research Peptides EU',
@@ -198,7 +198,7 @@ const PAGE_META: Record<
       es: 'Guía de investigación de péptidos',
     },
     blurb: {
-      en: 'Practical orientation for laboratory researchers: handling, documentation, and selecting research-grade peptides.',
+      en: 'Practical laboratory peptide guide: HPLC COA verification, lyophilized storage, bacteriostatic water reconstitution, and EU/UK research supply.',
       nl: 'Praktische oriëntatie voor laboratoriumonderzoekers.',
       de: 'Praktische Orientierung für Laborforscher.',
       fr: 'Orientation pratique pour chercheurs en laboratoire.',
@@ -276,7 +276,7 @@ const PAGE_META: Record<
   },
   '/coas': {
     titles: {
-      en: 'COA Library & Batch Purity Verification | Research Peptides EU',
+      en: 'COA Library & HPLC Peptide Testing Verification | Research Peptides EU',
       nl: 'COA-bibliotheek & Zuiverheidsverificatie | Research Peptides EU',
       de: 'COA-Bibliothek & Reinheitsprüfung | Research Peptides EU',
       fr: 'Bibliothèque COA & Pureté des Lots | Research Peptides EU',

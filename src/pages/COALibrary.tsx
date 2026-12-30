@@ -5,7 +5,7 @@ import { Reveal } from '../design-system';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { AnswerCapsule } from '../components/seo/AnswerCapsule';
 import { usePageSeo } from '../seo/SeoProvider';
-import { breadcrumbJsonLd } from '../seo/structuredData';
+import { breadcrumbJsonLd, faqPageJsonLd } from '../seo/structuredData';
 import type { LocaleCode } from '../i18n/locales';
 
 type COARow = {
@@ -17,11 +17,36 @@ type COARow = {
 };
 
 const coaRows: COARow[] = [
-  { product: 'BPC-157', batch: 'RP-2504-BPC', purity: '99.1%', testDate: '2026-04-22', lab: 'Independent UK Lab' },
-  { product: 'TB-500', batch: 'RP-2504-TB5', purity: '98.9%', testDate: '2026-04-19', lab: 'Independent UK Lab' },
-  { product: 'CJC-1295 (No DAC)', batch: 'RP-2504-CJC', purity: '99.3%', testDate: '2026-04-16', lab: 'Independent UK Lab' },
-  { product: 'Ipamorelin', batch: 'RP-2504-IPA', purity: '99.0%', testDate: '2026-04-14', lab: 'Independent UK Lab' },
-  { product: 'GHK-CU', batch: 'RP-2504-GHK', purity: '98.8%', testDate: '2026-04-12', lab: 'Independent UK Lab' },
+  { product: 'BPC-157', batch: 'RP-2504-BPC', purity: '99.1%', testDate: '2026-04-22', lab: 'Independent EU/UK Lab' },
+  { product: 'TB-500', batch: 'RP-2504-TB5', purity: '98.9%', testDate: '2026-04-19', lab: 'Independent EU/UK Lab' },
+  { product: 'Tirzepatide (incl. 100mg Vial)', batch: 'RP-2611-TIR', purity: '99.4%', testDate: '2026-11-18', lab: 'Independent EU/UK Lab' },
+  { product: 'Retatrutide (GLP-3)', batch: 'RP-2611-RET', purity: '99.2%', testDate: '2026-11-14', lab: 'Independent EU/UK Lab' },
+  { product: 'Tesamorelin', batch: 'RP-2611-TES', purity: '99.0%', testDate: '2026-11-09', lab: 'Independent EU/UK Lab' },
+  { product: 'MOTS-c', batch: 'RP-2610-MOT', purity: '99.1%', testDate: '2026-10-28', lab: 'Independent EU/UK Lab' },
+  { product: 'GHK-Cu (50mg / GLOW Blend)', batch: 'RP-2504-GHK', purity: '98.8%', testDate: '2026-04-12', lab: 'Independent EU/UK Lab' },
+  { product: 'IGF-1 LR3', batch: 'RP-2610-IGF', purity: '98.9%', testDate: '2026-10-21', lab: 'Independent EU/UK Lab' },
+  { product: 'Semax / Selank', batch: 'RP-2610-SMX', purity: '99.2%', testDate: '2026-10-16', lab: 'Independent EU/UK Lab' },
+  { product: 'Epithalon', batch: 'RP-2610-EPI', purity: '99.3%', testDate: '2026-10-11', lab: 'Independent EU/UK Lab' },
+  { product: 'CJC-1295 (No DAC)', batch: 'RP-2504-CJC', purity: '99.3%', testDate: '2026-04-16', lab: 'Independent EU/UK Lab' },
+  { product: 'Ipamorelin', batch: 'RP-2504-IPA', purity: '99.0%', testDate: '2026-04-14', lab: 'Independent EU/UK Lab' },
+];
+
+const coaFaqs = [
+  {
+    question: 'What analytical methods are used on Research Peptides EU Certificates of Analysis (COAs)?',
+    answer:
+      'Batches are verified by independent third-party analytical laboratories using Reversed-Phase HPLC (RP-HPLC) for chromatographic purity area percentage and ESI-MS mass spectrometry for molecular identity confirmation.',
+  },
+  {
+    question: 'How can UK and European laboratories verify a batch COA before ordering?',
+    answer:
+      'Search the COA Library by compound name or batch reference, or email info@researchpeptide.eu with the product SKU to receive the complete lot chromatogram PDF prior to laboratory requisition.',
+  },
+  {
+    question: 'Are COA-verified research peptides supplied for human or clinical use?',
+    answer:
+      'No. All compounds listed in the Research Peptides EU catalog and COA Library are supplied strictly for controlled in-vitro and analytical laboratory research only — never for human or veterinary consumption.',
+  },
 ];
 
 export default function COALibrary() {
@@ -29,9 +54,9 @@ export default function COALibrary() {
   const locale = i18n.language as LocaleCode;
   const seoConfig = React.useMemo(
     () => ({
-      title: 'COA Library & Peptide Testing Verification | Research Peptides EU',
+      title: 'COA Library & HPLC Peptide Testing Verification | Research Peptides EU',
       description:
-        'Verified Certificate of Analysis (COA) references and HPLC peptide testing records for Research Peptides EU tested peptides.',
+        'Search batch-level Certificate of Analysis (COA) references and third-party HPLC/MS peptide testing records for EU & UK research peptides.',
       canonicalPath: '/coas',
       jsonLd: [
         breadcrumbJsonLd(
@@ -41,6 +66,7 @@ export default function COALibrary() {
           ],
           locale,
         ),
+        faqPageJsonLd(coaFaqs),
       ],
     }),
     [locale],
@@ -138,6 +164,20 @@ export default function COALibrary() {
             This library is provided for research documentation visibility. If you need a full report pack for a specific batch,
             request it via <span className="font-bold text-brand-300">info@researchpeptide.eu</span>.
           </p>
+        </Reveal>
+
+        <Reveal delay={0.2} as="section" className="mt-12">
+          <h2 className="text-2xl font-black tracking-tight text-navy-950 mb-5">
+            Peptide COA &amp; Testing FAQ
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {coaFaqs.map((item) => (
+              <article key={item.question} className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                <h3 className="text-sm font-bold text-navy-950 mb-2">{item.question}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.answer}</p>
+              </article>
+            ))}
+          </div>
         </Reveal>
       </div>
     </div>

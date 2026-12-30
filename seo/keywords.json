@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "mode": "provided",
-  "updatedAt": "2026-12-11T00:00:00Z",
-  "notes": "Single source of truth for Auto Blog Engine. Mode is 'provided' using verified UK/EU target clusters from docs/seo/. Competitor brands and non-compliant queries are excluded.",
+  "updatedAt": "2026-12-30T21:15:00Z",
+  "notes": "Single source of truth for Auto Blog Engine. Mode is 'provided' using verified UK/EU target clusters from GSC, Bing Webmaster Tools, and non-branded competitor gap analysis. Competitor brands and non-compliant queries are excluded.",
   "keywords": [
     {
       "keyword": "buy research peptides",
@@ -11,12 +11,13 @@
         "peptides uk",
         "best peptides uk",
         "peptides eu",
-        "trusted peptide sites uk"
+        "trusted peptide sites uk",
+        "where to buy peptides uk"
       ],
       "priority": 100,
       "intent": "commercial",
       "target": "/shop",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
@@ -24,54 +25,219 @@
       "variants": [
         "bulk research peptides europe",
         "wholesale peptides eu",
+        "bulk peptides uk",
         "laboratory bulk peptide pricing"
       ],
       "priority": 98,
       "intent": "transactional",
       "target": "/wholesale",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "peptide testing uk",
       "variants": [
         "tested peptides uk",
-        "peptides verified",
-        "high purity peptides for research",
+        "coa verified peptides uk",
+        "peptide coa library",
+        "certificate of analysis peptides uk",
         "hplc peptide coa verification"
       ],
-      "priority": 96,
+      "priority": 97,
       "intent": "informational",
       "target": "/coas",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
-      "market": "eu-uk"
-    },
-    {
-      "keyword": "bacteriostatic water",
-      "variants": [
-        "bacteriostatic water for peptide reconstitution",
-        "sterile reconstitution solvent lab",
-        "peptide dilution calculator guide"
-      ],
-      "priority": 94,
-      "intent": "informational",
-      "target": "/product/bacteriostatic-water",
-      "source": "docs/seo/keyword-map-uk.md",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "retatrutide research peptide",
       "variants": [
+        "buy retatrutide uk",
         "retatrutide buy",
         "reta peptide uk",
         "retatrutide for sale uk",
-        "glp 3 peptide",
-        "g3 peptide"
+        "retatrutide suppliers uk",
+        "glp 3 peptide"
       ],
-      "priority": 92,
+      "priority": 96,
       "intent": "commercial",
       "target": "/product/retatrutide",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "tirzepatide research peptide",
+      "variants": [
+        "tirzepatide 100mg vial",
+        "100 mg tirzepatide",
+        "tirzepatide vial uk",
+        "tirzepatide peptide uk",
+        "dual agonist research peptide"
+      ],
+      "priority": 95,
+      "intent": "commercial",
+      "target": "/product/tirzepatide",
+      "source": "gsc-uk-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "ghk-cu peptide",
+      "variants": [
+        "ghkcu",
+        "ghk cu 50mg",
+        "buy ghk-cu",
+        "glow ghk-cu tb-500 bpc-157",
+        "copper peptide ghk",
+        "ghk-cu peptide uk"
+      ],
+      "priority": 94,
+      "intent": "commercial",
+      "target": "/product/ghk-cu",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "tesamorelin research peptide",
+      "variants": [
+        "tesamorelin peptide",
+        "tesamorelin uk",
+        "buy tesamorelin uk",
+        "tesa peptide",
+        "tesamorelin cost"
+      ],
+      "priority": 93,
+      "intent": "commercial",
+      "target": "/product/tesamorelin",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "bacteriostatic water",
+      "variants": [
+        "10ml bacteriostatic water",
+        "bac water for peptides",
+        "buy bacteriostatic water",
+        "hospira bacteriostatic water uk",
+        "sterile reconstitution solvent lab"
+      ],
+      "priority": 92,
+      "intent": "informational",
+      "target": "/product/bacteriostatic-water",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "mots c peptide research",
+      "variants": [
+        "mots c peptide",
+        "mots-c 10mg",
+        "mots c uk",
+        "mots-c peptide buy",
+        "mitochondrial derived peptide research"
+      ],
+      "priority": 91,
+      "intent": "informational",
+      "target": "/product/mots-c",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "semax research peptide",
+      "variants": [
+        "semax",
+        "semax uk",
+        "selank uk",
+        "selank peptide uk",
+        "na-semax"
+      ],
+      "priority": 90,
+      "intent": "informational",
+      "target": "/product/semax",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "igf-1 lr3 research peptide",
+      "variants": [
+        "igf-1 lr3",
+        "igf1-lr3",
+        "igf-1 peptide",
+        "igf lr3",
+        "lr3 igf"
+      ],
+      "priority": 89,
+      "intent": "informational",
+      "target": "/product/igf-1-lr3",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "epitalon research peptide",
+      "variants": [
+        "epithalon",
+        "epitalon peptide",
+        "epitalon peptide uk",
+        "n-acetyl epithalon amidate"
+      ],
+      "priority": 88,
+      "intent": "informational",
+      "target": "/product/epithalon",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "5-amino-1mq research peptide",
+      "variants": [
+        "5 amino 1mq",
+        "5-amino-1mq",
+        "5 amino 1mq peptide",
+        "5-amino-1mq capsules"
+      ],
+      "priority": 87,
+      "intent": "informational",
+      "target": "/product/5-amino-1mq",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "thymosin alpha 1 peptide",
+      "variants": [
+        "thymosin alpha 1",
+        "alpha 1 thymosin",
+        "thymogen alpha-1"
+      ],
+      "priority": 86,
+      "intent": "informational",
+      "target": "/product/thymosin-alpha-1",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "peptide suppliers uk",
+      "variants": [
+        "best uk peptide supplier",
+        "peptide suppliers",
+        "peptides in uk",
+        "peptides eu supplier",
+        "trusted peptide suppliers uk"
+      ],
+      "priority": 86,
+      "intent": "transactional",
+      "target": "/about-us",
+      "source": "gsc-uk-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "dsip research peptide",
+      "variants": [
+        "dsip",
+        "dsip delta sleep-inducing peptide",
+        "dsip peptide uk"
+      ],
+      "priority": 85,
+      "intent": "informational",
+      "target": "/product/dsip",
+      "source": "competitor-gap-2026-12-30",
       "market": "eu-uk"
     },
     {
@@ -80,76 +246,149 @@
         "peptide pens uk",
         "pen peptide",
         "pre mixed peptide pens uk",
-        "get peptide pen"
+        "retatrutide pen where to buy"
       ],
-      "priority": 90,
+      "priority": 85,
       "intent": "informational",
       "target": "/shop",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
-      "keyword": "peptide suppliers uk",
+      "keyword": "pt-141 research peptide",
       "variants": [
-        "peptide suppliers",
-        "peptides in uk",
-        "peptides eu supplier",
-        "synthetic peptides"
+        "pt141 peptide",
+        "pt 141 uk",
+        "pt-141 10mg",
+        "buy pt 141 uk"
       ],
-      "priority": 88,
-      "intent": "transactional",
-      "target": "/about-us",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
-      "market": "eu-uk"
-    },
-    {
-      "keyword": "cjc 1295 ipamorelin",
-      "variants": [
-        "cjc 1295",
-        "cjc-1295 dac research peptide",
-        "cjc 1295 no dac blend"
-      ],
-      "priority": 86,
-      "intent": "informational",
-      "target": "/product/cjc-1295-no-dac-ipamorelin-blend",
-      "source": "docs/seo/keyword-map-uk.md",
+      "priority": 84,
+      "intent": "commercial",
+      "target": "/product/pt-141",
+      "source": "competitor-gap-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "bpc-157 research peptide",
       "variants": [
+        "bpc 157 uk",
         "bpc157 tb500",
         "glow peptide",
+        "bpc 157 acetate vs bpc 157",
         "bpc 157 lyophilized research"
       ],
       "priority": 84,
       "intent": "informational",
       "target": "/product/bpc-157",
-      "source": "docs/seo/keyword-map-uk.md",
+      "source": "gsc-uk-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "cjc 1295 ipamorelin",
+      "variants": [
+        "cjc 1295 no dac",
+        "buy ipamorelin",
+        "ipamorelin 5mg",
+        "cjc-1295 dac research peptide",
+        "cjc 1295 no dac blend"
+      ],
+      "priority": 83,
+      "intent": "informational",
+      "target": "/product/cjc-1295-no-dac-ipamorelin-blend",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "nad+ research compound",
+      "variants": [
+        "buy nad+",
+        "nad compound",
+        "nad 500mg",
+        "nad 250mg research vial"
+      ],
+      "priority": 83,
+      "intent": "commercial",
+      "target": "/product/nad",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "aod-9604 research peptide",
+      "variants": [
+        "aod-9604",
+        "aod-9604 peptide",
+        "aod9604 peptide"
+      ],
+      "priority": 82,
+      "intent": "informational",
+      "target": "/product/aod9604",
+      "source": "competitor-gap-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "oral peptides",
       "variants": [
+        "oral peptides uk",
         "peptide capsules research",
         "lyophilized vial vs capsule stability"
       ],
-      "priority": 82,
+      "priority": 81,
       "intent": "informational",
       "target": "/category/peptide-capsules",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
-      "keyword": "tirzepatide research peptide",
+      "keyword": "pinealon research peptide",
       "variants": [
-        "dual agonist research peptide",
-        "tirzepatide reference standard"
+        "pinealon peptide",
+        "pinealon 10mg",
+        "bioregulator peptides eu"
+      ],
+      "priority": 81,
+      "intent": "informational",
+      "target": "/product/pinealon",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "glutathione research peptide",
+      "variants": [
+        "glutathione peptide",
+        "l-glutathione research",
+        "tripeptide antioxidant standard"
       ],
       "priority": 80,
-      "intent": "commercial",
-      "target": "/product/tirzepatide",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "intent": "informational",
+      "target": "/product/glutathione-peptide",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "kisspeptin-10 research peptide",
+      "variants": [
+        "kisspeptin-10",
+        "kisspeptin 10",
+        "kiss peptide"
+      ],
+      "priority": 79,
+      "intent": "informational",
+      "target": "/product/kisspeptin-10",
+      "source": "competitor-gap-2026-12-30",
+      "market": "eu-uk"
+    },
+    {
+      "keyword": "follistatin 344 research peptide",
+      "variants": [
+        "follistatin 344",
+        "follistatin peptide",
+        "ace 031 peptide",
+        "myostatin research"
+      ],
+      "priority": 78,
+      "intent": "informational",
+      "target": "/product/follistatin-344-1mg",
+      "source": "competitor-gap-2026-12-30",
       "market": "eu-uk"
     },
     {
@@ -165,63 +404,59 @@
       "market": "eu-uk"
     },
     {
-      "keyword": "mots c peptide research",
+      "keyword": "testagen research peptide",
       "variants": [
-        "mitochondrial derived peptide research",
-        "mots-c analytical assay"
+        "testagen",
+        "testagen peptide",
+        "buy testagen",
+        "thymalin peptide",
+        "adamax",
+        "ahk cu",
+        "ara 290"
       ],
-      "priority": 76,
+      "priority": 77,
       "intent": "informational",
-      "target": "/shop",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "target": "/product/testagen",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "cagrilintide research peptide",
       "variants": [
+        "cagrilintide peptides",
         "amylin analog research peptide",
         "cagrilintide lyophilized standard"
       ],
       "priority": 74,
       "intent": "informational",
-      "target": "/shop",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
-      "market": "eu-uk"
-    },
-    {
-      "keyword": "tesamorelin research peptide",
-      "variants": [
-        "ghrh analog research peptide",
-        "tesamorelin laboratory handling"
-      ],
-      "priority": 72,
-      "intent": "informational",
-      "target": "/shop",
+      "target": "/product/cagrilintide",
       "source": "docs/seo/keywords-uk-2026-12-11.json",
       "market": "eu-uk"
     },
     {
       "keyword": "how much are peptides",
       "variants": [
+        "peptide prices",
         "research peptide pricing eur",
         "cost per mg peptide purity guide"
       ],
       "priority": 70,
       "intent": "commercial",
       "target": "/peptide-guide",
-      "source": "docs/seo/keywords-uk-2026-12-11.json",
+      "source": "gsc-uk-2026-12-30",
       "market": "eu-uk"
     },
     {
       "keyword": "peptide reconstitution calculator",
       "variants": [
+        "peptide calculator uk",
         "peptide dilution calculations",
         "molar concentration preparation"
       ],
       "priority": 68,
       "intent": "informational",
       "target": "/peptide-calculator",
-      "source": "src/data/researchLinks.ts",
+      "source": "bing-uk-2026-12-30",
       "market": "eu-uk"
     },
     {

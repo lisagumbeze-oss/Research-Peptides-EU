@@ -236,6 +236,115 @@ export const homepageInternalLinks: InternalResearchLink[] = [
     markets: ['eu', 'uk', 'us'],
   },
   {
+    id: 'ghk-cu',
+    href: '/product/ghk-cu',
+    anchor: {
+      en: 'GHK-Cu copper peptide for research',
+      uk: 'GHK-Cu 50mg research peptide UK & Europe',
+    },
+    markets: ['eu', 'uk', 'us', 'de', 'nl', 'fr', 'es'],
+  },
+  {
+    id: 'tesamorelin',
+    href: '/product/tesamorelin',
+    anchor: {
+      en: 'Tesamorelin lyophilized research peptide',
+      uk: 'Tesamorelin peptide UK & Europe research catalog',
+    },
+    markets: ['eu', 'uk', 'us', 'de', 'nl'],
+  },
+  {
+    id: 'mots-c',
+    href: '/product/mots-c',
+    anchor: {
+      en: 'MOTS-c mitochondrial research peptide',
+      uk: 'MOTS-c 10mg peptide UK & EU laboratory supply',
+    },
+    markets: ['eu', 'uk', 'us', 'de', 'nl'],
+  },
+  {
+    id: 'semax',
+    href: '/product/semax',
+    anchor: {
+      en: 'Semax & Selank neuropeptide research standards',
+      uk: 'Semax peptide UK & Europe analytical reference',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'epithalon',
+    href: '/product/epithalon',
+    anchor: {
+      en: 'Epitalon (Epithalon) tetrapeptide research standard',
+      uk: 'Epithalon peptide UK & EU research catalog',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'thymosin-alpha-1',
+    href: '/product/thymosin-alpha-1',
+    anchor: {
+      en: 'Thymosin Alpha-1 research peptide',
+      uk: 'Thymosin Alpha 1 UK & Europe laboratory reagent',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'dsip',
+    href: '/product/dsip',
+    anchor: {
+      en: 'DSIP (Delta Sleep-Inducing Peptide) research vial',
+      uk: 'DSIP peptide UK & Europe research supply',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'pt-141',
+    href: '/product/pt-141',
+    anchor: {
+      en: 'PT-141 (Bremelanotide) research peptide',
+      uk: 'PT-141 10mg research peptide UK & EU',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'nad',
+    href: '/product/nad',
+    anchor: {
+      en: 'NAD+ laboratory research vials (250mg / 500mg)',
+      uk: 'NAD+ research compound UK & Europe',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'tirzepatide-100mg',
+    href: '/product/tirzepatide-100mg-one-vial',
+    anchor: {
+      en: 'Tirzepatide 100mg research vial (bulk laboratory format)',
+      uk: 'Tirzepatide 100mg vial UK & EU research supply',
+    },
+    markets: ['eu', 'uk', 'us'],
+  },
+  {
+    id: 'testagen',
+    href: '/product/testagen',
+    anchor: {
+      en: 'Testagen bioregulator research peptide',
+      uk: 'Testagen peptide UK & Europe catalog',
+    },
+    markets: ['eu', 'uk'],
+  },
+  {
+    id: 'follistatin-344',
+    href: '/product/follistatin-344-1mg',
+    anchor: {
+      en: 'Follistatin 344 research protein',
+      uk: 'Follistatin 344 1mg UK & EU laboratory supply',
+      es: 'Comprar Follistatin 344 para investigación',
+    },
+    markets: ['eu', 'uk', 'es'],
+  },
+  {
     id: 'kpv',
     href: '/product/kpv',
     anchor: {
@@ -535,7 +644,10 @@ export const compactInternalLinkIds = [
   'tirzepatide',
   'semaglutide',
   'retatrutide',
-  'hgh-fragment',
+  'tesamorelin',
+  'mots-c',
+  'ghk-cu',
+  'igf1',
   'glow-blend',
   'blog-uk-eu',
   'coa',
