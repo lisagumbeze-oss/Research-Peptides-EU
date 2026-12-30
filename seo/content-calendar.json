@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-28T18:19:59.267Z",
+  "generatedAt": "2026-12-30T15:39:57.898Z",
   "timezone": "Europe/Amsterdam",
   "postsPerWeek": 3,
   "totalWeeks": 12,
@@ -159,17 +159,23 @@
       "contentType": "how-to-guide",
       "intent": "informational",
       "targetPage": "/shop",
-      "status": "planned",
+      "status": "quarantined",
       "url": null,
       "slug": null,
       "excerpt": null,
       "wordCount": null,
-      "gateResults": null,
-      "quarantineReason": null,
+      "gateResults": {
+        "passed": false,
+        "failedGates": [
+          "Gate 4 (Originality): 4-gram similarity (0.83) exceeds threshold (0.45)."
+        ],
+        "checkedAt": "2026-12-30T15:39:54.484Z"
+      },
+      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.83) exceeds threshold (0.45).",
       "featuredImage": null,
       "imageLinks": [],
       "publishedAt": null,
-      "updatedAt": "2026-12-27T21:50:21.317Z",
+      "updatedAt": "2026-12-30T15:39:54.484Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,

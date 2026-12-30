@@ -1,6 +1,6 @@
 # Research Peptides EU — Auto Blog Content Calendar
 
-- **Generated:** 2026-12-27T21:50:21.317Z
+- **Generated:** 2026-12-28T18:19:59.267Z
 - **Cadence:** 3 posts/week (Europe/Amsterdam)
 - **Horizon:** 12 weeks (39 entries)
 
@@ -12,7 +12,7 @@
 | 1 | 2026-12-23 | `published` | peptide storage stability | how-to-guide | Winter Cold-Chain Dispatch: Year-End Peptide Stability in E... | `/deals` | [view](/blog/winter-cold-chain-dispatch-year-end-peptide-stability-in-eu-labs) |
 | 1 | 2026-12-25 | `published` | peptide wholesale | comparison | Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs | `/wholesale` | [view](/blog/peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs) |
 | 1 | 2026-12-28 | `quarantined` | peptide wholesale | buying-guide | Peptide Wholesale: European Laboratory Procurement Guide | `/wholesale` | — |
-| 1 | 2026-12-30 | `planned` | buy research peptides | how-to-guide | How Labs Verify Buy Research Peptides Stability, COAs & Dilution | `/shop` | — |
+| 1 | 2026-12-30 | `quarantined` | buy research peptides | how-to-guide | How Labs Verify Buy Research Peptides Stability, COAs & Dilution | `/shop` | — |
 | 1 | 2027-01-01 | `drafting` | peptide testing uk | comparison | Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs | `/coas` | [view](/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs) |
 | 2 | 2027-01-04 | `planned` | buy research peptides | buying-guide | Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist | `/deals` | — |
 | 2 | 2027-01-06 | `drafting` | peptide wholesale | how-to-guide | How Labs Verify Peptide Wholesale Stability, COAs & Dilution | `/wholesale` | [view](/blog/how-labs-verify-peptide-wholesale-stability-coas-dilution) |
@@ -50,13 +50,6 @@
 
 ## Weekly PM Promotion Checklists (Next 6 Planned)
 
-### Week 1 · 2026-12-30 — How Labs Verify Buy Research Peptides Stability, COAs & Dilution
-- Target page: `/shop` | Keyword: `buy research peptides`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share How Labs Verify Buy Research Peptides Stability, COAs & Dilution with EUR laboratory buyers; highlight /shop & COA proof.
-
 ### Week 1 · 2027-01-01 — Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs
 - Target page: `/coas` | Keyword: `peptide testing uk`
 - [ ] Social post (LinkedIn / X)
@@ -91,4 +84,11 @@
 - [ ] Customer laboratory email digest
 - [ ] B2B wholesale WhatsApp update
 - Note: Share Retatrutide Research Peptide: European Laboratory Procurement Guide with EUR laboratory buyers; highlight /product/retatrutide & COA proof.
+
+### Week 3 · 2027-01-13 — How Labs Verify Peptide Testing Uk Stability, COAs & Dilution
+- Target page: `/coas` | Keyword: `peptide testing uk`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share How Labs Verify Peptide Testing Uk Stability, COAs & Dilution with EUR laboratory buyers; highlight /coas & COA proof.
 
