@@ -16,7 +16,6 @@ export const primaryNav: PrimaryNavItem[] = [
   { labelKey: 'primary.wholesale', href: '/wholesale', highlight: true },
   { labelKey: 'primary.research', megaMenu: 'research' },
   { labelKey: 'primary.blog', href: '/blog' },
-  { labelKey: 'primary.howToPayCrypto', href: '/how-to-pay-with-crypto' },
   { labelKey: 'primary.contact', href: '/contact' },
 ];
 
