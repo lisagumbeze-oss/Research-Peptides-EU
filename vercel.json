@@ -37,7 +37,15 @@
       "destination": "/api/email/newsletter-subscribe?scope=auth-signup"
     },
     {
-      "source": "/((?!api/|assets/|favicon|src/|sitemap\\.xml|sitemaps\\.xml|rss\\.xml|sitemap-routes\\.json|robots\\.txt|prerender-manifest\\.json|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|gif|webmanifest|js|css|map)$).*)",
+      "source": "/contact/whatsapp",
+      "destination": "/api/email/contact?scope=channel&channel=whatsapp"
+    },
+    {
+      "source": "/contact/telegram",
+      "destination": "/api/email/contact?scope=channel&channel=telegram"
+    },
+    {
+      "source": "/((?!api/|assets/|favicon|src/|contact/(?:whatsapp|telegram)$|sitemap\\.xml|sitemaps\\.xml|rss\\.xml|sitemap-routes\\.json|robots\\.txt|prerender-manifest\\.json|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|gif|webmanifest|js|css|map)$).*)",
       "destination": "/index"
     }
   ],

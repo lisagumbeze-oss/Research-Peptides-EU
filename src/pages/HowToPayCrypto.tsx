@@ -10,7 +10,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { LocaleLink } from '../i18n/LocaleLink';
-import { WhatsappIcon } from '../components/icons/WhatsappIcon';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 import { Reveal } from '../design-system';
 import { usePageSeo } from '../seo/SeoProvider';
 import { breadcrumbJsonLd } from '../seo/structuredData';
@@ -18,7 +18,6 @@ import type { LocaleCode } from '../i18n/locales';
 import {
   BRAND_NAME,
   SUPPORT_EMAIL,
-  buildGeneralWhatsAppLink,
 } from '../config/brand';
 import { CRYPTO_PAYMENT_DISCOUNT_PERCENT } from '../lib/paymentConfig';
 
@@ -79,7 +78,6 @@ export default function HowToPayCrypto() {
   );
   usePageSeo(seoConfig);
 
-  const whatsappLink = buildGeneralWhatsAppLink(t('hero.whatsappPrefill'));
   const emailHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
     t('finalStep.emailSubject'),
   )}`;
@@ -130,15 +128,18 @@ export default function HowToPayCrypto() {
                 <span>{t('hero.shopCta', { percent })}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LocaleLink>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-white shadow-card transition-colors hover:bg-[#1ebe5d]"
-              >
-                <WhatsappIcon className="h-4 w-4 text-white" />
-                <span>{t('hero.whatsappCta')}</span>
-              </a>
+              <ContactChannelButtons
+                variant="labeled"
+                location="crypto_guide"
+                pageType="crypto_guide"
+                whatsappLabel={t('hero.whatsappCta')}
+                telegramLabel="Message on Telegram"
+                params={{
+                  ctx: 'general',
+                  path: '/how-to-pay-with-crypto',
+                  title: 'Cryptocurrency Payment Guide',
+                }}
+              />
             </div>
           </div>
         </Reveal>
@@ -257,15 +258,18 @@ export default function HowToPayCrypto() {
             </div>
 
             <div className="flex shrink-0 flex-wrap gap-2.5">
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#25D366] px-5 text-xs font-bold text-white shadow-card transition-colors hover:bg-[#1ebe5d]"
-              >
-                <WhatsappIcon className="h-4 w-4 text-white" />
-                <span>{t('finalStep.whatsappCta')}</span>
-              </a>
+              <ContactChannelButtons
+                variant="labeled"
+                location="crypto_guide"
+                pageType="crypto_guide"
+                whatsappLabel={t('finalStep.whatsappCta')}
+                telegramLabel="Message on Telegram"
+                params={{
+                  ctx: 'general',
+                  path: '/how-to-pay-with-crypto',
+                  title: 'Cryptocurrency Payment Confirmation',
+                }}
+              />
               <a
                 href={emailHref}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-brand-300 bg-white px-5 text-xs font-bold text-navy-950 transition-colors hover:bg-brand-100"

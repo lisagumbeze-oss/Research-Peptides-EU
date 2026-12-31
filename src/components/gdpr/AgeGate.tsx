@@ -5,12 +5,14 @@ import { FlaskConical } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Button } from '../../design-system';
 import { modalMotion, overlayMotion } from '../../design-system/motion';
+import { useChromeStore } from '../../store/useChromeStore';
 
 const AGE_GATE_KEY = 'rp-eu-age-gate';
 
 export function AgeGate() {
   const { t } = useTranslation('legal');
   const [visible, setVisible] = useState(false);
+  const setAgeGateOpen = useChromeStore((s) => s.setAgeGateOpen);
   const reduceMotion = useReducedMotion();
   const overlay = overlayMotion(Boolean(reduceMotion));
   const panel = modalMotion(Boolean(reduceMotion));
@@ -18,11 +20,16 @@ export function AgeGate() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(AGE_GATE_KEY);
-      if (stored !== 'confirmed') setVisible(true);
+      if (stored !== 'confirmed') {
+        setVisible(true);
+        setAgeGateOpen(true);
+      }
     } catch {
       setVisible(true);
+      setAgeGateOpen(true);
     }
-  }, []);
+    return () => setAgeGateOpen(false);
+  }, [setAgeGateOpen]);
 
   const confirm = () => {
     try {
@@ -31,6 +38,7 @@ export function AgeGate() {
       /* ignore */
     }
     setVisible(false);
+    setAgeGateOpen(false);
   };
 
   return (

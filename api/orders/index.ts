@@ -7,6 +7,7 @@ import {
 import { findUserIdByEmail, getUserFromRequest, isAdminUser } from '../_lib/auth.js';
 import { recomputeOrderOnServer, OrderValidationError } from '../_lib/orderPricing.js';
 import { ensureWholesaleTables } from '../_lib/wholesaleRepo.js';
+import { signOrderContactToken } from '../_lib/contactChannelRedirect.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -28,7 +29,11 @@ export default async function handler(req: any, res: any) {
       const orders = admin
         ? await listOrders({ limit: 300 })
         : await listOrders({ userId: user.id, email: user.email, limit: 100 });
-      return res.status(200).json({ success: true, orders });
+      const withTokens = orders.map((o) => ({
+        ...o,
+        contact_token: o?.id ? signOrderContactToken(String(o.id)) : undefined,
+      }));
+      return res.status(200).json({ success: true, orders: withTokens });
     } catch (error: unknown) {
       console.error('orders GET:', error);
       const msg = error instanceof Error ? error.message : String(error);
@@ -105,7 +110,13 @@ export default async function handler(req: any, res: any) {
         pricing_breakdown: recomputed.pricingBreakdown,
       });
 
-      return res.status(201).json({ success: true, order });
+      return res.status(201).json({
+        success: true,
+        order: {
+          ...order,
+          contact_token: order?.id ? signOrderContactToken(String(order.id)) : undefined,
+        },
+      });
     } catch (error: unknown) {
       if (error instanceof OrderValidationError) {
         return res.status(error.statusCode).json({ success: false, error: error.message });

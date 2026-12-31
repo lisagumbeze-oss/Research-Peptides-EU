@@ -36,6 +36,8 @@ import {
 } from '../../../shared/wholesalePricing';
 import { MIN_ORDER_AMOUNT_EUR } from '../../../shared/checkoutPricing';
 import { trackWholesaleEvent } from '../../lib/analytics';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons';
+import { useContactContextStore } from '../../lib/contactChannels';
 import {
   EmailInvoiceModal,
   InvoicePreviewModal,
@@ -106,6 +108,7 @@ export default function BulkOrderBuilder({
   const addItem = useCartStore((s) => s.addItem);
   const addToast = useToastStore((s) => s.addToast);
   const navigate = useLocaleNavigate();
+  const setActiveContactContext = useContactContextStore((s) => s.setActiveContext);
 
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -237,6 +240,32 @@ export default function BulkOrderBuilder({
     });
     return map;
   }, [pricedSummary.lines]);
+
+  const wholesaleContactItems = useMemo(
+    () =>
+      activeSelectionEntries.slice(0, 10).map((e) => ({
+        id: e.product.id,
+        qty: e.selection.quantity,
+        variant: e.selection.specification,
+      })),
+    [activeSelectionEntries],
+  );
+
+  useEffect(() => {
+    setActiveContactContext({
+      ctx: 'wholesale',
+      items: wholesaleContactItems.length > 0 ? wholesaleContactItems : undefined,
+      invoiceNumber: resumedFromInvoiceNumber || previewSnapshot?.invoiceNumber || undefined,
+      category: selectedCategory !== 'all' ? selectedCategory : undefined,
+    });
+    return () => setActiveContactContext(null);
+  }, [
+    wholesaleContactItems,
+    resumedFromInvoiceNumber,
+    previewSnapshot?.invoiceNumber,
+    selectedCategory,
+    setActiveContactContext,
+  ]);
 
   const previewPricingForProduct = (product: CatalogProduct, spec?: string) => {
     const existing = pricedByProductId[product.id];
@@ -1189,6 +1218,25 @@ export default function BulkOrderBuilder({
                   Add all to cart
                 </Button>
               )}
+            </div>
+
+            <div className="pt-3 border-t border-brand-100">
+              <ContactChannelButtons
+                variant="inline"
+                location="wholesale"
+                pageType="wholesale"
+                caption="Questions about this bulk quote?"
+                className="w-full justify-between"
+                params={{
+                  ctx: 'wholesale',
+                  items: wholesaleContactItems.length > 0 ? wholesaleContactItems : undefined,
+                  invoiceNumber:
+                    resumedFromInvoiceNumber || previewSnapshot?.invoiceNumber || undefined,
+                  category: selectedCategory !== 'all' ? selectedCategory : undefined,
+                  path: '/wholesale',
+                  title: 'Bulk Order Summary',
+                }}
+              />
             </div>
 
             <div aria-live="polite" className="text-xs">

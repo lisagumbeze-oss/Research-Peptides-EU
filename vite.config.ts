@@ -53,6 +53,14 @@ export default defineConfig(({mode}) => {
                 target: env.VITE_DEV_API_PROXY,
                 changeOrigin: true,
               },
+              '/contact/whatsapp': {
+                target: env.VITE_DEV_API_PROXY,
+                changeOrigin: true,
+              },
+              '/contact/telegram': {
+                target: env.VITE_DEV_API_PROXY,
+                changeOrigin: true,
+              },
             },
           }
         : {}),

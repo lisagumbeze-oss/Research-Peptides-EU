@@ -12,6 +12,7 @@ import { Container, buttonClassName, Reveal } from '../design-system';
 import { CatalogPageHeader } from '../components/catalog/CatalogPageHeader';
 import { CartLineItem } from '../components/cart/CartLineItem';
 import { OrderSummaryPanel } from '../components/cart/OrderSummaryPanel';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 import { staggerDelay } from '../design-system/motion';
 import { usePageSeo } from '../seo/SeoProvider';
 import { motion, useReducedMotion } from 'motion/react';
@@ -205,26 +206,47 @@ export default function Cart() {
             ))}
           </div>
 
-          <OrderSummaryPanel
-            subtotal={summary.subtotal}
-            retailSubtotal={summary.retailSubtotal}
-            wholesaleSavings={summary.wholesaleSavings}
-            discount={seasonalEval.promoDiscountPercent || discount}
-            discountPercent={seasonalEval.promoDiscountPercent || discount}
-            promoAmount={promoAmount}
-            promoNotice={promoNotice}
-            total={getTotal(wholesaleConfig)}
-            promoCode={seasonalEval.promoCodeApplied || promoCode}
-            promoInput={promoInput}
-            promoError={promoError}
-            onPromoInputChange={setPromoInput}
-            onApplyPromo={handleApplyPromo}
-            onClearPromo={clearPromoCode}
-            onCheckout={() => {
-              if (getTotal(wholesaleConfig) < MIN_ORDER_AMOUNT_EUR) return;
-              navigate('/checkout');
-            }}
-          />
+          <div className="space-y-4">
+            <OrderSummaryPanel
+              subtotal={summary.subtotal}
+              retailSubtotal={summary.retailSubtotal}
+              wholesaleSavings={summary.wholesaleSavings}
+              discount={seasonalEval.promoDiscountPercent || discount}
+              discountPercent={seasonalEval.promoDiscountPercent || discount}
+              promoAmount={promoAmount}
+              promoNotice={promoNotice}
+              total={getTotal(wholesaleConfig)}
+              promoCode={seasonalEval.promoCodeApplied || promoCode}
+              promoInput={promoInput}
+              promoError={promoError}
+              onPromoInputChange={setPromoInput}
+              onApplyPromo={handleApplyPromo}
+              onClearPromo={clearPromoCode}
+              onCheckout={() => {
+                if (getTotal(wholesaleConfig) < MIN_ORDER_AMOUNT_EUR) return;
+                navigate('/checkout');
+              }}
+            />
+            <div className="rounded-2xl border border-brand-100 bg-white px-5 py-4 shadow-card">
+              <ContactChannelButtons
+                variant="inline"
+                location="cart"
+                pageType="cart"
+                caption="Need help with your order?"
+                className="justify-between"
+                params={{
+                  ctx: 'cart',
+                  items: items.slice(0, 10).map((it) => ({
+                    id: it.productId,
+                    qty: it.quantity,
+                    variant: it.specification,
+                  })),
+                  path: '/cart',
+                  title: 'Shopping Cart',
+                }}
+              />
+            </div>
+          </div>
         </div>
       </Container>
     </div>

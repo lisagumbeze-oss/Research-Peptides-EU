@@ -3,8 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useLocaleNavigate } from '../i18n/useLocaleNavigate';
 import { LocaleLink } from '../i18n/LocaleLink';
 import { stripLocaleFromPath } from '../i18n/routing';
-import { ArrowUp, Layers } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Layers } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useSearchStore } from '../store/useSearchStore';
 import { supabase } from '../supabase';
@@ -26,8 +25,9 @@ import { PageLoader } from './PageLoader';
 import { ScrollPageToTop } from './ScrollToTop';
 import { RouteChunkErrorBoundary } from './RouteChunkErrorBoundary';
 import { postNewsletterSubscribe } from '../lib/transactionalEmailApi';
-import { overlayMotion } from '../design-system/motion';
 import { useChromeStore } from '../store/useChromeStore';
+import { ContactIconsSprite } from './contact/ContactIconsSprite';
+import { FloatingContactDock } from './contact/FloatingContactDock';
 import { WholesaleAnnouncementBar } from './wholesale/WholesaleAnnouncementBar';
 import { SeasonalAnnouncementBar } from './promo/SeasonalAnnouncementBar';
 import { useWholesaleStore } from '../store/useWholesaleStore';
@@ -40,13 +40,10 @@ function LayoutShell() {
   const location = useLocation();
   const cookieBannerOpen = useChromeStore((s) => s.cookieBannerOpen);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const [newsletterMessage, setNewsletterMessage] = useState<string | null>(null);
   const [newsletterError, setNewsletterError] = useState<string | null>(null);
-  const reduceMotion = useReducedMotion();
-  const backToTopMotion = overlayMotion(Boolean(reduceMotion));
   const wholesaleEnabled = useWholesaleStore((s) => s.config.enabled);
   const pathWithoutLocale = stripLocaleFromPath(location.pathname);
   const showMobileWholesaleShortcut =
@@ -73,17 +70,6 @@ function LayoutShell() {
   useEffect(() => {
     setMobileNavOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 500);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
 
   const handleNewsletterSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -114,7 +100,8 @@ function LayoutShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-mist-50 text-navy-950">
+    <div className="min-h-screen flex flex-col bg-mist-50 text-navy-950 relative">
+      <ContactIconsSprite />
       <a
         href="#main-content"
         className="absolute left-4 -top-20 z-[100] rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 shadow-elevated ring-2 ring-brand-500 transition-[top] focus:top-4 focus:outline-none"
@@ -162,19 +149,7 @@ function LayoutShell() {
         onNewsletterSubmit={handleNewsletterSubmit}
       />
 
-      <AnimatePresence>
-        {showBackToTop && !cookieBannerOpen && (
-          <motion.button
-            type="button"
-            onClick={handleBackToTop}
-            {...backToTopMotion}
-            className="fixed bottom-above-mobile-nav md:bottom-8 left-4 md:left-8 z-40 bg-brand-500 hover:bg-brand-600 text-white rounded-full p-3 shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 motion-safe:active:scale-95"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="h-5 w-5" aria-hidden />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <FloatingContactDock mobileNavOpen={mobileNavOpen} />
 
       <MobileBottomNav />
       {showMobileWholesaleShortcut && (

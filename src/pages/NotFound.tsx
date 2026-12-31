@@ -3,6 +3,7 @@ import { LocaleLink } from '../i18n/LocaleLink';
 import { usePageSeo } from '../seo/SeoProvider';
 import { useSearchStore } from '../store/useSearchStore';
 import { Button, Container, GlassPanel, buttonClassName } from '../design-system';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 
 export default function NotFound() {
   const openSearch = useSearchStore((s) => s.openSearch);
@@ -44,6 +45,20 @@ export default function NotFound() {
               <Search className="h-4 w-4" aria-hidden />
               Search compounds
             </Button>
+          </div>
+
+          <div className="pt-4 border-t border-brand-100 flex justify-center">
+            <ContactChannelButtons
+              variant="inline"
+              location="not_found"
+              pageType="404"
+              caption="Need help finding a compound?"
+              params={{
+                ctx: 'general',
+                path: typeof window !== 'undefined' ? window.location.pathname : '/404',
+                title: 'Page Not Found',
+              }}
+            />
           </div>
 
           <nav aria-label="Helpful links" className="pt-4 border-t border-brand-100 flex flex-wrap justify-center gap-4 text-xs font-semibold text-brand-700">

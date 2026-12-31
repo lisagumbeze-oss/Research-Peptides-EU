@@ -10,6 +10,7 @@ import type { CategoryOption } from './types';
 import { cn } from '../../lib/utils';
 import { localizedCategoryName } from '../../lib/localizedCategory';
 import type { LocaleCode } from '../../i18n/locales';
+import { useChromeStore } from '../../store/useChromeStore';
 
 export type CatalogFiltersProps = {
   categories: CategoryOption[];
@@ -114,7 +115,14 @@ export function CatalogFilters(props: CatalogFiltersProps) {
   const overlay = overlayMotion(Boolean(reduceMotion));
   const panel = slideFromRightMotion(Boolean(reduceMotion));
   const drawerOpen = showMobile && mode === 'drawer';
+  const setFilterDrawerOpen = useChromeStore((s) => s.setFilterDrawerOpen);
   useFocusTrap(drawerOpen, mobileRef, onCloseMobile);
+
+  useEffect(() => {
+    if (mode !== 'drawer') return;
+    setFilterDrawerOpen(drawerOpen);
+    return () => setFilterDrawerOpen(false);
+  }, [drawerOpen, mode, setFilterDrawerOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;

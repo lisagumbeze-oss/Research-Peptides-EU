@@ -131,8 +131,12 @@ export function renderBrandLayout(params: { title: string; preheader: string; bo
           </tr>
           <tr>
             <td style="padding:20px 28px;border-top:1px solid #e2e8f0;background:#f8fafc;">
-              <p style="margin:0;font-size:12px;color:#475569;line-height:1.6;">
+              <p style="margin:0 0 10px;font-size:12px;color:#475569;line-height:1.6;">
                 Need help? Reply to this email or contact <strong>${safeHtml(supportAddress)}</strong>.
+              </p>
+              <p style="margin:0;font-size:12px;line-height:1.5;">
+                <a href="${safeHtml(siteUrl)}/contact/whatsapp?ctx=general&amp;loc=email" target="_blank" rel="noopener noreferrer nofollow" style="display:inline-block;padding:6px 12px;border-radius:8px;background:#25D366;color:#ffffff;text-decoration:none;font-weight:700;margin-right:8px;">WhatsApp</a>
+                <a href="${safeHtml(siteUrl)}/contact/telegram?ctx=general&amp;loc=email" target="_blank" rel="noopener noreferrer nofollow" style="display:inline-block;padding:6px 12px;border-radius:8px;background:#229ED9;color:#ffffff;text-decoration:none;font-weight:700;">Telegram</a>
               </p>
             </td>
           </tr>

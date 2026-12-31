@@ -15,6 +15,7 @@ import { listOrders } from '../lib/ordersApi';
 import { formatCurrency } from '../lib/utils';
 import { productPath } from '../lib/productUrl';
 import { AccountShell } from '../components/account/AccountShell';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 import { buttonClassName, Reveal } from '../design-system';
 import { staggerDelay } from '../design-system/motion';
 
@@ -214,6 +215,21 @@ export default function Orders() {
                     </a>
                   </div>
                 )}
+                <div className="pt-4 border-t border-brand-50 flex items-center justify-between gap-3">
+                  <ContactChannelButtons
+                    variant="inline"
+                    location="order"
+                    pageType="orders"
+                    caption="Need help with this order?"
+                    className="w-full justify-between"
+                    params={{
+                      ctx: order.contact_token ? 'order' : 'general',
+                      orderToken: order.contact_token,
+                      path: '/orders',
+                      title: 'Order History',
+                    }}
+                  />
+                </div>
               </div>
             </Reveal>
           ))}

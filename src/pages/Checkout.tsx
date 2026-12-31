@@ -33,6 +33,7 @@ import {
 import { usePageSeo } from '../seo/SeoProvider';
 import { CRYPTO_PAYMENT_DISCOUNT_PERCENT, cryptoPaymentDiscountAmount } from '../lib/paymentConfig';
 import { CryptoDueAmounts } from '../components/checkout/CryptoDueAmounts';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 import { CryptoDiscountNotice } from '../components/checkout/CryptoDiscountNotice';
 
 /** Shipping rates in EUR (Netherlands fulfilment · May 2026). */
@@ -88,6 +89,7 @@ export default function Checkout() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('crypto');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
+  const [placedOrderContactToken, setPlacedOrderContactToken] = useState<string | undefined>(undefined);
   const [checkoutMessage, setCheckoutMessage] = useState('');
   const [isDeclaringPayment, setIsDeclaringPayment] = useState(false);
   const [paymentDeclared, setPaymentDeclared] = useState(false);
@@ -376,6 +378,11 @@ export default function Checkout() {
       const orderId = created.order?.id || generatedId;
       createdOrderId = orderId;
       setPlacedOrderId(orderId);
+      setPlacedOrderContactToken(
+        typeof (created.order as any)?.contact_token === 'string'
+          ? (created.order as any).contact_token
+          : undefined,
+      );
 
       let emailDispatchFailed = false;
       try {
@@ -821,6 +828,20 @@ export default function Checkout() {
                   <Button type="button" variant="outline" size="lg" onClick={() => navigate('/')} className="h-auto px-10 py-4">
                     Continue Research
                   </Button>
+                </div>
+                <div className="mt-8 pt-6 border-t border-brand-100 flex justify-center">
+                  <ContactChannelButtons
+                    variant="inline"
+                    location="order"
+                    pageType="order_confirmation"
+                    caption="Need help with your order?"
+                    params={{
+                      ctx: placedOrderContactToken ? 'order' : 'general',
+                      orderToken: placedOrderContactToken,
+                      path: '/checkout',
+                      title: 'Order Confirmation',
+                    }}
+                  />
                 </div>
               </div>
               </CheckoutStepPanel>

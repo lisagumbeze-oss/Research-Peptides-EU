@@ -7,6 +7,8 @@ Disallow: /*/login
 Disallow: /*/profile
 Disallow: /*/orders
 Disallow: /*/wishlist
+Disallow: /contact/whatsapp
+Disallow: /contact/telegram
 
 User-agent: Googlebot
 Allow: /

@@ -1,5 +1,6 @@
 import { Filter } from 'lucide-react';
 import { Button } from '../../design-system';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons';
 
 type CatalogEmptyStateProps = {
   title: string;
@@ -30,6 +31,19 @@ export function CatalogEmptyState({
           {clearLabel}
         </Button>
       ) : null}
+      <div className="mt-6 pt-5 border-t border-brand-100 flex justify-center">
+        <ContactChannelButtons
+          variant="inline"
+          location="empty_search"
+          pageType="search"
+          caption="Can't find what you need? Ask our team"
+          params={{
+            ctx: 'general',
+            path: typeof window !== 'undefined' ? window.location.pathname : '/search',
+            title: 'Catalog Search',
+          }}
+        />
+      </div>
     </div>
   );
 }

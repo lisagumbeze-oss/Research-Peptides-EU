@@ -18,8 +18,7 @@ import { accordionMotion, fadeUpVariants } from '../../design-system/motion';
 import { StarRow } from '../products/ProductCardRating';
 import { formatCurrency } from '../../lib/utils';
 import { cn } from '../../lib/utils';
-import { WhatsappIcon } from '../icons/WhatsappIcon';
-import { buildWhatsAppLink } from '../../config/brand';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons';
 import { CryptoDiscountNotice } from '../checkout/CryptoDiscountNotice';
 import { ProductPromoBox } from '../promo/ProductPromoBox';
 import type { LineTotalResult } from '../../../shared/wholesalePricing';
@@ -32,6 +31,9 @@ type Variant = {
 };
 
 type ProductPurchasePanelProps = {
+  productId?: string;
+  productSlug?: string | null;
+  category?: string;
   title: string;
   description?: string;
   currentPrice: number;
@@ -56,6 +58,9 @@ type ProductPurchasePanelProps = {
 import { useChromeStore } from '../../store/useChromeStore';
 
 export function ProductPurchasePanel({
+  productId,
+  productSlug,
+  category,
   title,
   description,
   currentPrice,
@@ -78,6 +83,7 @@ export function ProductPurchasePanel({
 }: ProductPurchasePanelProps) {
   const { t } = useTranslation('product');
   const cookieBannerOpen = useChromeStore((s) => s.cookieBannerOpen);
+  const setStickyBuyBarOpen = useChromeStore((s) => s.setStickyBuyBarOpen);
   const basePrice = Number(currentPrice) || 0;
   const reduceMotion = useReducedMotion();
   const enter = fadeUpVariants();
@@ -102,6 +108,16 @@ export function ProductPurchasePanel({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    setStickyBuyBarOpen(!ctaInView && !cookieBannerOpen);
+    return () => setStickyBuyBarOpen(false);
+  }, [ctaInView, cookieBannerOpen, setStickyBuyBarOpen]);
+
+  const activeVariantId =
+    selectedVariant?.variation_id != null
+      ? String(selectedVariant.variation_id)
+      : selectedVariant?.attributes?.attribute_pa_peptides || selectedVariant?.display_name || undefined;
 
   const handleAddToCartClick = () => {
     onAddToCart();
@@ -325,17 +341,25 @@ export function ProductPurchasePanel({
           )}
           {justAdded ? t('purchase.addedToCart', { defaultValue: 'Added' }) : t('purchase.addToCart')}
         </Button>
-        <a
-          href={buildWhatsAppLink(title, window.location.pathname)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 px-4 py-3 rounded-xl bg-[#25D366] text-white hover:bg-emerald-600 font-semibold shadow-card transition-all motion-safe:active:scale-95 flex items-center justify-center gap-2"
-          aria-label={`Inquire about ${title} on WhatsApp`}
-          title="Inquire on WhatsApp"
-        >
-          <WhatsappIcon className="h-5 w-5" />
-          <span className="hidden sm:inline font-bold">WhatsApp</span>
-        </a>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-brand-100 bg-white px-4 py-2.5 shadow-card">
+        <ContactChannelButtons
+          variant="product"
+          location="product_page"
+          caption="Ask about this product"
+          productName={title}
+          category={category}
+          pageType="product"
+          className="w-full justify-between"
+          params={{
+            ctx: 'product',
+            productId,
+            slug: productSlug ?? undefined,
+            variantId: activeVariantId,
+            quantity,
+          }}
+        />
       </div>
 
       <p className="text-xs text-silver-400 text-center space-y-1">
@@ -381,16 +405,20 @@ export function ProductPurchasePanel({
                   ) : null}
                 </p>
               </div>
-              <a
-                href={buildWhatsAppLink(title, window.location.pathname)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-[#25D366] text-white hover:bg-emerald-600 shadow-card transition-all motion-safe:active:scale-95 flex items-center justify-center shrink-0"
-                aria-label="WhatsApp"
-                title="WhatsApp"
-              >
-                <WhatsappIcon className="h-5 w-5" />
-              </a>
+              <ContactChannelButtons
+                variant="card"
+                location="product_page"
+                productName={title}
+                category={category}
+                pageType="product"
+                params={{
+                  ctx: 'product',
+                  productId,
+                  slug: productSlug ?? undefined,
+                  variantId: activeVariantId,
+                  quantity,
+                }}
+              />
               <Button
                 size="md"
                 onClick={handleAddToCartClick}

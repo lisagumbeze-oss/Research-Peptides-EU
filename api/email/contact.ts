@@ -3,12 +3,18 @@ import {
   renderContactSubmittedCustomerEmail
 } from '../_lib/emailTemplates.js';
 import { sendTransactionalEmail } from '../_lib/resendSend.js';
+import { handleContactChannelRedirect } from '../_lib/contactChannelRedirect.js';
 
 function getAdminRecipient() {
   return process.env.EMAIL_ADMIN_TO || process.env.EMAIL_SUPPORT_ADDRESS || 'info@researchpeptide.eu';
 }
 
 export default async function handler(req: any, res: any) {
+  const scope = Array.isArray(req.query?.scope) ? req.query.scope[0] : req.query?.scope;
+  if (scope === 'channel') {
+    return handleContactChannelRedirect(req, res);
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }

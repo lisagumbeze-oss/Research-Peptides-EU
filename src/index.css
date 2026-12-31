@@ -273,6 +273,22 @@
     bottom: calc(4rem + env(safe-area-inset-bottom, 0px) + 0.75rem);
   }
 
+  /* Left floating contact dock + Back to top: respects safe-area & --floating-bottom-offset */
+  .contact-floating-dock {
+    bottom: calc(4rem + env(safe-area-inset-bottom, 0px) + var(--floating-bottom-offset, 0.75rem));
+  }
+
+  .contact-floating-dock--raised {
+    bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px) + var(--floating-bottom-offset, 0.75rem));
+  }
+
+  @media (min-width: 768px) {
+    .contact-floating-dock,
+    .contact-floating-dock--raised {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + var(--floating-bottom-offset, 1.5rem));
+    }
+  }
+
   .pb-mobile-nav {
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }

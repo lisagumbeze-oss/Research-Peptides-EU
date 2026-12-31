@@ -20,8 +20,8 @@ import { peekCatalog, rememberCatalog } from '../lib/catalogCache';
 import type { CatalogProduct } from '../components/products/ProductCard';
 import type { CategoryOption } from '../components/catalog/types';
 import { Button, Container, GlassPanel, GlowPanel, Reveal, buttonClassName } from '../design-system';
-import { BRAND_NAME, HQ_LOCATION, SUPPORT_EMAIL, WHATSAPP_NUMBER } from '../config/brand';
-import { WhatsappIcon } from '../components/icons/WhatsappIcon';
+import { BRAND_NAME, HQ_LOCATION, SUPPORT_EMAIL } from '../config/brand';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons';
 import { usePageSeo } from '../seo/SeoProvider';
 import { breadcrumbJsonLd } from '../seo/structuredData';
 import type { LocaleCode } from '../i18n/locales';
@@ -239,14 +239,6 @@ export default function Wholesale() {
   );
 
   usePageSeo(seoConfig);
-
-  const whatsappRaw = wholesaleConfig.whatsappNumber || WHATSAPP_NUMBER;
-  const whatsappClean = whatsappRaw.replace(/[^\d]/g, '');
-  const whatsappHref = whatsappClean
-    ? `https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-        `Hello ${BRAND_NAME}! I would like to request a wholesale / bulk quote.`,
-      )}`
-    : null;
 
   const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -671,17 +663,16 @@ export default function Wholesale() {
                   </a>
                 </p>
                 <p className="text-steel-600">{HQ_LOCATION}</p>
-                {whatsappHref ? (
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm hover:bg-emerald-600 transition-colors"
-                  >
-                    <WhatsappIcon className="h-5 w-5" />
-                    Chat on WhatsApp
-                  </a>
-                ) : null}
+                <ContactChannelButtons
+                  variant="labeled"
+                  location="wholesale"
+                  pageType="wholesale"
+                  params={{
+                    ctx: 'wholesale',
+                    path: '/wholesale',
+                    title: 'Wholesale & Bulk Inquiry',
+                  }}
+                />
               </div>
             </div>
 

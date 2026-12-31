@@ -12,8 +12,7 @@ import { productDisplaySocialProof } from '../../lib/productDisplaySocialProof';
 import { productPath } from '../../lib/productUrl';
 import { staggerDelay } from '../../design-system/motion';
 import { cn } from '../../lib/utils';
-import { WhatsappIcon } from '../icons/WhatsappIcon';
-import { buildWhatsAppLink } from '../../config/brand';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons';
 import { useWholesaleStore } from '../../store/useWholesaleStore';
 import {
   getMaxBulkDiscountPercent,
@@ -215,17 +214,20 @@ export function ProductCard({
             quantity={quickQty}
             wholesaleMode={wholesaleMode && quickQty === 1}
           />
-          <div className="flex items-center gap-1.5 shrink-0">
-            <a
-              href={buildWhatsAppLink(product.title, productHref)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-[#25D366] text-white hover:bg-emerald-600 shadow-card transition-all motion-safe:active:scale-95 flex items-center justify-center"
-              aria-label={`Inquire about ${product.title} on WhatsApp`}
-              title="Inquire on WhatsApp"
-            >
-              <WhatsappIcon className="h-5 w-5" />
-            </a>
+          <div className="flex items-center gap-1.5 shrink-0 min-h-[44px]">
+            <ContactChannelButtons
+              variant="card"
+              location="shop_card"
+              productName={product.title}
+              category={categoryLabel}
+              pageType="catalog"
+              params={{
+                ctx: 'product',
+                productId: product.id,
+                slug: product.slug ?? undefined,
+                quantity: quickQty,
+              }}
+            />
             <button
               type="button"
               onClick={() => onAddToCart(quickQty)}

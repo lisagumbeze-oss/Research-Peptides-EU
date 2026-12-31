@@ -38,6 +38,7 @@ import {
 } from '../../shared/wholesalePricing';
 import { trackWholesaleEvent } from '../lib/analytics';
 import { getPrerenderHeadingFallback } from '../lib/prerenderHeading';
+import { useContactContextStore } from '../lib/contactChannels';
 
 export default function ProductDetails() {
   const { t, i18n } = useTranslation('product');
@@ -59,6 +60,7 @@ export default function ProductDetails() {
   const { productIds, toggleWishlist } = useWishlistStore();
   const addToast = useToastStore((state) => state.addToast);
   const wholesaleConfig = useWholesaleStore((s) => s.config);
+  const setActiveContactContext = useContactContextStore((s) => s.setActiveContext);
   const navigate = useLocaleNavigate();
   const { isInWishlist, handleToggleWishlist, handleAddToCart: addRelatedToCart } =
     useProductCatalogActions();
@@ -104,6 +106,25 @@ export default function ProductDetails() {
   }, [product, locale, wholesaleConfig]);
 
   usePageSeo(seoConfig);
+
+  // Publish live product + variant + quantity context for the floating contact dock
+  useEffect(() => {
+    if (!product) return;
+    const variantId =
+      selectedVariant?.variation_id != null
+        ? String(selectedVariant.variation_id)
+        : selectedVariant?.attributes?.attribute_pa_peptides || selectedVariant?.display_name || undefined;
+    setActiveContactContext({
+      ctx: 'product',
+      productId: String(product.id),
+      productTitle: displayTitle || product.title,
+      slug: product.slug ?? undefined,
+      variantId,
+      quantity,
+      category: product.categories?.[0],
+    });
+    return () => setActiveContactContext(null);
+  }, [product, displayTitle, selectedVariant, quantity, setActiveContactContext]);
 
   useEffect(() => {
     const fetchProductAndReviews = async () => {
@@ -318,6 +339,9 @@ export default function ProductDetails() {
           </div>
 
           <ProductPurchasePanel
+            productId={String(product.id)}
+            productSlug={product.slug ?? null}
+            category={product.categories?.[0]}
             title={displayTitle}
             description={descriptionTeaser}
             currentPrice={currentPrice}
