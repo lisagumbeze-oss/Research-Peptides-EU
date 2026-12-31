@@ -5,7 +5,8 @@
     "research": "Istraživanje",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Veleprodaja"
+    "wholesale": "Veleprodaja",
+    "howToPayCrypto": "Plaćanje kriptom"
   },
   "research": {
     "peptideGuide": "Vodič za peptide",
@@ -33,7 +34,8 @@
     "terms": "Uvjeti",
     "privacy": "Privatnost i GDPR",
     "returns": "Povrati",
-    "wholesale": "Veleprodajne narudžbe"
+    "wholesale": "Veleprodajne narudžbe",
+    "howToPayCrypto": "Kako platiti kriptovalutom"
   },
   "mega": {
     "browseCatalog": "Pregledaj katalog",

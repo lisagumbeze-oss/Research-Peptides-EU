@@ -17,7 +17,7 @@ void i18n.use(initReactI18next).init({
   lng: 'en',
   fallbackLng,
   supportedLngs,
-  ns: ['common', 'nav', 'home', 'checkout', 'shop', 'shipping', 'legal', 'product'],
+  ns: ['common', 'nav', 'home', 'checkout', 'shop', 'shipping', 'legal', 'product', 'cryptoGuide'],
   defaultNS: 'common',
   interpolation: { escapeValue: false },
   react: { useSuspense: false },

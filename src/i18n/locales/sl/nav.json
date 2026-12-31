@@ -5,7 +5,8 @@
     "research": "Raziskovanje",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Veleprodaja"
+    "wholesale": "Veleprodaja",
+    "howToPayCrypto": "Plačilo s kripto"
   },
   "research": {
     "peptideGuide": "Vodnik po peptidih",
@@ -33,7 +34,8 @@
     "terms": "Pogoji",
     "privacy": "Zasebnost in GDPR",
     "returns": "Vračila",
-    "wholesale": "Veleprodajna naročila"
+    "wholesale": "Veleprodajna naročila",
+    "howToPayCrypto": "Kako plačati s kriptovaluto"
   },
   "mega": {
     "browseCatalog": "Brskaj po katalogu",

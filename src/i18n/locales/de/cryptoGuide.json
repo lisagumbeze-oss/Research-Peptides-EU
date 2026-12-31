@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "Mit Krypto kaufen & bezahlen ({{percent}}% Rabatt) | Research Peptides EU",
+    "description": "Schritt-für-Schritt-Anleitung zum Kaufen und Bezahlen mit Bitcoin (BTC), Ethereum (ETH) oder Bitcoin Cash (BCH) in EUR bei Research Peptides EU über MoonPay, buy.bitcoin.com oder Coinbase. Automatisch {{percent}}% sparen."
+  },
+  "hero": {
+    "badge": "Automatisch {{percent}}% RABATT · Kein Gutscheincode erforderlich",
+    "title": "Mit Krypto kaufen & bezahlen ({{percent}}% sparen)",
+    "introBeforeCoins": "Bei Zahlung mit Kryptowährung (",
+    "coins": "BTC / ETH / BCH",
+    "introAfterCoins": ") bei ",
+    "introAfterBrand": " werden automatisch ",
+    "discountHighlight": "{{percent}}% von Ihrer Produkt-Zwischensumme",
+    "introEnd": " in EUR an der Kasse abgezogen (Versand ausgenommen). Noch keine Kryptowährung? Nutzen Sie eine unserer 3 einfachen Zahlungsoptionen unten.",
+    "shopCta": "Bestellen & {{percent}}% sparen",
+    "whatsappCta": "Hilfe? Auf WhatsApp chatten",
+    "whatsappPrefill": "Hallo Research Peptides EU, ich möchte meinen Screenshot der abgeschlossenen Krypto-Zahlung für meine Bestellung auf researchpeptide.eu senden."
+  },
+  "selector": {
+    "eyebrow": "Zahlungsanleitung — Anbieter auswählen",
+    "viewing": "Anleitung wird angezeigt",
+    "viewGuide": "Schritt-für-Schritt-Anleitung ansehen →"
+  },
+  "guide": {
+    "stepByStepSuffix": "Schritt für Schritt",
+    "heading": "So bezahlen Sie mit {{provider}}"
+  },
+  "providers": {
+    "moonpay": {
+      "optionLabel": "Option #1",
+      "name": "MoonPay",
+      "tagline": "Schneller Kauf per Karte, Apple Pay oder SEPA-Überweisung in wenigen Minuten.",
+      "urlLabel": "MoonPay.com öffnen",
+      "bestFor": "Am schnellsten für Erstkäufer",
+      "steps": [
+        "Geben Sie Ihre Bestellung auf researchpeptide.eu/checkout auf und wählen Sie Kryptowährung, um automatisch {{percent}}% Rabatt auf Ihre Produkte zu erhalten.",
+        "Kopieren Sie den exakten EUR- / Krypto-Betrag und die Research Peptides EU Wallet-Adresse (BTC, ETH oder BCH) aus Ihrer Bestellbestätigung oder E-Mail.",
+        "Besuchen Sie MoonPay.com, wählen Sie Bitcoin (BTC), Ethereum (ETH) oder Bitcoin Cash (BCH) und geben Sie Ihren exakten Bestellbetrag in EUR ein.",
+        "Fügen Sie unsere Research Peptides EU Wallet-Adresse als Ziel-Wallet ein (jedes Zeichen sorgfältig prüfen).",
+        "Schließen Sie die kurze Verifizierung ab und bezahlen Sie per Debit-/Kreditkarte, Apple Pay oder SEPA-Überweisung.",
+        "Sobald MoonPay den Status „Completed“ anzeigt, tippen Sie auf „I have Paid“ und senden Sie uns einen Screenshot mit Ihrer Bestell-ID per WhatsApp oder E-Mail."
+      ]
+    },
+    "bitcoincom": {
+      "optionLabel": "Option #2",
+      "name": "buy.bitcoin.com",
+      "tagline": "Einfacher Direktkauf von Bitcoin & Bitcoin Cash direkt an unsere Wallet.",
+      "urlLabel": "buy.bitcoin.com öffnen",
+      "bestFor": "Direkte BTC- / BCH-Transfers",
+      "steps": [
+        "Schließen Sie die Bestellung auf researchpeptide.eu mit der Zahlungsart Kryptowährung ab (automatisch {{percent}}% Produktrabatt).",
+        "Notieren Sie Ihre eindeutige Bestell-ID und kopieren Sie unsere Empfangs-Wallet-Adresse sowie den exakten Coin-Betrag aus der Bestätigung oder E-Mail.",
+        "Gehen Sie auf buy.bitcoin.com, wählen Sie Bitcoin (BTC), Ethereum (ETH) oder Bitcoin Cash (BCH) und geben Sie Ihren rabattierten EUR-Gesamtbetrag ein.",
+        "Geben Sie unsere Research Peptides EU Wallet-Adresse als Empfangsadresse ein.",
+        "Folgen Sie den Zahlungsanweisungen auf dem Bildschirm, um den Kauf zu bestätigen.",
+        "Sobald der Transaktionsstatus „Completed“ lautet, senden Sie uns einen Screenshot zusammen mit Ihrer Bestell-ID per WhatsApp oder E-Mail."
+      ]
+    },
+    "coinbase": {
+      "optionLabel": "Option #3",
+      "name": "Coinbase.com",
+      "tagline": "Bewährte europäische Börse für sofortige Krypto-Käufe und Wallet-Transfers.",
+      "urlLabel": "Coinbase.com öffnen",
+      "bestFor": "Für bestehende Wallet-Nutzer",
+      "steps": [
+        "Bestellen Sie auf researchpeptide.eu/checkout und wählen Sie Kryptowährung für Ihren automatischen {{percent}}%-Rabatt.",
+        "Melden Sie sich bei Ihrem Coinbase-Konto an (oder erstellen Sie eines) und kaufen Sie BTC, ETH oder BCH für Ihren rabattierten EUR-Bestellbetrag.",
+        "Wählen Sie in Coinbase „Senden & Empfangen“ → „Senden“.",
+        "Fügen Sie die exakte Research Peptides EU Wallet-Adresse Ihrer Bestellung ein und geben Sie den exakten angegebenen Coin-Betrag ein.",
+        "Prüfen Sie die Netzwerkgebühr und klicken Sie auf „Jetzt senden“, um die Transaktion auszulösen.",
+        "Machen Sie einen Screenshot, sobald die Überweisung als „Completed“ markiert ist, und senden Sie ihn mit Ihrer Bestell-ID per WhatsApp oder E-Mail."
+      ]
+    }
+  },
+  "finalStep": {
+    "eyebrow": "Wichtiger letzter Schritt",
+    "title": "Screenshot senden, sobald der Status „Completed“ ist",
+    "bodyBeforeStatus": "Nach der Zahlung senden Sie uns bitte einen Screenshot, sobald der Status ",
+    "statusWord": "„Completed“",
+    "bodyAfterStatus": " anzeigt, zusammen mit Ihrer Bestell-ID per WhatsApp oder E-Mail ({{email}}) für eine schnelle Prüfung und den EU-Versand.",
+    "whatsappCta": "Per WhatsApp senden",
+    "emailCta": "Screenshot per E-Mail",
+    "emailSubject": "Krypto-Zahlungsnachweis — Research Peptides EU"
+  },
+  "trust": {
+    "discount": "Automatisch {{percent}}% Rabatt auf Krypto-Bestellungen",
+    "coins": "BTC · ETH · BCH akzeptiert (Live-EUR-Kurse)",
+    "updates": "Sofortige E-Mail-Updates zu Zahlung & EU-Versand"
+  }
+}

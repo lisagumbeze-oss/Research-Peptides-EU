@@ -5,7 +5,8 @@
     "research": "Onderzoek",
     "blog": "Blog",
     "contact": "Contact",
-    "wholesale": "Groothandel"
+    "wholesale": "Groothandel",
+    "howToPayCrypto": "Betalen met Crypto"
   },
   "research": {
     "peptideGuide": "Peptidegids",
@@ -33,7 +34,8 @@
     "terms": "Voorwaarden",
     "privacy": "Privacy & AVG",
     "returns": "Retourneren",
-    "wholesale": "Groothandel & Bulkbestellingen"
+    "wholesale": "Groothandel & Bulkbestellingen",
+    "howToPayCrypto": "Betalen met Crypto"
   },
   "mega": {
     "browseCatalog": "Catalogus bekijken",

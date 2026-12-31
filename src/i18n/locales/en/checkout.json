@@ -35,6 +35,7 @@
     "compact": "Save {{percent}}% when you pay with cryptocurrency at checkout.",
     "badge": "{{percent}}% off",
     "summaryLabel": "Crypto discount ({{percent}}%)",
-    "applied": "This total includes a {{percent}}% cryptocurrency discount on the product subtotal."
+    "applied": "This total includes a {{percent}}% cryptocurrency discount on the product subtotal.",
+    "howToPayLink": "New to crypto? Read our step-by-step How to Pay with Crypto guide →"
   }
 }

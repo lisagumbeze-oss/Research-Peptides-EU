@@ -5,7 +5,8 @@
     "research": "Výzkum",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Velkoobchod"
+    "wholesale": "Velkoobchod",
+    "howToPayCrypto": "Platba kryptem"
   },
   "research": {
     "peptideGuide": "Průvodce peptidy",
@@ -33,7 +34,8 @@
     "terms": "Podmínky",
     "privacy": "Soukromí a GDPR",
     "returns": "Vrácení zboží",
-    "wholesale": "Velkoobchodní objednávky"
+    "wholesale": "Velkoobchodní objednávky",
+    "howToPayCrypto": "Jak platit kryptoměnou"
   },
   "mega": {
     "browseCatalog": "Procházet katalog",

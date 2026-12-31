@@ -5,7 +5,8 @@
     "research": "Badania",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Hurt"
+    "wholesale": "Hurt",
+    "howToPayCrypto": "Płatność krypto"
   },
   "research": {
     "peptideGuide": "Przewodnik po peptydach",
@@ -33,7 +34,8 @@
     "terms": "Regulamin",
     "privacy": "Prywatność i RODO",
     "returns": "Zwroty",
-    "wholesale": "Zamówienia hurtowe"
+    "wholesale": "Zamówienia hurtowe",
+    "howToPayCrypto": "Jak zapłacić krypto"
   },
   "mega": {
     "browseCatalog": "Przeglądaj katalog",

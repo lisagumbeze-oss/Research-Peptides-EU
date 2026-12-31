@@ -5,7 +5,8 @@
     "wholesale": "Wholesale",
     "research": "Research",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "howToPayCrypto": "Pay with Crypto"
   },
   "research": {
     "peptideGuide": "Peptide Guide",
@@ -46,7 +47,8 @@
     "about": "Research Peptides Europe",
     "terms": "Terms",
     "privacy": "Privacy & GDPR",
-    "returns": "Returns"
+    "returns": "Returns",
+    "howToPayCrypto": "How to Pay with Crypto"
   },
   "mega": {
     "browseCatalog": "Browse catalog",

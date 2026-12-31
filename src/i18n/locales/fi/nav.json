@@ -5,7 +5,8 @@
     "research": "Tutkimus",
     "blog": "Blogi",
     "contact": "Yhteystiedot",
-    "wholesale": "Tukku"
+    "wholesale": "Tukku",
+    "howToPayCrypto": "Maksa kryptolla"
   },
   "research": {
     "peptideGuide": "Peptidiopas",
@@ -33,7 +34,8 @@
     "terms": "Ehdot",
     "privacy": "Tietosuoja ja GDPR",
     "returns": "Palautukset",
-    "wholesale": "Tukkutilaukset"
+    "wholesale": "Tukkutilaukset",
+    "howToPayCrypto": "Näin maksat kryptolla"
   },
   "mega": {
     "browseCatalog": "Selaa luetteloa",

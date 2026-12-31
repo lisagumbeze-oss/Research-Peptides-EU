@@ -16,6 +16,7 @@ export const primaryNav: PrimaryNavItem[] = [
   { labelKey: 'primary.wholesale', href: '/wholesale', highlight: true },
   { labelKey: 'primary.research', megaMenu: 'research' },
   { labelKey: 'primary.blog', href: '/blog' },
+  { labelKey: 'primary.howToPayCrypto', href: '/how-to-pay-with-crypto' },
   { labelKey: 'primary.contact', href: '/contact' },
 ];
 
@@ -73,6 +74,7 @@ export const footerResearch: NavLinkItem[] = [
 export const footerSupport: NavLinkItem[] = [
   { labelKey: 'footer.faq', href: '/faq' },
   { labelKey: 'footer.euShipping', href: '/shipping' },
+  { labelKey: 'footer.howToPayCrypto', href: '/how-to-pay-with-crypto' },
   { labelKey: 'primary.contact', href: '/contact' },
   { labelKey: 'footer.about', href: '/about-us' },
 ];

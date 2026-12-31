@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "Näin ostat ja maksat kryptolla (Säästä {{percent}}%) | Research Peptides EU",
+    "description": "Vaiheittainen opas Bitcoin (BTC), Ethereum (ETH) tai Bitcoin Cash (BCH) -maksuun euroissa Research Peptides EU:ssa MoonPayn, buy.bitcoin.comin tai Coinbasen kautta. Säästä {{percent}}% automaattisesti."
+  },
+  "hero": {
+    "badge": "Automaattinen {{percent}}% ALENNUS · Ei alennuskoodia",
+    "title": "Näin ostat ja maksat kryptolla (Säästä {{percent}}%)",
+    "introBeforeCoins": "Kryptovaluutalla maksaminen (",
+    "coins": "BTC / ETH / BCH",
+    "introAfterCoins": ") sivustolla ",
+    "introAfterBrand": " vähentää automaattisesti ",
+    "discountHighlight": "{{percent}}% tuotteiden välisummasta",
+    "introEnd": " euroissa kassalla (toimituskulut eivät sisälly). Eikö sinulla ole vielä kryptoa? Seuraa yhtä alla olevista 3 helposta vaihtoehdosta.",
+    "shopCta": "Tilaa & säästä {{percent}}%",
+    "whatsappCta": "Tarvitsetko apua? WhatsApp-chat",
+    "whatsappPrefill": "Hei Research Peptides EU, olen valmis lähettämään kuvakaappauksen valmiista kryptomaksustani tilaukseeni osoitteessa researchpeptide.eu."
+  },
+  "selector": {
+    "eyebrow": "Maksuohjeet — Valitse palveluntarjoaja",
+    "viewing": "Ohjeet näkyvissä",
+    "viewGuide": "Näytä vaiheittainen opas →"
+  },
+  "guide": {
+    "stepByStepSuffix": "Vaihe vaiheelta",
+    "heading": "Näin maksat palvelulla {{provider}}"
+  },
+  "providers": {
+    "moonpay": {
+      "optionLabel": "Vaihtoehto #1",
+      "name": "MoonPay",
+      "tagline": "Nopea osto kortilla, Apple Paylla tai SEPA-tilisiirrolla minuuteissa.",
+      "urlLabel": "Avaa MoonPay.com",
+      "bestFor": "Nopein ensikertalaisille",
+      "steps": [
+        "Tee tilauksesi osoitteessa researchpeptide.eu/checkout ja valitse Kryptovaluutta saadaksesi automaattisesti {{percent}}% alennuksen tuotteista.",
+        "Kopioi tarkka EUR- / kryptosumma ja Research Peptides EU -lompakko-osoite (BTC, ETH tai BCH) vahvistusnäytöltä tai sähköpostista.",
+        "Siirry osoitteeseen MoonPay.com, valitse Bitcoin (BTC), Ethereum (ETH) tai Bitcoin Cash (BCH) ja syötä tarkka tilaussummasi euroissa.",
+        "Liitä Research Peptides EU -lompakko-osoitteemme kohdelompakoksi (tarkista jokainen merkki huolellisesti).",
+        "Suorita nopea vahvistus ja maksa pankki-/luottokortilla, Apple Paylla tai SEPA-tilisiirrolla.",
+        "Kun MoonPay näyttää tilan ”Completed”, napauta ”I have Paid” ja lähetä meille kuvakaappaus sekä tilaustunnuksesi WhatsAppilla tai sähköpostilla."
+      ]
+    },
+    "bitcoincom": {
+      "optionLabel": "Vaihtoehto #2",
+      "name": "buy.bitcoin.com",
+      "tagline": "Helppo suora Bitcoin- ja Bitcoin Cash -osto suoraan lompakkoamme varten.",
+      "urlLabel": "Avaa buy.bitcoin.com",
+      "bestFor": "Suorat BTC / BCH -siirrot",
+      "steps": [
+        "Viimeistele kassa osoitteessa researchpeptide.eu valitsemalla Kryptovaluutta (automaattinen {{percent}}% tuotealennus).",
+        "Merkitse muistiin yksilöllinen tilaustunnuksesi ja kopioi vastaanotto-osoitteemme sekä tarkka summa vahvistusnäytöltä tai sähköpostista.",
+        "Mene osoitteeseen buy.bitcoin.com, valitse Bitcoin (BTC), Ethereum (ETH) tai Bitcoin Cash (BCH) ja syötä alennettu EUR-loppusumma.",
+        "Syötä Research Peptides EU -lompakko-osoitteemme vastaanottavaksi osoitteeksi.",
+        "Vahvista osto noudattamalla näytön maksuohjeita.",
+        "Kun tapahtuman tila näyttää ”Completed”, lähetä meille kuvakaappaus ja tilaustunnuksesi WhatsAppilla tai sähköpostilla."
+      ]
+    },
+    "coinbase": {
+      "optionLabel": "Vaihtoehto #3",
+      "name": "Coinbase.com",
+      "tagline": "Luotettu eurooppalainen pörssi nopeisiin krypto-ostoihin ja siirtoihin.",
+      "urlLabel": "Avaa Coinbase.com",
+      "bestFor": "Olemassa oleville lompakkokäyttäjille",
+      "steps": [
+        "Tee tilauksesi osoitteessa researchpeptide.eu/checkout ja valitse Kryptovaluutta lukitaksesi automaattisen {{percent}}% alennuksen.",
+        "Kirjaudu Coinbase-tilillesi (tai luo tili) ja osta BTC:tä, ETH:ta tai BCH:ta alennetulla EUR-tilausmäärällä.",
+        "Valitse Coinbasessa ”Send & Receive” → ”Send”.",
+        "Liitä tilauksellesi näytetty tarkka Research Peptides EU -lompakko-osoite ja syötä tarkka laskettu kryptosumma.",
+        "Tarkista verkkomaksu ja lähetä tapahtuma klikkaamalla ”Send Now”.",
+        "Ota kuvakaappaus, kun siirron tila on ”Completed”, ja jaa se kanssamme tilaustunnuksesi kera WhatsAppilla tai sähköpostilla."
+      ]
+    }
+  },
+  "finalStep": {
+    "eyebrow": "Tärkeä viimeinen vaihe",
+    "title": "Lähetä kuvakaappaus, kun tila on ”Completed”",
+    "bodyBeforeStatus": "Maksun jälkeen lähetä meille kuvakaappaus heti, kun tila näyttää ",
+    "statusWord": "”Completed”",
+    "bodyAfterStatus": " yhdessä tilaustunnuksesi kanssa WhatsAppilla tai sähköpostitse ({{email}}) nopeaa vahvistusta ja EU-lähetystä varten.",
+    "whatsappCta": "Lähetä WhatsAppissa",
+    "emailCta": "Lähetä sähköpostilla",
+    "emailSubject": "Kryptomaksun kuvakaappaus — Research Peptides EU"
+  },
+  "trust": {
+    "discount": "Automaattinen {{percent}}% alennus kryptotilauksista",
+    "coins": "BTC · ETH · BCH hyväksytään (reaaliaikaiset EUR-kurssit)",
+    "updates": "Välittömät sähköpostipäivitykset maksusta ja EU-lähetyksestä"
+  }
+}

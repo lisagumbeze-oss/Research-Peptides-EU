@@ -50,6 +50,7 @@ const STATIC_PATHS = [
   '/contact',
   '/about-us',
   '/peptide-guide',
+  '/how-to-pay-with-crypto',
   '/peptide-calculator',
   '/coas',
   '/peptide-information',

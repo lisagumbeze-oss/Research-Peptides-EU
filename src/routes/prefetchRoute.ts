@@ -19,6 +19,7 @@ const ROUTE_PRELOADERS: Record<string, () => Promise<unknown>> = {
   '/contact': () => import('../pages/Contact'),
   '/about-us': () => import('../pages/AboutUs'),
   '/peptide-guide': () => import('../pages/PeptideGuide'),
+  '/how-to-pay-with-crypto': () => import('../pages/HowToPayCrypto'),
   '/peptide-calculator': () => import('../pages/PeptideCalculator'),
   '/coas': () => import('../pages/COALibrary'),
   '/peptide-information': () => import('../pages/PeptideInformation'),

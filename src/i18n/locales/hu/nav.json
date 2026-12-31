@@ -5,7 +5,8 @@
     "research": "Kutatás",
     "blog": "Blog",
     "contact": "Kapcsolat",
-    "wholesale": "Nagyker"
+    "wholesale": "Nagyker",
+    "howToPayCrypto": "Fizetés kriptóval"
   },
   "research": {
     "peptideGuide": "Peptid útmutató",
@@ -33,7 +34,8 @@
     "terms": "Feltételek",
     "privacy": "Adatvédelem és GDPR",
     "returns": "Visszaküldések",
-    "wholesale": "Nagykereskedelmi rendelések"
+    "wholesale": "Nagykereskedelmi rendelések",
+    "howToPayCrypto": "Fizetés kriptovalutával"
   },
   "mega": {
     "browseCatalog": "Katalógus böngészése",

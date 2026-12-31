@@ -5,7 +5,8 @@
     "research": "Forschung",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Großhandel"
+    "wholesale": "Großhandel",
+    "howToPayCrypto": "Mit Krypto zahlen"
   },
   "research": {
     "peptideGuide": "Peptid-Leitfaden",
@@ -33,7 +34,8 @@
     "terms": "AGB",
     "privacy": "Datenschutz & DSGVO",
     "returns": "Rückgabe",
-    "wholesale": "Großhandel & Sammelbestellungen"
+    "wholesale": "Großhandel & Sammelbestellungen",
+    "howToPayCrypto": "Mit Krypto bezahlen"
   },
   "mega": {
     "browseCatalog": "Katalog durchsuchen",

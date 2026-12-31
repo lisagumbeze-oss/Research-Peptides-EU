@@ -578,6 +578,14 @@ export default function Checkout() {
                 </div>
 
                 <CryptoDiscountNotice className="mb-2" />
+                <div className="flex items-center justify-end">
+                  <LocaleLink
+                    to="/how-to-pay-with-crypto"
+                    className="text-xs font-bold text-brand-700 hover:text-brand-800 hover:underline"
+                  >
+                    {t('cryptoDiscount.howToPayLink')}
+                  </LocaleLink>
+                </div>
 
                 <div className="grid grid-cols-1 gap-4" role="radiogroup" aria-labelledby="checkout-payment-heading">
                   {availablePaymentMethods.map((method) => (
@@ -652,6 +660,14 @@ export default function Checkout() {
                       <div className="mt-4">
                         <CryptoDueAmounts eurAmount={finalTotalValue} variant="summary" />
                       </div>
+                      <p className="mt-3 text-xs font-semibold text-steel-600">
+                        <LocaleLink
+                          to="/how-to-pay-with-crypto"
+                          className="font-bold text-brand-700 hover:text-brand-800 hover:underline"
+                        >
+                          {t('cryptoDiscount.howToPayLink')}
+                        </LocaleLink>
+                      </p>
                     </div>
                   </div>
                 )}
@@ -753,7 +769,13 @@ export default function Checkout() {
                       </div>
                       <CryptoDueAmounts eurAmount={lockedTotals?.finalTotal ?? finalTotalValue} variant="wallets" />
                       <p className="text-xs font-medium text-steel-600 leading-relaxed">
-                        After the transfer is submitted, tap the button below so our team can verify it.
+                        After the transfer is submitted, tap the button below so our team can verify it.{' '}
+                        <LocaleLink
+                          to="/how-to-pay-with-crypto"
+                          className="font-bold text-brand-700 hover:text-brand-800 hover:underline"
+                        >
+                          {t('cryptoDiscount.howToPayLink')}
+                        </LocaleLink>
                       </p>
                     </div>
 

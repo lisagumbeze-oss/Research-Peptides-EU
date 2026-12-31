@@ -5,7 +5,8 @@
     "research": "Cercetare",
     "blog": "Blog",
     "contact": "Contact",
-    "wholesale": "Engros"
+    "wholesale": "Engros",
+    "howToPayCrypto": "Plată cu Crypto"
   },
   "research": {
     "peptideGuide": "Ghid peptide",
@@ -33,7 +34,8 @@
     "terms": "Termeni",
     "privacy": "Confidențialitate și GDPR",
     "returns": "Returnări",
-    "wholesale": "Comenzi angro"
+    "wholesale": "Comenzi angro",
+    "howToPayCrypto": "Cum plătești cu Crypto"
   },
   "mega": {
     "browseCatalog": "Răsfoiește catalogul",

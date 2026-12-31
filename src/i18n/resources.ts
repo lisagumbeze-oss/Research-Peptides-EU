@@ -36,4 +36,5 @@ export const i18nNamespaces = [
   'shipping',
   'legal',
   'product',
+  'cryptoGuide',
 ] as const;

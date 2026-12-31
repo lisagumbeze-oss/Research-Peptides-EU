@@ -5,7 +5,8 @@
     "research": "Forskning",
     "blog": "Blog",
     "contact": "Kontakt",
-    "wholesale": "Engros"
+    "wholesale": "Engros",
+    "howToPayCrypto": "Betal med Krypto"
   },
   "research": {
     "peptideGuide": "Peptid-guide",
@@ -33,7 +34,8 @@
     "terms": "Vilkår",
     "privacy": "Privatliv og GDPR",
     "returns": "Returneringer",
-    "wholesale": "Engros- og bulkordrer"
+    "wholesale": "Engros- og bulkordrer",
+    "howToPayCrypto": "Sådan betaler du med Krypto"
   },
   "mega": {
     "browseCatalog": "Gennemse katalog",

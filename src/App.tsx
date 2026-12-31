@@ -35,6 +35,7 @@ const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const RefundReturns = lazy(() => import('./pages/RefundReturns'));
 const PeptideGuide = lazy(() => import('./pages/PeptideGuide'));
+const HowToPayCrypto = lazy(() => import('./pages/HowToPayCrypto'));
 const AboutUs = lazy(() => import('./pages/AboutUs'));
 const PeptideCalculator = lazy(() => import('./pages/PeptideCalculator'));
 const COALibrary = lazy(() => import('./pages/COALibrary'));
@@ -126,6 +127,7 @@ function AppRoutes() {
           <Route path="contact" element={<Contact />} />
           <Route path="about-us" element={<AboutUs />} />
           <Route path="peptide-guide" element={<PeptideGuide />} />
+          <Route path="how-to-pay-with-crypto" element={<HowToPayCrypto />} />
           <Route path="peptide-calculator" element={<PeptideCalculator />} />
           <Route path="coas" element={<COALibrary />} />
           <Route path="peptide-information" element={<PeptideInformation />} />

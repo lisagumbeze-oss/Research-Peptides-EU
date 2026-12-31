@@ -251,6 +251,29 @@ const PAGE_META: Record<
       es: 'Explore líneas de investigación especializadas en nuestro catálogo.',
     },
   },
+  '/how-to-pay-with-crypto': {
+    titles: {
+      en: 'How to Buy & Pay with Crypto (Save 10%) | Research Peptides EU',
+      nl: 'Hoe Betalen met Crypto (10% Korting) | Research Peptides EU',
+      de: 'Mit Krypto kaufen & bezahlen (10% Rabatt) | Research Peptides EU',
+      fr: 'Comment Acheter & Payer en Crypto (-10%) | Research Peptides EU',
+      es: 'Cómo Comprar y Pagar con Cripto (10% DTO) | Research Peptides EU',
+    },
+    h1: {
+      en: 'How to Buy & Pay with Crypto (Save 10%)',
+      nl: 'Hoe Betalen met Crypto (Bespaar 10%)',
+      de: 'Mit Krypto kaufen & bezahlen (10% sparen)',
+      fr: 'Comment Acheter & Payer en Crypto (Économisez 10%)',
+      es: 'Cómo Comprar y Pagar con Cripto (Ahorra 10%)',
+    },
+    blurb: {
+      en: 'Step-by-step guide to buying and paying with Bitcoin (BTC), Ethereum (ETH), or Bitcoin Cash (BCH) in EUR on Research Peptides EU via MoonPay, buy.bitcoin.com, or Coinbase. Save 10% automatically.',
+      nl: 'Stap-voor-stap gids voor betalen met Bitcoin (BTC), Ethereum (ETH) of Bitcoin Cash (BCH) in EUR bij Research Peptides EU via MoonPay, buy.bitcoin.com of Coinbase. Automatisch 10% korting.',
+      de: 'Schritt-für-Schritt-Anleitung zum Bezahlen mit Bitcoin (BTC), Ethereum (ETH) oder Bitcoin Cash (BCH) in EUR bei Research Peptides EU über MoonPay, buy.bitcoin.com oder Coinbase. Automatisch 10% Rabatt.',
+      fr: 'Guide étape par étape pour payer en Bitcoin (BTC), Ethereum (ETH) ou Bitcoin Cash (BCH) en EUR sur Research Peptides EU via MoonPay, buy.bitcoin.com ou Coinbase. 10% de réduction automatique.',
+      es: 'Guía paso a paso para comprar y pagar con Bitcoin (BTC), Ethereum (ETH) o Bitcoin Cash (BCH) en EUR en Research Peptides EU mediante MoonPay, buy.bitcoin.com o Coinbase. Ahorra 10% automáticamente.',
+    },
+  },
   '/blog': {
     titles: {
       en: 'Research Journal & Peptide Guides | Research Peptides EU',

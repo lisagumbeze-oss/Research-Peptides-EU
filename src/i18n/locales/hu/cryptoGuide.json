@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "Hogyan vásárolj és fizess kriptóval ({{percent}}% kedvezmény) | Research Peptides EU",
+    "description": "Lépésről lépésre útmutató Bitcoin (BTC), Ethereum (ETH) vagy Bitcoin Cash (BCH) vásárlásához és EUR fizetéshez a Research Peptides EU oldalán MoonPay, buy.bitcoin.com vagy Coinbase segítségével. Automatikus {{percent}}% kedvezmény."
+  },
+  "hero": {
+    "badge": "Automatikus {{percent}}% KEDVEZMÉNY · Kuponkód nélkül",
+    "title": "Hogyan vásárolj és fizess kriptóval (Spórolj {{percent}}%-ot)",
+    "introBeforeCoins": "Kriptovalutás fizetés esetén (",
+    "coins": "BTC / ETH / BCH",
+    "introAfterCoins": ") a ",
+    "introAfterBrand": " automatikusan levon ",
+    "discountHighlight": "{{percent}}%-ot a termékek részösszegéből",
+    "introEnd": " EUR-ban a pénztárnál (szállítás kivételével). Még nincs kriptód? Kövesd az alábbi 3 egyszerű lehetőség egyikét.",
+    "shopCta": "Vásárlás és {{percent}}% megtakarítás",
+    "whatsappCta": "Segítség kell? Chat WhatsAppon",
+    "whatsappPrefill": "Üdv Research Peptides EU, szeretném elküldeni a teljesített kriptofizetésem képernyőképét a researchpeptide.eu rendelésemhez."
+  },
+  "selector": {
+    "eyebrow": "Fizetési útmutató — Válassz szolgáltatót",
+    "viewing": "Útmutató megjelenítve",
+    "viewGuide": "Lépésről lépésre útmutató megnyitása →"
+  },
+  "guide": {
+    "stepByStepSuffix": "Lépésről lépésre",
+    "heading": "Fizetés a(z) {{provider}} segítségével"
+  },
+  "providers": {
+    "moonpay": {
+      "optionLabel": "1. lehetőség",
+      "name": "MoonPay",
+      "tagline": "Gyors kártyás, Apple Pay vagy SEPA banki kriptovásárlás percek alatt.",
+      "urlLabel": "MoonPay.com megnyitása",
+      "bestFor": "Leggyorsabb első vásárlóknak",
+      "steps": [
+        "Add le a rendelésed a researchpeptide.eu/checkout oldalon, és válaszd a Kriptovaluta fizetést az automatikus {{percent}}% termékkedvezményért.",
+        "Másold ki a pontos EUR / kripto összeget és a Research Peptides EU tárcacímet (BTC, ETH vagy BCH) a visszaigazoló képernyőről vagy e-mailből.",
+        "Látogass el a MoonPay.com oldalra, válaszd a Bitcoin (BTC), Ethereum (ETH) vagy Bitcoin Cash (BCH) opciót, és add meg a pontos EUR végösszeget.",
+        "Illeszd be a Research Peptides EU tárcacímünket célcímként (ellenőrizz minden karaktert).",
+        "Végezd el a gyors azonosítást, és fizess bankkártyával, Apple Pay-jel vagy SEPA átutalással.",
+        "Amint a MoonPay „Completed” státuszt mutat, koppints az „I have Paid” gombra, és küldj nekünk képernyőképet a rendelési azonosítóddal WhatsAppon vagy e-mailben."
+      ]
+    },
+    "bitcoincom": {
+      "optionLabel": "2. lehetőség",
+      "name": "buy.bitcoin.com",
+      "tagline": "Egyszerű közvetlen Bitcoin és Bitcoin Cash vásárlás közvetlenül a tárcánkba.",
+      "urlLabel": "buy.bitcoin.com megnyitása",
+      "bestFor": "Közvetlen BTC / BCH utalások",
+      "steps": [
+        "Fejezd be a rendelést a researchpeptide.eu oldalon Kriptovaluta választásával (automatikus {{percent}}% kedvezmény).",
+        "Jegyezd fel egyedi rendelési azonosítódat, és másold ki a fogadó tárcacímünket és a pontos összeget a visszaigazoló képernyőről vagy e-mailből.",
+        "Menj a buy.bitcoin.com oldalra, válaszd a Bitcoin (BTC), Ethereum (ETH) vagy Bitcoin Cash (BCH) lehetőséget, és írd be a kedvezményes EUR összeget.",
+        "Add meg a Research Peptides EU tárcacímünket fogadó címként.",
+        "Kövesd a képernyőn megjelenő utasításokat a vásárlás megerősítéséhez.",
+        "Ha a tranzakció állapota „Completed”, küldj nekünk képernyőképet a rendelési azonosítóddal WhatsAppon vagy e-mailben."
+      ]
+    },
+    "coinbase": {
+      "optionLabel": "3. lehetőség",
+      "name": "Coinbase.com",
+      "tagline": "Megbízható európai tőzsde azonnali kriptovásárláshoz és tárcautaláshoz.",
+      "urlLabel": "Coinbase.com megnyitása",
+      "bestFor": "Meglévő tárcával rendelkezőknek",
+      "steps": [
+        "Add le rendelésed a researchpeptide.eu/checkout oldalon és válaszd a Kriptovaluta opciót az automatikus {{percent}}% kedvezményhez.",
+        "Jelentkezz be Coinbase-fiókodba (vagy hozz létre egyet), és vásárolj BTC-t, ETH-t vagy BCH-t a kedvezményes EUR rendelési összegben.",
+        "Válaszd a „Send & Receive” → „Send” menüpontot a Coinbase-ben.",
+        "Illeszd be a rendelésedhez megjelenített pontos Research Peptides EU tárcacímet, és add meg a pontos kiszámított kripto mennyiséget.",
+        "Ellenőrizd a hálózati díjat, majd kattints a „Send Now” gombra a tranzakció elküldéséhez.",
+        "Készíts képernyőképet, amint az utalás „Completed” állapotú, és küldd el nekünk a rendelési azonosítóddal WhatsAppon vagy e-mailben."
+      ]
+    }
+  },
+  "finalStep": {
+    "eyebrow": "Fontos utolsó lépés",
+    "title": "Küldd el a képernyőképet, amint „Completed” státuszú",
+    "bodyBeforeStatus": "Fizetés után kérjük, küldj nekünk egy képernyőképet, amint az állapot ",
+    "statusWord": "„Completed”",
+    "bodyAfterStatus": " jelzést mutat, a rendelési azonosítóddal együtt WhatsAppon vagy e-mailben ({{email}}) a gyors ellenőrzéshez és EU-szállításhoz.",
+    "whatsappCta": "Küldés WhatsAppon",
+    "emailCta": "Küldés e-mailben",
+    "emailSubject": "Kriptofizetés képernyőkép — Research Peptides EU"
+  },
+  "trust": {
+    "discount": "Automatikus {{percent}}% kedvezmény kriptorendelésekre",
+    "coins": "BTC · ETH · BCH elfogadva (élő EUR árfolyamok)",
+    "updates": "Azonnali e-mail értesítések fizetésről és EU-szállításról"
+  }
+}

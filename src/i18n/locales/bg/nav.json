@@ -5,7 +5,8 @@
     "research": "Изследване",
     "blog": "Блог",
     "contact": "Контакт",
-    "wholesale": "Едро"
+    "wholesale": "Едро",
+    "howToPayCrypto": "Плащане с крипто"
   },
   "research": {
     "peptideGuide": "Ръководство за пептиди",
@@ -33,7 +34,8 @@
     "terms": "Условия",
     "privacy": "Поверителност и GDPR",
     "returns": "Връщания",
-    "wholesale": "Поръчки на едро"
+    "wholesale": "Поръчки на едро",
+    "howToPayCrypto": "Как да платите с крипто"
   },
   "mega": {
     "browseCatalog": "Разгледай каталога",

@@ -5,7 +5,8 @@
     "research": "Έρευνα",
     "blog": "Ιστολόγιο",
     "contact": "Επικοινωνία",
-    "wholesale": "Χονδρική"
+    "wholesale": "Χονδρική",
+    "howToPayCrypto": "Πληρωμή με Crypto"
   },
   "research": {
     "peptideGuide": "Οδηγός πεπτιδίων",
@@ -33,7 +34,8 @@
     "terms": "Όροι",
     "privacy": "Απόρρητο και GDPR",
     "returns": "Επιστροφές",
-    "wholesale": "Χονδρικές παραγγελίες"
+    "wholesale": "Χονδρικές παραγγελίες",
+    "howToPayCrypto": "Πώς να πληρώσετε με Crypto"
   },
   "mega": {
     "browseCatalog": "Περιήγηση στον κατάλογο",

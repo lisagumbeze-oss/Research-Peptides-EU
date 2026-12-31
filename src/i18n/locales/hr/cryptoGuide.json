@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "Kako kupiti i platiti kriptovalutom ({{percent}}% popusta) | Research Peptides EU",
+    "description": "Vodič korak po korak za kupnju i plaćanje putem Bitcoin (BTC), Ethereum (ETH) ili Bitcoin Cash (BCH) u EUR na Research Peptides EU preko MoonPay, buy.bitcoin.com ili Coinbase. Automatski {{percent}}% popusta."
+  },
+  "hero": {
+    "badge": "Automatskih {{percent}}% POPUSTA · Bez koda kupona",
+    "title": "Kako kupiti i platiti kriptovalutom (Uštedite {{percent}}%)",
+    "introBeforeCoins": "Plaćanje kriptovalutom (",
+    "coins": "BTC / ETH / BCH",
+    "introAfterCoins": ") na ",
+    "introAfterBrand": " automatski oduzima ",
+    "discountHighlight": "{{percent}}% od međuzbroja proizvoda",
+    "introEnd": " u EUR na blagajni (dostava isključena). Još nemate kripto? Slijedite jednu od 3 jednostavne opcije ispod.",
+    "shopCta": "Kupite i uštedite {{percent}}%",
+    "whatsappCta": "Trebate pomoć? WhatsApp chat",
+    "whatsappPrefill": "Pozdrav Research Peptides EU, spreman sam poslati snimku zaslona dovršenog kripto plaćanja za svoju narudžbu na researchpeptide.eu."
+  },
+  "selector": {
+    "eyebrow": "Upute za plaćanje — Odaberite pružatelja",
+    "viewing": "Prikazane upute",
+    "viewGuide": "Pogledaj vodič korak po korak →"
+  },
+  "guide": {
+    "stepByStepSuffix": "Korak po korak",
+    "heading": "Kako platiti putem {{provider}}"
+  },
+  "providers": {
+    "moonpay": {
+      "optionLabel": "Opcija #1",
+      "name": "MoonPay",
+      "tagline": "Brza kupnja karticom, Apple Payom ili SEPA doznakom u nekoliko minuta.",
+      "urlLabel": "Otvori MoonPay.com",
+      "bestFor": "Najbrže za nove kupce",
+      "steps": [
+        "Dovršite narudžbu na researchpeptide.eu/checkout i odaberite Kriptovaluta za automatski {{percent}}% popusta na proizvode.",
+        "Kopirajte točan EUR / kripto iznos i adresu novčanika Research Peptides EU (BTC, ETH ili BCH) sa zaslona potvrde ili iz e-pošte.",
+        "Posjetite MoonPay.com, odaberite Bitcoin (BTC), Ethereum (ETH) ili Bitcoin Cash (BCH) i unesite točan iznos narudžbe u EUR.",
+        "Zalijepite našu adresu novčanika Research Peptides EU kao odredišnu adresu (pažljivo provjerite svaki znak).",
+        "Dovršite brzu verifikaciju i platite debitnom/kreditnom karticom, Apple Payom ili SEPA bankovnom uplatom.",
+        "Kada MoonPay prikaže status „Completed“, kliknite „I have Paid“ i pošaljite nam snimku zaslona s ID-om narudžbe putem WhatsAppa ili e-pošte."
+      ]
+    },
+    "bitcoincom": {
+      "optionLabel": "Opcija #2",
+      "name": "buy.bitcoin.com",
+      "tagline": "Jednostavna izravna kupnja Bitcoina i Bitcoin Casha izravno na naš novčanik.",
+      "urlLabel": "Otvori buy.bitcoin.com",
+      "bestFor": "Izravni BTC / BCH prijenosi",
+      "steps": [
+        "Dovršite naplatu na researchpeptide.eu odabirom Kriptovalute (automatski {{percent}}% popusta).",
+        "Zapišite svoj jedinstveni ID narudžbe i kopirajte našu adresu za primanje te točan iznos kripta sa zaslona potvrde ili e-pošte.",
+        "Otvorite buy.bitcoin.com, odaberite Bitcoin (BTC), Ethereum (ETH) ili Bitcoin Cash (BCH) i unesite sniženi ukupni iznos u EUR.",
+        "Unesite našu adresu novčanika Research Peptides EU kao primateljsku adresu.",
+        "Slijedite upute na zaslonu za potvrdu kupnje.",
+        "Kada status transakcije prikaže „Completed“, pošaljite nam snimku zaslona zajedno s ID-om narudžbe putem WhatsAppa ili e-pošte."
+      ]
+    },
+    "coinbase": {
+      "optionLabel": "Opcija #3",
+      "name": "Coinbase.com",
+      "tagline": "Pouzdana europska mjenjačnica za brzu kupnju kripta i prijenose iz novčanika.",
+      "urlLabel": "Otvori Coinbase.com",
+      "bestFor": "Postojeći korisnici novčanika",
+      "steps": [
+        "Napravite narudžbu na researchpeptide.eu/checkout i odaberite Kriptovaluta za automatski {{percent}}% popusta.",
+        "Prijavite se na svoj Coinbase račun (ili ga izradite) i kupite BTC, ETH ili BCH u sniženom iznosu narudžbe u EUR.",
+        "Odaberite „Send & Receive“ → „Send“ na Coinbaseu.",
+        "Zalijepite točnu adresu novčanika Research Peptides EU za vašu narudžbu i unesite točan izračunati kripto iznos.",
+        "Provjerite mrežnu naknadu i kliknite „Send Now“ za slanje transakcije.",
+        "Napravite snimku zaslona čim prijenos bude označen kao „Completed“ i podijelite je s nama uz ID narudžbe putem WhatsAppa ili e-pošte."
+      ]
+    }
+  },
+  "finalStep": {
+    "eyebrow": "Važan završni korak",
+    "title": "Pošaljite snimku zaslona čim status bude „Completed“",
+    "bodyBeforeStatus": "Nakon uplate pošaljite nam snimku zaslona čim status prikaže ",
+    "statusWord": "„Completed“",
+    "bodyAfterStatus": " zajedno s vašim ID-om narudžbe putem WhatsAppa ili e-pošte ({{email}}) za brzu provjeru i otpremu u EU.",
+    "whatsappCta": "Pošalji putem WhatsAppa",
+    "emailCta": "Pošalji e-poštom",
+    "emailSubject": "Snimka kripto plaćanja — Research Peptides EU"
+  },
+  "trust": {
+    "discount": "Automatskih {{percent}}% popusta na kripto narudžbe",
+    "coins": "Prihvaćamo BTC · ETH · BCH (EUR tečaj uživo)",
+    "updates": "Trenutne obavijesti e-poštom o uplati i EU dostavi"
+  }
+}

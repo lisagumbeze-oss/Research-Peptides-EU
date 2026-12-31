@@ -32,6 +32,13 @@ export const PAGE_TITLES: Record<string, TitleEntry> = {
     fr: 'Guide des peptides',
     es: 'Guía de péptidos',
   },
+  '/how-to-pay-with-crypto': {
+    en: 'How to Pay with Crypto (Save 10%)',
+    nl: 'Betalen met Crypto (10% Korting)',
+    de: 'Mit Krypto bezahlen (10% Rabatt)',
+    fr: 'Payer en Crypto (-10%)',
+    es: 'Cómo Pagar con Cripto (10% DTO)',
+  },
   '/search': { en: 'Search', nl: 'Zoeken', de: 'Suche', fr: 'Recherche', es: 'Buscar péptidos' },
   '/cart': { en: 'Cart', nl: 'Winkelwagen', de: 'Warenkorb', fr: 'Panier', es: 'Carrito' },
   '/checkout': { en: 'Checkout', nl: 'Afrekenen', de: 'Kasse', fr: 'Paiement', es: 'Pago' },

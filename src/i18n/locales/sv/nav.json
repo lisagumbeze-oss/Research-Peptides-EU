@@ -5,7 +5,8 @@
     "research": "Forskning",
     "blog": "Blogg",
     "contact": "Kontakt",
-    "wholesale": "Partihandel"
+    "wholesale": "Partihandel",
+    "howToPayCrypto": "Betala med Krypto"
   },
   "research": {
     "peptideGuide": "Peptidguide",
@@ -33,7 +34,8 @@
     "terms": "Villkor",
     "privacy": "Integritet och GDPR",
     "returns": "Returer",
-    "wholesale": "Partihandel & bulkorder"
+    "wholesale": "Partihandel & bulkorder",
+    "howToPayCrypto": "Så betalar du med Krypto"
   },
   "mega": {
     "browseCatalog": "Bläddra i katalogen",

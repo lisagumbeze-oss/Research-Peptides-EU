@@ -5,7 +5,8 @@
     "research": "Ricerca",
     "blog": "Blog",
     "contact": "Contatti",
-    "wholesale": "Ingrosso"
+    "wholesale": "Ingrosso",
+    "howToPayCrypto": "Paga in Crypto"
   },
   "research": {
     "peptideGuide": "Guida ai peptidi",
@@ -33,7 +34,8 @@
     "terms": "Termini",
     "privacy": "Privacy e GDPR",
     "returns": "Resi",
-    "wholesale": "Ordini all’ingrosso"
+    "wholesale": "Ordini all’ingrosso",
+    "howToPayCrypto": "Come pagare in Crypto"
   },
   "mega": {
     "browseCatalog": "Sfoglia catalogo",

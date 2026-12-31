@@ -5,7 +5,8 @@
     "research": "Recherche",
     "blog": "Blog",
     "contact": "Contact",
-    "wholesale": "Vente en gros"
+    "wholesale": "Vente en gros",
+    "howToPayCrypto": "Payer en Crypto"
   },
   "research": {
     "peptideGuide": "Guide des peptides",
@@ -33,7 +34,8 @@
     "terms": "Conditions",
     "privacy": "Confidentialité & RGPD",
     "returns": "Retours",
-    "wholesale": "Commandes en gros & vrac"
+    "wholesale": "Commandes en gros & vrac",
+    "howToPayCrypto": "Comment payer en Crypto"
   },
   "mega": {
     "browseCatalog": "Parcourir le catalogue",

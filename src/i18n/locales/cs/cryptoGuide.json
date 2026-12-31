@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "Jak koupit a zaplatit kryptoměnou (Sleva {{percent}}%) | Research Peptides EU",
+    "description": "Návod krok za krokem, jak koupit a zaplatit pomocí Bitcoin (BTC), Ethereum (ETH) nebo Bitcoin Cash (BCH) v EUR na Research Peptides EU přes MoonPay, buy.bitcoin.com nebo Coinbase. Automatická sleva {{percent}}%."
+  },
+  "hero": {
+    "badge": "Automatická sleva {{percent}}% · Bez slevového kódu",
+    "title": "Jak koupit a zaplatit kryptoměnou (Ušetřete {{percent}}%)",
+    "introBeforeCoins": "Platba kryptoměnou (",
+    "coins": "BTC / ETH / BCH",
+    "introAfterCoins": ") na ",
+    "introAfterBrand": " automaticky odečte ",
+    "discountHighlight": "{{percent}}% z mezisoučtu produktů",
+    "introEnd": " v EUR u pokladny (bez dopravy). Ještě nemáte kryptoměnu? Postupujte podle jedné ze 3 snadných možností níže.",
+    "shopCta": "Nakoupit a ušetřit {{percent}}%",
+    "whatsappCta": "Potřebujete pomoc? Chat na WhatsAppu",
+    "whatsappPrefill": "Dobrý den Research Peptides EU, chci poslat snímek obrazovky dokončené krypto platby pro svou objednávku na researchpeptide.eu."
+  },
+  "selector": {
+    "eyebrow": "Platební instrukce — Vyberte poskytovatele",
+    "viewing": "Zobrazený návod",
+    "viewGuide": "Zobrazit návod krok za krokem →"
+  },
+  "guide": {
+    "stepByStepSuffix": "Krok za krokem",
+    "heading": "Jak zaplatit přes {{provider}}"
+  },
+  "providers": {
+    "moonpay": {
+      "optionLabel": "Možnost č. 1",
+      "name": "MoonPay",
+      "tagline": "Rychlá platba kartou, Apple Pay nebo SEPA převodem během několika minut.",
+      "urlLabel": "Otevřít MoonPay.com",
+      "bestFor": "Nejrychlejší pro začátečníky",
+      "steps": [
+        "Dokončete objednávku na researchpeptide.eu/checkout a vyberte Kryptoměna pro automatickou slevu {{percent}}% na produkty.",
+        "Zkopírujte přesnou částku v EUR / kryptu a adresu peněženky Research Peptides EU (BTC, ETH nebo BCH) z obrazovky potvrzení nebo e-mailu.",
+        "Navštivte MoonPay.com, vyberte Bitcoin (BTC), Ethereum (ETH) nebo Bitcoin Cash (BCH) a zadejte přesnou částku objednávky v EUR.",
+        "Vložte naši adresu peněženky Research Peptides EU jako cílovou peněženku (pečlivě zkontrolujte každý znak).",
+        "Dokončete rychlé ověření a zaplaťte debetní/kreditní kartou, Apple Pay nebo SEPA bankovním převodem.",
+        "Jakmile MoonPay zobrazí stav „Completed“, klepněte na „I have Paid“ a pošlete nám snímek obrazovky s ID objednávky přes WhatsApp nebo e-mail."
+      ]
+    },
+    "bitcoincom": {
+      "optionLabel": "Možnost č. 2",
+      "name": "buy.bitcoin.com",
+      "tagline": "Jednoduchý přímý nákup Bitcoinu a Bitcoin Cash přímo do naší peněženky.",
+      "urlLabel": "Otevřít buy.bitcoin.com",
+      "bestFor": "Přímé převody BTC / BCH",
+      "steps": [
+        "Dokončete pokladnu na researchpeptide.eu s volbou Kryptoměna (automatická sleva {{percent}}% na produkty).",
+        "Poznamenejte si jedinečné ID objednávky a zkopírujte naši přijímací adresu peněženky i přesnou částku z potvrzení nebo e-mailu.",
+        "Přejděte na buy.bitcoin.com, zvolte Bitcoin (BTC), Ethereum (ETH) nebo Bitcoin Cash (BCH) a zadejte zlevněnou částku v EUR.",
+        "Zadejte naši adresu peněženky Research Peptides EU jako přijímací adresu.",
+        "Postupujte podle pokynů na obrazovce a potvrďte nákup.",
+        "Až stav transakce ukáže „Completed“, zašlete nám snímek obrazovky spolu s ID objednávky přes WhatsApp nebo e-mail."
+      ]
+    },
+    "coinbase": {
+      "optionLabel": "Možnost č. 3",
+      "name": "Coinbase.com",
+      "tagline": "Ověřená evropská burza pro okamžitý nákup krypta a převody z peněženky.",
+      "urlLabel": "Otevřít Coinbase.com",
+      "bestFor": "Pro stávající uživatele peněženek",
+      "steps": [
+        "Vytvořte objednávku na researchpeptide.eu/checkout a vyberte Kryptoměna pro automatickou slevu {{percent}}%.",
+        "Přihlaste se ke svému účtu Coinbase (nebo si jej založte) a nakupte BTC, ETH nebo BCH ve zlevněné výši objednávky v EUR.",
+        "V Coinbase vyberte „Send & Receive“ → „Send“.",
+        "Vložte přesnou adresu peněženky Research Peptides EU zobrazenou u objednávky a zadejte přesnou přepočtenou částku.",
+        "Zkontrolujte síťový poplatek a klikněte na „Send Now“ pro odeslání transakce.",
+        "Pořiďte snímek obrazovky, jakmile bude převod označen jako „Completed“, a pošlete nám ho s ID objednávky přes WhatsApp nebo e-mail."
+      ]
+    }
+  },
+  "finalStep": {
+    "eyebrow": "Důležitý poslední krok",
+    "title": "Pošlete snímek obrazovky po stavu „Completed“",
+    "bodyBeforeStatus": "Po provedení platby nám prosím pošlete snímek obrazovky, jakmile stav ukáže ",
+    "statusWord": "„Completed“",
+    "bodyAfterStatus": " spolu s vaším ID objednávky přes WhatsApp nebo e-mail ({{email}}) pro rychlé ověření a odeslání po EU.",
+    "whatsappCta": "Poslat přes WhatsApp",
+    "emailCta": "Poslat e-mailem",
+    "emailSubject": "Potvrzení krypto platby — Research Peptides EU"
+  },
+  "trust": {
+    "discount": "Automatická sleva {{percent}}% na krypto objednávky",
+    "coins": "Přijímáme BTC · ETH · BCH (živé kurzy EUR)",
+    "updates": "Okamžité e-mailové aktualizace o platbě a odeslání po EU"
+  }
+}
