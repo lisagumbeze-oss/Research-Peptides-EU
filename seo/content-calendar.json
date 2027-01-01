@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-30T21:14:51.809Z",
+  "generatedAt": "2027-01-01T16:14:03.221Z",
   "timezone": "Europe/Amsterdam",
   "postsPerWeek": 3,
   "totalWeeks": 12,
@@ -194,24 +194,26 @@
       "contentType": "comparison",
       "intent": "commercial",
       "targetPage": "/coas",
-      "status": "drafting",
+      "status": "quarantined",
       "url": "/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
       "slug": "peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
       "excerpt": "peptide testing uk guide for European labs: RP-HPLC COA checks, cold storage handling, and EUR wholesale ordering from Research Peptides EU.",
       "wordCount": 1261,
       "gateResults": {
-        "passed": true,
-        "failedGates": [],
-        "checkedAt": "2026-12-11T03:01:49.776Z"
+        "passed": false,
+        "failedGates": [
+          "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45)."
+        ],
+        "checkedAt": "2027-01-01T16:13:57.020Z"
       },
-      "quarantineReason": null,
+      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45).",
       "featuredImage": "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-featured.webp",
       "imageLinks": [
         "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-featured.webp",
         "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-figure-1.webp"
       ],
       "publishedAt": null,
-      "updatedAt": "2026-12-30T21:14:51.809Z",
+      "updatedAt": "2027-01-01T16:13:57.020Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,

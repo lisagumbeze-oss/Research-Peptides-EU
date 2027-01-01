@@ -13,7 +13,7 @@
 | 1 | 2026-12-25 | `published` | peptide wholesale | comparison | Peptide Wholesale Formats & Bulk Tiers Compared for EU Labs | `/wholesale` | [view](/blog/peptide-wholesale-formats-bulk-tiers-compared-for-eu-labs) |
 | 1 | 2026-12-28 | `quarantined` | peptide wholesale | buying-guide | Peptide Wholesale: European Laboratory Procurement Guide | `/wholesale` | — |
 | 1 | 2026-12-30 | `quarantined` | buy research peptides | how-to-guide | How Labs Verify Buy Research Peptides Stability, COAs & Dilution | `/shop` | — |
-| 1 | 2027-01-01 | `drafting` | peptide testing uk | comparison | Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs | `/coas` | [view](/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs) |
+| 1 | 2027-01-01 | `quarantined` | peptide testing uk | comparison | Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs | `/coas` | [view](/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs) |
 | 2 | 2027-01-04 | `planned` | retatrutide research peptide | buying-guide | Retatrutide Research Peptide: European Laboratory Procurement Guide | `/product/retatrutide` | — |
 | 2 | 2027-01-06 | `drafting` | peptide wholesale | how-to-guide | How Labs Verify Peptide Wholesale Stability, COAs & Dilution | `/wholesale` | [view](/blog/how-labs-verify-peptide-wholesale-stability-coas-dilution) |
 | 2 | 2027-01-08 | `planned` | peptide testing uk | how-to-guide | How Labs Verify Peptide Testing Uk Stability, COAs & Dilution | `/coas` | — |
@@ -54,13 +54,6 @@
 
 ## Weekly PM Promotion Checklists (Next 6 Planned)
 
-### Week 1 · 2027-01-01 — Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs
-- Target page: `/coas` | Keyword: `peptide testing uk`
-- [ ] Social post (LinkedIn / X)
-- [ ] Customer laboratory email digest
-- [ ] B2B wholesale WhatsApp update
-- Note: Share Peptide Testing Uk Formats & Bulk Tiers Compared for EU Labs with EUR laboratory buyers; highlight /coas & COA proof.
-
 ### Week 2 · 2027-01-04 — Retatrutide Research Peptide: European Laboratory Procurement Guide
 - Target page: `/product/retatrutide` | Keyword: `retatrutide research peptide`
 - [ ] Social post (LinkedIn / X)
@@ -95,4 +88,11 @@
 - [ ] Customer laboratory email digest
 - [ ] B2B wholesale WhatsApp update
 - Note: Share Q1 2027 EU Lab Peptide Procurement & COA Readiness Checklist with EUR laboratory buyers; highlight /deals & COA proof.
+
+### Week 3 · 2027-01-15 — How Labs Verify Retatrutide Research Peptide Stability, COAs & Dilution
+- Target page: `/product/retatrutide` | Keyword: `retatrutide research peptide`
+- [ ] Social post (LinkedIn / X)
+- [ ] Customer laboratory email digest
+- [ ] B2B wholesale WhatsApp update
+- Note: Share How Labs Verify Retatrutide Research Peptide Stability, COAs & Dilution with EUR laboratory buyers; highlight /product/retatrutide & COA proof.
 

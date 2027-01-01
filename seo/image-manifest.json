@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-30T15:39:57.892Z",
+  "updatedAt": "2027-01-01T16:14:03.212Z",
   "images": [
     {
       "id": "buy-research-peptides-european-laboratory-procurement-guide:buy-research-peptides-european-laboratory-procurement-guide-featured",
@@ -454,12 +454,12 @@
       "width": 1200,
       "height": 630,
       "bytes": 10984,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Clean minimalist European biochemistry laboratory bench with sterile unlabeled borosilicate reagent vials, cool daylight reflections, clinical white and mist blue backdrop for peptide testing uk. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Sterile unlabeled laboratory glass vials arranged for peptide testing uk analytical testing",
       "dominantColor": "#d8e8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:47.333Z"
+      "createdAt": "2027-01-01T16:14:02.322Z"
     },
     {
       "id": "peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs:peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-figure-1",
@@ -471,12 +471,12 @@
       "width": 960,
       "height": 540,
       "bytes": 8658,
-      "provider": "sharp-branded-mock",
+      "provider": "sharp-branded-fallback",
       "prompt": "Precision analytical RP-HPLC chromatography workstation with calibrated micropipettes and glass solvent flasks in bright laboratory daylight. Follow style guide: clinical white/mist laboratory, navy accents, strictly zero text/letters/words, zero people, zero competitor logos. # Research Peptides EU — Visual & Brand Style Guide (Auto Blog Engine)\n\n## Brand Palette & Lighting\n- **Primary surfaces:** Crisp laboratory white (`#FFFFFF`) and cool clinical mist (`#F4F8FB`, `#F8FAFC`).\n- **Typography",
       "alt": "Analytical HPLC laboratory bench setup used for verifying tested peptides uk purity",
       "dominantColor": "#e8f8f8",
       "aiGenerated": false,
-      "createdAt": "2026-12-11T03:01:49.723Z"
+      "createdAt": "2027-01-01T16:14:03.210Z"
     },
     {
       "id": "how-labs-verify-retatrutide-research-peptide-stability-coas:how-labs-verify-retatrutide-research-peptide-stability-coas-featured",

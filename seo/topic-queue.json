@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "keywordsHash": "e895c2f6b612f76323c92cca071961986703d2a16e5b9ce12677890b0ae876cf",
-  "updatedAt": "2026-12-30T21:14:51.809Z",
+  "updatedAt": "2027-01-01T16:14:03.220Z",
   "topics": [
     {
       "id": "buy-research-peptides-buying-guide",
@@ -624,10 +624,11 @@
       ],
       "targetPage": "/coas",
       "priority": 89,
-      "status": "drafting",
+      "status": "quarantined",
       "publishAt": "2027-01-01",
       "url": "/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
-      "updatedAt": "2026-12-30T21:14:51.809Z"
+      "updatedAt": "2027-01-01T16:13:57.020Z",
+      "lastError": "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45)."
     },
     {
       "id": "tesamorelin-research-peptide-how-to-guide",
