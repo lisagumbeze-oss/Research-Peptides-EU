@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "keywordsHash": "e895c2f6b612f76323c92cca071961986703d2a16e5b9ce12677890b0ae876cf",
-  "updatedAt": "2027-01-01T16:14:03.220Z",
+  "updatedAt": "2027-01-01T21:09:12.366Z",
   "topics": [
     {
       "id": "buy-research-peptides-buying-guide",
@@ -51,11 +51,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 98,
-      "status": "quarantined",
+      "status": "published",
       "publishAt": "2026-12-28",
-      "url": null,
-      "updatedAt": "2026-12-28T18:19:56.106Z",
-      "lastError": "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45)."
+      "url": "/blog/peptide-wholesale-european-laboratory-procurement-guide",
+      "updatedAt": "2027-01-01T21:09:12.366Z",
+      "lastError": null
     },
     {
       "id": "peptide-testing-uk-buying-guide",
@@ -129,11 +129,11 @@
       ],
       "targetPage": "/shop",
       "priority": 96,
-      "status": "quarantined",
+      "status": "published",
       "publishAt": "2026-12-30",
-      "url": null,
-      "updatedAt": "2026-12-30T15:39:54.484Z",
-      "lastError": "Gate 4 (Originality): 4-gram similarity (0.83) exceeds threshold (0.45)."
+      "url": "/blog/how-labs-verify-buy-research-peptides-stability-coas-dilution",
+      "updatedAt": "2027-01-01T21:09:12.366Z",
+      "lastError": null
     },
     {
       "id": "retatrutide-research-peptide-buying-guide",
@@ -624,11 +624,11 @@
       ],
       "targetPage": "/coas",
       "priority": 89,
-      "status": "quarantined",
+      "status": "published",
       "publishAt": "2027-01-01",
       "url": "/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
-      "updatedAt": "2027-01-01T16:13:57.020Z",
-      "lastError": "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45)."
+      "updatedAt": "2027-01-01T21:09:12.366Z",
+      "lastError": null
     },
     {
       "id": "tesamorelin-research-peptide-how-to-guide",

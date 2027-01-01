@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2027-01-01T16:14:03.221Z",
+  "generatedAt": "2027-01-01T21:09:12.366Z",
   "timezone": "Europe/Amsterdam",
   "postsPerWeek": 3,
   "totalWeeks": 12,
@@ -124,23 +124,24 @@
       "contentType": "buying-guide",
       "intent": "transactional",
       "targetPage": "/wholesale",
-      "status": "quarantined",
-      "url": null,
-      "slug": null,
-      "excerpt": null,
-      "wordCount": null,
+      "status": "published",
+      "url": "/blog/peptide-wholesale-european-laboratory-procurement-guide",
+      "slug": "peptide-wholesale-european-laboratory-procurement-guide",
+      "excerpt": "Structured EUR peptide wholesale buying guide for European labs: 6 to 100+ unit tier discounts, Netherlands dispatch, COA vetting, and 10% crypto savings.",
+      "wordCount": 1075,
       "gateResults": {
-        "passed": false,
-        "failedGates": [
-          "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45)."
-        ],
-        "checkedAt": "2026-12-28T18:19:56.106Z"
+        "passed": true,
+        "failedGates": [],
+        "checkedAt": "2027-01-01T21:09:12.366Z"
       },
-      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.87) exceeds threshold (0.45).",
-      "featuredImage": null,
-      "imageLinks": [],
-      "publishedAt": null,
-      "updatedAt": "2026-12-28T18:19:56.106Z",
+      "quarantineReason": null,
+      "featuredImage": "/blog-images/peptide-wholesale-european-laboratory-procurement-guide/peptide-wholesale-european-laboratory-procurement-guide-featured.webp",
+      "imageLinks": [
+        "/blog-images/peptide-wholesale-european-laboratory-procurement-guide/peptide-wholesale-european-laboratory-procurement-guide-featured.webp",
+        "/blog-images/peptide-wholesale-european-laboratory-procurement-guide/peptide-wholesale-european-laboratory-procurement-guide-figure-1.webp"
+      ],
+      "publishedAt": "2026-12-28T08:00:00.000Z",
+      "updatedAt": "2027-01-01T21:09:12.366Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -159,23 +160,24 @@
       "contentType": "how-to-guide",
       "intent": "informational",
       "targetPage": "/shop",
-      "status": "quarantined",
-      "url": null,
-      "slug": null,
-      "excerpt": null,
-      "wordCount": null,
+      "status": "published",
+      "url": "/blog/how-labs-verify-buy-research-peptides-stability-coas-dilution",
+      "slug": "how-labs-verify-buy-research-peptides-stability-coas-dilution",
+      "excerpt": "Practical laboratory SOP for teams who buy research peptides in Europe: reading RP-HPLC & ESI-MS COAs, checking lyophilizate stability, and dilution math.",
+      "wordCount": 1022,
       "gateResults": {
-        "passed": false,
-        "failedGates": [
-          "Gate 4 (Originality): 4-gram similarity (0.83) exceeds threshold (0.45)."
-        ],
-        "checkedAt": "2026-12-30T15:39:54.484Z"
+        "passed": true,
+        "failedGates": [],
+        "checkedAt": "2027-01-01T21:09:12.366Z"
       },
-      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.83) exceeds threshold (0.45).",
-      "featuredImage": null,
-      "imageLinks": [],
-      "publishedAt": null,
-      "updatedAt": "2026-12-30T15:39:54.484Z",
+      "quarantineReason": null,
+      "featuredImage": "/blog-images/how-labs-verify-buy-research-peptides-stability-coas-dilution/how-labs-verify-buy-research-peptides-stability-coas-dilution-featured.webp",
+      "imageLinks": [
+        "/blog-images/how-labs-verify-buy-research-peptides-stability-coas-dilution/how-labs-verify-buy-research-peptides-stability-coas-dilution-featured.webp",
+        "/blog-images/how-labs-verify-buy-research-peptides-stability-coas-dilution/how-labs-verify-buy-research-peptides-stability-coas-dilution-figure-1.webp"
+      ],
+      "publishedAt": "2026-12-30T08:00:00.000Z",
+      "updatedAt": "2027-01-01T21:09:12.366Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
@@ -194,26 +196,24 @@
       "contentType": "comparison",
       "intent": "commercial",
       "targetPage": "/coas",
-      "status": "quarantined",
+      "status": "published",
       "url": "/blog/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
       "slug": "peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs",
-      "excerpt": "peptide testing uk guide for European labs: RP-HPLC COA checks, cold storage handling, and EUR wholesale ordering from Research Peptides EU.",
-      "wordCount": 1261,
+      "excerpt": "Compare lyophilized vials, pre-mixed research pens, and capsules for peptide testing uk & EU labs—plus 10% to 30% EUR bulk tiers and COA standards.",
+      "wordCount": 889,
       "gateResults": {
-        "passed": false,
-        "failedGates": [
-          "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45)."
-        ],
-        "checkedAt": "2027-01-01T16:13:57.020Z"
+        "passed": true,
+        "failedGates": [],
+        "checkedAt": "2027-01-01T21:09:12.366Z"
       },
-      "quarantineReason": "Gate 4 (Originality): 4-gram similarity (0.91) exceeds threshold (0.45).",
+      "quarantineReason": null,
       "featuredImage": "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-featured.webp",
       "imageLinks": [
         "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-featured.webp",
         "/blog-images/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs/peptide-testing-uk-formats-bulk-tiers-compared-for-eu-labs-figure-1.webp"
       ],
-      "publishedAt": null,
-      "updatedAt": "2027-01-01T16:13:57.020Z",
+      "publishedAt": "2027-01-01T08:00:00.000Z",
+      "updatedAt": "2027-01-01T21:09:12.366Z",
       "promotionChecklist": {
         "socialLinkedInX": false,
         "emailDigest": false,
