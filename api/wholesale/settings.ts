@@ -9,7 +9,7 @@ export default async function handler(req: any, res: any) {
   if (req.method === 'GET') {
     try {
       const config = await getWholesaleConfig();
-      res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
       return res.status(200).json({ success: true, config });
     } catch (error: unknown) {
       console.error('wholesale/settings GET:', error);

@@ -105,6 +105,7 @@ export async function handleBlogStatus(req: any, res: any) {
         override?.requireApproval !== undefined ? override.requireApproval : baseConfig.requireApproval,
     };
 
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     return res.status(200).json({
       success: true,
       config,
