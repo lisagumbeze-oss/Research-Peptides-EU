@@ -4,7 +4,7 @@
   "maxPercent": 15,
   "stepPercent": 0.5,
   "distribution": "uniform",
-  "seed": "rpeu-2026-12-21-a4f7c9e2b1d8",
+  "seed": "rpeu-2027-01-01-round2",
   "marginFloorPercent": 10,
   "rounding": {
     "strategy": "storeDefault",

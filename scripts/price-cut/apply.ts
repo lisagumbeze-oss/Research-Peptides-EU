@@ -33,13 +33,17 @@ async function main() {
   const already = new Set<string>(
     (
       (await sql.query(
-        'SELECT DISTINCT product_id FROM public.price_adjustments WHERE rolled_back = FALSE',
+        'SELECT DISTINCT product_id FROM public.price_adjustments WHERE seed_id = $1 AND rolled_back = FALSE',
+        [config.seed],
       )) as Array<{ product_id: string }>
     ).map((r) => String(r.product_id)),
   );
 
   const products = await fetchCatalog(sb);
-  const { adjustments, summary } = planCatalogPriceCut(products, config, { alreadyAdjustedIds: already });
+  const { adjustments, summary } = planCatalogPriceCut(products, config, {
+    alreadyAdjustedIds: already,
+    adjustmentId: `cut-${config.seed}`,
+  });
   const todo = adjustments.filter((a) => !a.skipped);
   if (todo.length === 0) {
     console.log('Nothing to apply (all products already adjusted or skipped). No-op.');
@@ -71,11 +75,14 @@ async function main() {
     }),
   };
   fs.mkdirSync(SEO_DIR, { recursive: true });
-  const stamp = backup.createdAt.replace(/[:.]/g, '-');
+  const tagArg = process.argv.find((a) => a.startsWith('--tag='))?.slice('--tag='.length);
+  const adjFileArg = process.argv.find((a) => a.startsWith('--adjustments-file='))?.slice('--adjustments-file='.length);
+  const stamp = tagArg || backup.createdAt.replace(/[:.]/g, '-');
   const backupPath = path.join(SEO_DIR, `price-backup-${stamp}.json`);
   fs.writeFileSync(backupPath, JSON.stringify(backup, null, 2));
   console.log(`Backup written: ${backupPath}`);
 
+  const recordedRows: Array<Record<string, unknown>> = [];
   for (const a of todo) {
     await sql.query(
       `INSERT INTO public.price_adjustments
@@ -83,6 +90,22 @@ async function main() {
        VALUES ($1,$2,NULL,$3,$4,$5,$6,$7,$8,$9)`,
       [summary.adjustmentId, a.productId, a.currency, a.originalPrice, a.targetPercent, a.newPrice, a.effectivePercent, config.mode, config.seed],
     );
+    recordedRows.push({
+      adjustment_id: summary.adjustmentId,
+      product_id: a.productId,
+      slug: a.slug,
+      title: a.title,
+      variant_id: null,
+      currency: a.currency,
+      original_price: a.originalPrice,
+      original_compare_at_price: a.originalCompareAtPrice,
+      percent: a.targetPercent,
+      new_price: a.newPrice,
+      new_compare_at_price: a.newCompareAtPrice,
+      effective_percent: a.effectivePercent,
+      mode: config.mode,
+      seed_id: config.seed,
+    });
     for (const v of a.variants) {
       await sql.query(
         `INSERT INTO public.price_adjustments
@@ -90,7 +113,31 @@ async function main() {
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
         [summary.adjustmentId, a.productId, v.variationId, a.currency, v.originalPrice, a.targetPercent, v.newPrice, v.effectivePercent, config.mode, config.seed],
       );
+      recordedRows.push({
+        adjustment_id: summary.adjustmentId,
+        product_id: a.productId,
+        slug: a.slug,
+        title: a.title,
+        variant_id: v.variationId,
+        variant_label: v.label,
+        sku: v.sku,
+        currency: a.currency,
+        original_price: v.originalPrice,
+        percent: a.targetPercent,
+        new_price: v.newPrice,
+        effective_percent: v.effectivePercent,
+        mode: config.mode,
+        seed_id: config.seed,
+      });
     }
+  }
+  if (adjFileArg) {
+    const adjPath = path.isAbsolute(adjFileArg) ? adjFileArg : path.join(process.cwd(), adjFileArg);
+    fs.writeFileSync(
+      adjPath,
+      JSON.stringify({ adjustmentId: summary.adjustmentId, seed: config.seed, appliedAt: new Date().toISOString(), summary, rows: recordedRows }, null, 2),
+    );
+    console.log(`Adjustments ledger written: ${adjPath}`);
   }
 
   // 2. Batched apply (only price fields).

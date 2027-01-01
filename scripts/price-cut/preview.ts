@@ -16,13 +16,14 @@ import {
   today,
 } from './shared.ts';
 
-async function loadAlreadyAdjusted(): Promise<Set<string>> {
+async function loadAlreadyAdjusted(seed: string): Promise<Set<string>> {
   const set = new Set<string>();
   const sql = neonSqlOrNull();
   if (!sql) return set;
   try {
     const rows = (await sql.query(
-      'SELECT DISTINCT product_id FROM public.price_adjustments WHERE rolled_back = FALSE',
+      'SELECT DISTINCT product_id FROM public.price_adjustments WHERE seed_id = $1 AND rolled_back = FALSE',
+      [seed],
     )) as Array<{ product_id: string }>;
     rows.forEach((r) => set.add(String(r.product_id)));
   } catch {
@@ -35,12 +36,14 @@ async function main() {
   const config = loadConfig();
   const sb = supabaseFromEnv();
   const products = await fetchCatalog(sb);
-  const already = await loadAlreadyAdjusted();
+  const already = await loadAlreadyAdjusted(config.seed);
   const { adjustments, summary } = planCatalogPriceCut(products, config, {
     alreadyAdjustedIds: already,
+    adjustmentId: `cut-${config.seed}`,
   });
 
-  const date = today();
+  const tagArg = process.argv.find((a) => a.startsWith('--tag='))?.slice('--tag='.length);
+  const date = tagArg || today();
   const header = [
     'Product ID', 'Slug', 'Title', 'Family Group', 'Variant', 'SKU', 'Category', 'Currency',
     'Old Price', 'Target %', 'New Price', 'Effective %', 'Margin Before %', 'Margin After %', 'Flags',
