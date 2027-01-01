@@ -104,7 +104,7 @@ function buildFeedXml(origin: string, products: ProductRow[]): string {
       const image = p.images?.[0] || '';
       const price = Number(p.price || 0);
       const updated = p.created_at ? new Date(p.created_at).toUTCString() : now;
-      const availability = (p.inventory || 0) > 0 ? 'in stock' : 'out of stock';
+      const availability = 'in stock';
       const productType = p.categories?.join(' > ') || 'Research products';
 
       return [

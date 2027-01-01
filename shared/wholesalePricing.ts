@@ -648,10 +648,7 @@ export function getUnitPrice(
     }
   }
 
-  const availableStock =
-    product.inventory != null && Number.isFinite(Number(product.inventory))
-      ? Math.max(0, Math.floor(Number(product.inventory)))
-      : null;
+  const availableStock = null;
   const exceedsStock = false;
 
   return {

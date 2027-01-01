@@ -43,7 +43,6 @@ export function ProductGallery({
         )}
         <div className="absolute top-4 left-4 flex flex-col gap-2">
           <ProductBadge type="elite" size="md" />
-          {lowStock ? <ProductBadge type="low_stock" size="md" /> : null}
         </div>
       </div>
 

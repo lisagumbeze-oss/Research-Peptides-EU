@@ -63,7 +63,6 @@ export function ProductCard({
 }: ProductCardProps) {
   const productHref = productPath(product);
   const primaryBadge = getPrimaryProductBadge(product);
-  const lowStock = Number(product.inventory) < 10;
   const categoryLabel = product.categories?.[0];
   const reduceMotion = useReducedMotion();
   const wholesaleConfig = useWholesaleStore((s) => s.config);
@@ -95,7 +94,6 @@ export function ProductCard({
     >
       <div className="absolute top-3 left-3 z-20 flex flex-col gap-1">
         {primaryBadge ? <ProductBadge type={primaryBadge} size="sm" /> : null}
-        {lowStock ? <ProductBadge type="low_stock" size="sm" /> : null}
         {bulkEligible && maxBulkDiscount > 0 ? (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-brand-200 bg-brand-50/95 text-brand-700 shadow-sm text-[8px] font-black uppercase tracking-wider leading-none">
             <Layers className="h-2.5 w-2.5 shrink-0" aria-hidden />

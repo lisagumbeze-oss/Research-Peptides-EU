@@ -155,10 +155,7 @@ export function productJsonLd(
   const path = productPath(product);
   const url = `${siteOrigin()}${pathWithLocale(locale, path)}`;
   const images = (product.images ?? []).filter(Boolean);
-  const inStock = Number(product.inventory ?? 0) > 0;
-  const availability = inStock
-    ? 'https://schema.org/InStock'
-    : 'https://schema.org/OutOfStock';
+  const availability = 'https://schema.org/InStock';
 
   const eligible = isProductWholesaleEligible(product, wholesaleConfig);
   const tiers = eligible ? getTiers(product, wholesaleConfig) : [];

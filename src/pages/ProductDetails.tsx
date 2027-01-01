@@ -324,7 +324,7 @@ export default function ProductDetails() {
               images={images}
               activeIndex={activeImage}
               onSelectImage={setActiveImage}
-              lowStock={Number(product.inventory) < 50}
+              lowStock={false}
             />
             {wholesaleEligible && tiers.length > 0 ? (
               <ProductWholesaleTiers

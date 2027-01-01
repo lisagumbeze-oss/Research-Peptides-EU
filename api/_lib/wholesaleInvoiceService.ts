@@ -314,18 +314,7 @@ export function buildProformaInvoiceSnapshot(params: {
     const priced = cart.lines[idx];
     const prod = params.productsById[item.productId];
     const varInfo = extractVariantDetails(prod, item.specification);
-    const stock =
-      prod.inventory != null && Number.isFinite(Number(prod.inventory))
-        ? Math.floor(Number(prod.inventory))
-        : null;
-    const availability =
-      stock == null
-        ? 'Available (confirm dispatch)'
-        : stock >= priced.quantity
-          ? 'In stock'
-          : stock > 0
-            ? `In stock (${stock} ready · balance to order)`
-            : 'Made / allocated to order';
+    const availability = 'In stock';
 
     return {
       lineNumber: idx + 1,
