@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const DEFAULT_SMARTSUPP_KEY = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
+const ADMIN_ROUTE_RE = /^(\/[a-z]{2})?\/admin(\/|$)/i;
 
 declare global {
   interface Window {
@@ -19,16 +20,27 @@ function removeLegacyTawk() {
 }
 
 /**
- * Ensures Smartsupp Live Chat is initialized once and stays hidden on /admin routes.
+ * Ensures Smartsupp Live Chat is initialized only on storefront routes and never
+ * loads or appears on /admin (or /:locale/admin) routes.
  */
 export default function SmartsuppChat() {
   const { pathname } = useLocation();
-  const isAdminRoute = pathname.includes('/admin');
+  const isAdminRoute = ADMIN_ROUTE_RE.test(pathname);
   const smartsuppKey =
     (import.meta.env.VITE_SMARTSUPP_KEY as string | undefined)?.trim() || DEFAULT_SMARTSUPP_KEY;
 
   useEffect(() => {
     removeLegacyTawk();
+
+    if (isAdminRoute) {
+      try {
+        window.smartsupp?.('chat:close');
+        window.smartsupp?.('chat:hide');
+      } catch {
+        /* ignore if Smartsupp has not finished initializing */
+      }
+      return;
+    }
 
     window._smartsupp = window._smartsupp || {};
     window._smartsupp.key = smartsuppKey;
@@ -58,16 +70,30 @@ export default function SmartsuppChat() {
       } else {
         document.head.appendChild(script);
       }
+    } else {
+      try {
+        window.smartsupp?.('chat:show');
+      } catch {
+        /* ignore until loader initializes */
+      }
     }
-  }, [smartsuppKey]);
+  }, [isAdminRoute, smartsuppKey]);
 
-  useEffect(() => {
-    try {
-      window.smartsupp?.(isAdminRoute ? 'chat:hide' : 'chat:show');
-    } catch {
-      /* ignore until loader initializes */
-    }
-  }, [isAdminRoute]);
+  if (!isAdminRoute) return null;
 
-  return null;
+  return (
+    <style id="smartsupp-admin-hide">
+      {`
+        #chat-application,
+        #smartsupp-widget-container,
+        [id*="smartsupp"],
+        iframe[title*="Smartsupp" i],
+        iframe[src*="smartsupp"] {
+          display: none !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+        }
+      `}
+    </style>
+  );
 }
